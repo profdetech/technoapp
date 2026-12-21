@@ -1358,6 +1358,14 @@ async function initMission() {
   const res = await fetch("./data.json");
   config = await res.json();
 
+  document.querySelectorAll("[data-confirm-portal]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!window.confirm("Veux-tu vraiment quitter la mission pour retourner au portail ?")) {
+        event.preventDefault();
+      }
+    });
+  });
+
   ACTIVITY_ID = config.id;
   MISSION_ID = config.missionId;
   MISSION_TITLE = config.titre;

@@ -839,6 +839,14 @@ async function initMission() {
   if (!res.ok) throw new Error(`Impossible de charger la mission (${res.status}).`);
   config = await res.json();
 
+  document.querySelectorAll("[data-confirm-portal]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!window.confirm("Veux-tu vraiment quitter la mission pour retourner au portail ?")) {
+        event.preventDefault();
+      }
+    });
+  });
+
   missionLabels = config.etapes || [];
   totalSteps = missionLabels.length;
   baseQuizData = config.quiz || [];
