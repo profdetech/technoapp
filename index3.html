@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portail Techno — 3ème</title>
+  <link rel="stylesheet" href="./shared/css/theme.css" />
+  <link rel="stylesheet" href="./shared/css/portal.css" />
+</head>
+<body class="portal-page" data-fixed-level="3ème">
+  <header class="portal-header" data-level="3e">
+    <div class="container">
+      <nav class="level-nav" aria-label="Filtrer par classe">
+        <a href="./index.html">🌐 Toutes</a>
+        <a href="./index5.html">5ème</a>
+        <a href="./index4.html">4ème</a>
+        <a href="./index3.html" aria-current="page">3ème</a>
+      </nav>
+      <h1 id="portal-title">Technologie — Niveau 3ème</h1>
+      <p id="portal-desc">Sélectionnez une mission ou une activité de 3ème pour démarrer votre parcours.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-filters" aria-label="Filtres des activités de 3ème">
+      <input type="search" id="search-input" placeholder="Rechercher une mission 3ème..." aria-label="Rechercher une activité" />
+      <select id="theme-filter" aria-label="Filtrer par thème">
+        <option value="">Tous les thèmes</option>
+      </select>
+      <span id="results-count" class="results-count" aria-live="polite"></span>
+    </section>
+
+    <section id="activities-grid" class="activities-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="./shared/js/storage.js"></script>
+  <script src="./shared/js/ui.js"></script>
+  <script src="./shared/js/portal.js"></script>
+</body>
+</html>

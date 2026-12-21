@@ -1,0 +1,651 @@
+/* Styles spécifiques à la Mission 5A (Le Stockage Numérique — 5ème)
+   Les styles communs du modèle « Mission » proviennent de ../../shared/css/mission.css */
+
+body.mission-page {
+  --indigo: #4f46e5;
+  --indigo-light: #e0e7ff;
+  --emerald: #059669;
+  --emerald-light: #d1fae5;
+}
+
+/* --- Accent visuel de l'en-tête 5A --- */
+.hero-header {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0284c7 100%);
+  border-bottom: 5px solid #f59e0b;
+}
+
+.mission-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-reopen-obj {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  color: var(--blue-dark);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-reopen-obj:hover {
+  background: var(--blue-light);
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  margin-bottom: 16px;
+}
+
+.check-item.forced {
+  background: var(--amber-light);
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.lock-challenge-box.forced-state {
+  background: linear-gradient(135deg, #fef3c7 0%, #ffffff 60%);
+  border: 2px solid #d97706;
+}
+
+/* --- Encadrés de rappel de cours (2 colonnes) --- */
+.course-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.course-box {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #bfdbfe;
+  border-left: 5px solid var(--blue);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.course-box.indigo {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  border-color: #c7d2fe;
+  border-left-color: var(--indigo);
+}
+
+.course-box h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-box p,
+.course-box ul {
+  font-size: 0.89rem;
+  color: #334155;
+  line-height: 1.48;
+}
+
+.course-box ul {
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+/* --- Mission 1 : Cartes unités & Labo de remplissage --- */
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.unit-card {
+  border-radius: 14px;
+  padding: 15px 12px;
+  border: 2px solid var(--mission-border);
+  background: var(--bg-soft);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.unit-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.unit-card .unit-closed-hint {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-light);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.unit-card .unit-revealed-content {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: missionFadeIn 0.25s ease;
+}
+
+.unit-card.revealed .unit-closed-hint { display: none; }
+.unit-card.revealed .unit-revealed-content { display: flex; }
+
+.unit-card.revealed.u-o { background: #eff6ff; border-color: #60a5fa; }
+.unit-card.revealed.u-ko { background: #ecfdf5; border-color: #34d399; }
+.unit-card.revealed.u-mo { background: #fefce8; border-color: #facc15; }
+.unit-card.revealed.u-go { background: #fff7ed; border-color: #fb923c; }
+.unit-card.revealed.u-to { background: #eef2ff; border-color: #818cf8; }
+
+.unit-title-pill {
+  font-size: 1.02rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.lab-subcard {
+  background: #f8fafc;
+  border: 2px solid var(--mission-border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.choice-btn {
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 2px solid var(--mission-border);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.89rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.choice-btn:hover { border-color: var(--blue); background: var(--blue-light); }
+.choice-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue-dark); }
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.file-card {
+  background: #ffffff;
+  border: 2px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid #93c5fd;
+  background: #eff6ff;
+  color: var(--blue-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gauge-track {
+  width: 100%;
+  height: 24px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 0.3s ease;
+}
+
+.gauge-fill.warn { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+.gauge-fill.full { background: linear-gradient(90deg, #ef4444, #dc2626); }
+
+.lab-alert {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--red-light);
+  border: 2px solid #ef4444;
+  color: #991b1b;
+  font-weight: 700;
+  font-size: 0.91rem;
+}
+
+.lab-alert.show { display: block; }
+
+/* --- Mission 2 : Frise chronologique (10 supports) --- */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tl-btn {
+  position: relative;
+  background: var(--bg-soft);
+  border: 2px solid var(--mission-border);
+  border-radius: 12px;
+  padding: 10px 6px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.tl-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  transform: translateY(-2px);
+}
+
+.tl-btn.active {
+  background: #eff6ff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.tl-btn.visited {
+  border-color: #10b981;
+}
+
+.tl-star { position: absolute; top: 4px; left: 6px; font-size: 0.88rem; }
+.tl-check { position: absolute; top: 4px; right: 6px; font-size: 0.85rem; display: none; }
+.tl-btn.visited .tl-check { display: inline; }
+
+.tl-year {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--blue);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tl-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.support-detail {
+  background: #f8fafc;
+  border: 2px solid #bfdbfe;
+  border-radius: var(--mission-radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.support-visual-box {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tech-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tech-meca { background: #e2e8f0; color: #334155; }
+.tech-mag { background: #ffedd5; color: #c2410c; }
+.tech-opt { background: #ede9fe; color: #6d28d9; }
+.tech-fl { background: #d1fae5; color: #047857; }
+.tech-net { background: #dbeafe; color: #1d4ed8; }
+
+.detail-cap-box {
+  background: #ffffff;
+  border-left: 5px solid var(--blue);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+
+.anecdote-box {
+  background: #fffbeb;
+  border: 2px solid #fcd34d;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  color: #78350f;
+}
+
+/* --- Mission 3 : Évolution & Tour des Supports --- */
+.evo-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.evo-tab-btn {
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--mission-border);
+  background: var(--bg-soft);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+
+.evo-tab-btn.active-hdd { background: #fff7ed; border-color: #ea580c; color: #9a3412; }
+.evo-tab-btn.active-usb { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.evo-tab-btn.active-sd { background: #eef2ff; border-color: #4f46e5; color: #3730a3; }
+
+.evo-workspace {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.evo-chart-panel {
+  background: #f8fafc;
+  border: 2px solid var(--mission-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.evo-svg-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.evo-slider-box {
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.evo-range {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.evo-detail-card {
+  background: #ffffff;
+  border: 2px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.evo-mult-badge {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.evo-reperes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.evo-repere-pill {
+  background: #f8fafc;
+  border: 1.5px solid var(--mission-border);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.tower-grid {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 18px;
+  align-items: center;
+}
+
+.tower-svg-box {
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 78%, #bbf7d0 78%, #86efac 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+/* --- Mission 4 : Duel HDD vs SSD --- */
+.vs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.vs-card {
+  border-radius: 14px;
+  padding: 16px;
+  border: 2px solid var(--mission-border);
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.vs-hdd { background: linear-gradient(180deg, #fff7ed 0%, #ffffff 45%); border-color: #fdba74; }
+.vs-ssd { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 45%); border-color: #6ee7b7; }
+
+.vs-stage {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes spinPlatter { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes swingArm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+@keyframes pulseChip { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes shakeHard {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-6px) rotate(-1deg); }
+  80% { transform: translateX(6px) rotate(1deg); }
+}
+
+.hdd-platter { transform-origin: 95px 75px; animation: spinPlatter 2s linear infinite; }
+.hdd-arm { transform-origin: 175px 112px; animation: swingArm 2.4s ease-in-out infinite; }
+.ssd-led-1 { animation: pulseChip 1s ease-in-out infinite; }
+.ssd-led-2 { animation: pulseChip 1s ease-in-out 0.33s infinite; }
+.ssd-led-3 { animation: pulseChip 1s ease-in-out 0.66s infinite; }
+
+.vs-card.shock-alert {
+  animation: shakeHard 0.55s ease;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+}
+
+.vs-card.shock-safe {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+}
+
+.speed-bar-wrap {
+  margin-top: 10px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.speed-track {
+  width: 100%;
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.speed-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+}
+
+.duel-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.duel-action-btn {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--blue);
+  background: #eff6ff;
+  color: var(--blue-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.duel-action-btn:hover { background: var(--blue-light); transform: translateY(-2px); }
+.duel-action-btn.done { background: var(--emerald-light); border-color: var(--emerald); color: #065f46; }
+
+.duel-log {
+  background: #f8fafc;
+  border: 2px solid var(--mission-border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  min-height: 54px;
+}
+
+/* --- Mission 5 : Atelier Conseiller technique --- */
+.m5-cases-list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.case-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 2px solid var(--mission-border);
+  background: #f8fafc;
+}
+
+.case-card.solved {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.case-card.retry {
+  border-color: #f59e0b;
+}
+
+.case-fb {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.case-fb.ok { background: #d1fae5; color: #065f46; }
+.case-fb.ko { background: #fef3c7; color: #92400e; }
+
+.choice-btn.is-correct { background: #d1fae5; border-color: #059669; color: #065f46; }
+.choice-btn.is-wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+/* --- Responsive simulateurs 5A --- */
+@media (max-width: 860px) {
+  .course-recap-grid,
+  .evo-workspace,
+  .tower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .support-detail,
+  .evo-tabs,
+  .evo-reperes {
+    grid-template-columns: 1fr;
+  }
+}

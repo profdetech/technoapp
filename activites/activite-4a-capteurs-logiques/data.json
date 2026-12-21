@@ -1,0 +1,16 @@
+{
+  "id": "activite-4a-capteurs-logiques",
+  "missionId": "4A",
+  "titre": "Mission micro:bit : Les Capteurs Logiques",
+  "description": "Manipule 4 simulateurs (oscilloscope TOR, 5 capteurs, câblage PIR, MakeCode ET/OU) et ouvre chaque cadenas jusqu'au quiz final et au Code Bilan.",
+  "niveau": "4ème",
+  "cycle": "Cycle 4",
+  "theme": "micro:bit & Capteurs",
+  "duree": "45 min",
+  "objectifs": [
+    "Distinguer un signal logique (0/1) d'un signal analogique",
+    "Choisir le bon capteur logique pour un besoin",
+    "Câbler un capteur (GND, 3V, SIG) sur la micro:bit",
+    "Programmer une condition SI... ALORS avec ET / OU"
+  ]
+}

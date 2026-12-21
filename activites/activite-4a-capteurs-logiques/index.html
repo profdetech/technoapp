@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission micro:bit : Les Capteurs Logiques (4ème)</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-top-left">
+          <a href="../../index.html" class="portal-back-link">← Portail</a>
+          <div class="badge-classe" id="badge-classe">🔌 Technologie • 4ème • Cycle 4</div>
+        </div>
+        <div class="hero-right-pills">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">
+            👤 ID : <span id="header-student-id">----</span>
+          </div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
+            <span id="global-prog-text">0 % (0 / 5 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Mission micro:bit : Les Capteurs Logiques</h1>
+      <p class="hero-subtitle">Manipule les simulateurs et ouvre chaque cadenas pour maîtriser les capteurs Tout ou Rien (TOR).</p>
+
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 5 missions" style="display:none;"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Valide la mission précédente pour ouvrir ce cadenas !</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="start-gate" class="mission-panel active">
+      <div class="card start-gate-card">
+        <div class="start-gate-icon">🔐</div>
+        <span class="mission-badge">Identification obligatoire avant démarrage</span>
+        <h2 class="mission-title" style="margin-top:6px;">Saisis ton identifiant élève</h2>
+        <p style="margin-top:8px; color:var(--text-muted); font-size:0.95rem;">
+          Entre ton identifiant de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> ou chiffres <strong>0–9</strong> uniquement, ex. <strong>4B12</strong> ou <strong>L2D8</strong>).
+        </p>
+
+        <div class="start-id-box">
+          <label for="start-student-id" style="display:block; font-weight:800; color:#1e3a8a; margin-bottom:10px;">
+            Identifiant élève (4 caractères) :
+          </label>
+          <input type="text" id="start-student-id" class="start-id-input" maxlength="4" minlength="4" placeholder="4B12" autocomplete="off" autofocus />
+          <div id="start-id-counter" class="start-id-meta">0 / 4 caractères</div>
+          <div id="start-id-error" style="display:none; color:var(--red); font-weight:700; font-size:0.88rem; margin-top:8px;">
+            ⚠️ Ton identifiant doit contenir exactement 4 caractères (lettres A–Z ou chiffres 0–9, sans espace).
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
+        </p>
+
+        <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
+          🚀 Commencer la mission
+        </button>
+      </div>
+    </section>
+
+    <section id="mission-1" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 1 / 5</span>
+          <h2 class="mission-title">⚡ Le signal logique (Tout ou Rien — TOR)</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m1-chk-toggles" class="check-item">☐ 0 / 4 basculements effectués</span>
+          <span id="m1-chk-lock" class="check-item">☐ Défi Cadenas 1 réussi</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>🟢 Capteur Logique (Tout ou Rien - TOR)</h3>
+            <p>Il ne peut envoyer que <strong>2 états possibles</strong> à la carte micro:bit :</p>
+            <ul style="margin-left:18px; margin-top:4px;">
+              <li><strong>État 0 (BAS / Faux)</strong> ➔ Tension = <strong>0 V</strong></li>
+              <li><strong>État 1 (HAUT / Vrai)</strong> ➔ Tension = <strong>3,3 V</strong></li>
+            </ul>
+          </div>
+          <div class="info-box analog">
+            <h3>🌡️ Différence avec un capteur Analogique</h3>
+            <p>Un capteur analogique (ex : température, luminosité) envoie une valeur qui <strong>varie progressivement</strong> (ex : 19,5 °C, 20 °C, 21,2 °C...), pas seulement 0 ou 1.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:10px;">📟 Simulateur : L'Oscilloscope TOR en direct</h3>
+        <div class="oscillo-panel">
+          <div class="oscillo-controls">
+            <button id="tor-push-btn" class="tor-btn" type="button">
+              👆 Appuyer / Maintenir<br><small style="font-weight:600; opacity:0.85;">(ou cliquer pour basculer)</small>
+            </button>
+            <div class="tor-readout">
+              <div class="tor-metric" id="tor-state-box">
+                <small>ÉTAT LOGIQUE</small>
+                <strong id="tor-state-val">0</strong>
+              </div>
+              <div class="tor-metric" id="tor-volt-box">
+                <small>TENSION</small>
+                <strong id="tor-volt-val">0 V</strong>
+              </div>
+            </div>
+          </div>
+          <div class="oscillo-screen">
+            <svg id="oscillo-svg" viewBox="0 0 500 150" width="100%" height="145" role="img" aria-label="Chronogramme du signal logique TOR">
+              <line x1="45" y1="30" x2="490" y2="30" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1.5"/>
+              <line x1="45" y1="120" x2="490" y2="120" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1.5"/>
+              <text x="8" y="34" fill="#4ade80" font-size="11" font-weight="800" font-family="sans-serif">1 (3,3V)</text>
+              <text x="8" y="124" fill="#38bdf8" font-size="11" font-weight="800" font-family="sans-serif">0 (0V)</text>
+              <polyline id="oscillo-line" points="" fill="none" stroke="#4ade80" stroke-width="3" stroke-linejoin="miter"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="lock-box-1" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
+          <p class="lock-waiting-msg">Fais basculer le bouton de l'oscilloscope au moins 4 fois pour débloquer la question !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Quels sont les deux seuls états que peut envoyer un capteur logique (TOR) à une carte micro:bit ?</div>
+            <div class="lock-options" id="lock-opts-1"></div>
+            <div class="lock-feedback" id="lock-fb-1"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission 2 →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+            <div class="force-confirm-bar" id="force-confirm-1">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-2" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 2 / 5</span>
+          <h2 class="mission-title">🔍 Galerie des 5 capteurs logiques courants</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m2-chk-sensors" class="check-item">☐ 0 / 4 capteurs testés</span>
+          <span id="m2-chk-lock" class="check-item">☐ Défi Cadenas 2 réussi</span>
+        </div>
+
+        <p style="margin-bottom:16px; color:var(--text-muted); font-weight:600;">
+          Teste au moins <strong>4 capteurs différents</strong> en cliquant sur leurs boutons d'action pour observer leur sortie passer de <strong>0</strong> à <strong>1</strong> :
+        </p>
+
+        <div id="sensors-grid" class="sensors-grid"></div>
+
+        <div id="lock-box-2" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
+          <p class="lock-waiting-msg">Teste au moins 4 capteurs différents ci-dessus pour débloquer l'énigme !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Mini-énigme : Pour une alarme de fenêtre qui doit détecter l'ouverture SANS aucun contact mécanique entre le battant et le cadre, quel capteur logique choisir ?</div>
+            <div class="lock-options" id="lock-opts-2"></div>
+            <div class="lock-feedback" id="lock-fb-2"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission 3 →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+            <div class="force-confirm-bar" id="force-confirm-2">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-3" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 3 / 5</span>
+          <h2 class="mission-title">🔧 Câbler un capteur logique sur la carte micro:bit</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m3-chk-wire" class="check-item">☐ Câblage validé sans erreur</span>
+          <span id="m3-chk-lock" class="check-item">☐ Défi Cadenas 3 réussi</span>
+        </div>
+
+        <div class="wire-legend">
+          <div class="wire-chip"><span class="wire-dot" style="background:#1e293b;"></span><span><strong>Noir — GND</strong> : Masse (0 V)</span></div>
+          <div class="wire-chip"><span class="wire-dot" style="background:#dc2626;"></span><span><strong>Rouge — 3V / VCC</strong> : Alimentation (+3,3 V)</span></div>
+          <div class="wire-chip"><span class="wire-dot" style="background:#eab308;"></span><span><strong>Jaune — SIG</strong> : Signal vers P0, P1 ou P2</span></div>
+        </div>
+
+        <div class="wiring-stage">
+          <div id="wiring-hint" class="wiring-hint">👆 Étape 1 : Clique sur une borne du capteur PIR (à gauche), puis sur une broche de la micro:bit (à droite).</div>
+          <svg id="wiring-svg" viewBox="0 0 740 310" width="100%" style="max-width:740px;" role="img" aria-label="Atelier de câblage capteur PIR vers carte micro:bit">
+            <rect x="28" y="45" width="150" height="190" rx="14" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+            <circle cx="103" cy="112" r="42" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="103" cy="112" r="28" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="103" y="116" text-anchor="middle" fill="#334155" font-size="13" font-weight="800" font-family="sans-serif">PIR</text>
+            <text x="103" y="65" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">CAPTEUR LOGIQUE</text>
+            <circle id="pir-led" cx="152" cy="65" r="7" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+
+            <g class="pin-clickable" onclick="selectSensorPin('GND')">
+              <rect x="166" y="168" width="26" height="18" rx="4" fill="#1e293b"/>
+              <circle id="s-dot-GND" cx="188" cy="177" r="8" fill="#1e293b" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="158" y="181" text-anchor="end" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">GND</text>
+            </g>
+            <g class="pin-clickable" onclick="selectSensorPin('VCC')">
+              <rect x="166" y="194" width="26" height="18" rx="4" fill="#dc2626"/>
+              <circle id="s-dot-VCC" cx="188" cy="203" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="158" y="207" text-anchor="end" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">VCC</text>
+            </g>
+            <g class="pin-clickable" onclick="selectSensorPin('SIG')">
+              <rect x="166" y="220" width="26" height="18" rx="4" fill="#eab308"/>
+              <circle id="s-dot-SIG" cx="188" cy="229" r="8" fill="#eab308" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="158" y="233" text-anchor="end" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">SIG</text>
+            </g>
+
+            <rect x="440" y="30" width="270" height="230" rx="18" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+            <text x="575" y="58" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="800" font-family="sans-serif">micro:bit</text>
+
+            <circle cx="475" cy="130" r="16" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <text x="475" y="135" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">A</text>
+            <circle cx="675" cy="130" r="16" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <text x="675" y="135" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">B</text>
+
+            <rect x="520" y="78" width="110" height="104" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <g id="wiring-mb-leds"></g>
+
+            <g class="pin-clickable" onclick="selectMbPin('P0')">
+              <rect x="456" y="222" width="38" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle id="m-dot-P0" cx="475" cy="244" r="9" fill="#1e293b" stroke="#fef08a" stroke-width="2.5"/>
+              <text x="475" y="282" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="sans-serif">P0</text>
+            </g>
+            <g class="pin-clickable" onclick="selectMbPin('P1')">
+              <rect x="506" y="222" width="38" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle id="m-dot-P1" cx="525" cy="244" r="9" fill="#1e293b" stroke="#fef08a" stroke-width="2.5"/>
+              <text x="525" y="282" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="sans-serif">P1</text>
+            </g>
+            <g class="pin-clickable" onclick="selectMbPin('P2')">
+              <rect x="556" y="222" width="38" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle id="m-dot-P2" cx="575" cy="244" r="9" fill="#1e293b" stroke="#fef08a" stroke-width="2.5"/>
+              <text x="575" y="282" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="sans-serif">P2</text>
+            </g>
+            <g class="pin-clickable" onclick="selectMbPin('3V')">
+              <rect x="606" y="222" width="38" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle id="m-dot-3V" cx="625" cy="244" r="9" fill="#dc2626" stroke="#fef08a" stroke-width="2.5"/>
+              <text x="625" y="282" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="800" font-family="sans-serif">3V</text>
+            </g>
+            <g class="pin-clickable" onclick="selectMbPin('GND')">
+              <rect x="656" y="222" width="38" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle id="m-dot-GND" cx="675" cy="244" r="9" fill="#1e293b" stroke="#fef08a" stroke-width="2.5"/>
+              <text x="675" y="282" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="sans-serif">GND</text>
+            </g>
+
+            <g id="wires-layer"></g>
+          </svg>
+
+          <div class="wiring-actions">
+            <button type="button" class="btn-primary" onclick="testWiring()">⚡ Tester le câblage</button>
+            <button type="button" class="btn-secondary" onclick="clearWires()">🗑️ Effacer les fils</button>
+          </div>
+          <div id="wiring-feedback" class="wiring-feedback" role="alert"></div>
+        </div>
+
+        <div id="lock-box-3" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 3</div>
+          <p class="lock-waiting-msg">Réussis le câblage du capteur PIR sur la carte micro:bit pour débloquer la question !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Sur quelles broches de la carte micro:bit peut-on brancher le fil Signal (SIG) d'un capteur logique ?</div>
+            <div class="lock-options" id="lock-opts-3"></div>
+            <div class="lock-feedback" id="lock-fb-3"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission 4 →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+            <div class="force-confirm-bar" id="force-confirm-3">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(3)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(3)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-4" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 4 / 5</span>
+          <h2 class="mission-title">🧩 Programmer la micro:bit (SI... ALORS... et ET / OU)</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m4-chk-prog" class="check-item">☐ Programme alarme correct</span>
+          <span id="m4-chk-truth" class="check-item">☐ 0 / 4 combinaisons testées</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>🔗 Opérateur logique ET</h3>
+            <p>La condition est <strong>VRAIE</strong> uniquement si les <strong>deux capteurs</strong> respectent la condition en même temps.</p>
+          </div>
+          <div class="info-box analog">
+            <h3>🔀 Opérateur logique OU</h3>
+            <p>La condition est <strong>VRAIE</strong> dès qu'<strong>au moins un</strong> des deux capteurs respecte la condition.</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom:14px; font-weight:700; color:#1e3a8a;">
+          🎯 Scénario : Programme l'alarme de la salle informatique pour qu'elle affiche l'icône <strong>Alarme</strong> UNIQUEMENT quand un mouvement est détecté (<strong>P0 = 1</strong>) <strong>ET</strong> que la clé d'activation est tournée (<strong>P1 = 1</strong>). Sinon, affiche <strong>OK</strong> ou <strong>Vide</strong>.
+        </p>
+
+        <div class="m4-grid">
+          <div>
+            <div class="inputs-row">
+              <div class="input-toggle-card" id="in-card-p0">
+                <div style="font-weight:800; font-size:0.92rem;">🚶 Broche P0 : Capteur PIR</div>
+                <small id="in-lbl-p0" style="color:var(--text-muted); font-weight:700;">Aucun mouvement (0)</small>
+                <button type="button" class="toggle-switch-btn" onclick="toggleM4Input('p0')">Basculer P0 (0 / 1)</button>
+              </div>
+              <div class="input-toggle-card" id="in-card-p1">
+                <div style="font-weight:800; font-size:0.92rem;">🔑 Broche P1 : Clé Alarme</div>
+                <small id="in-lbl-p1" style="color:var(--text-muted); font-weight:700;">Alarme désactivée (0)</small>
+                <button type="button" class="toggle-switch-btn" onclick="toggleM4Input('p1')">Basculer P1 (0 / 1)</button>
+              </div>
+            </div>
+
+            <div class="makecode-wrap">
+              <div class="mc-block-forever">
+                toujours :
+                <div class="mc-block-if">
+                  <div class="mc-cond-row">
+                    <span>si</span>
+                    <span class="mc-pin-pill">
+                      lire broche P0 =
+                      <select id="mc-p0" class="mc-select" onchange="updateM4Sim()">
+                        <option value="1">1</option>
+                        <option value="0" selected>0</option>
+                      </select>
+                    </span>
+                    <select id="mc-op" class="mc-select" onchange="updateM4Sim()">
+                      <option value="OU" selected>OU</option>
+                      <option value="ET">ET</option>
+                    </select>
+                    <span class="mc-pin-pill">
+                      lire broche P1 =
+                      <select id="mc-p1" class="mc-select" onchange="updateM4Sim()">
+                        <option value="1">1</option>
+                        <option value="0" selected>0</option>
+                      </select>
+                    </span>
+                  </div>
+                  <div>alors</div>
+                  <div class="mc-action-row">
+                    <span>afficher icône</span>
+                    <select id="mc-then" class="mc-select" onchange="updateM4Sim()">
+                      <option value="ALARME">🚨 Alarme (!)</option>
+                      <option value="COEUR" selected>❤️ Cœur</option>
+                      <option value="CROIX">❌ Croix</option>
+                    </select>
+                  </div>
+                  <div>sinon</div>
+                  <div class="mc-action-row">
+                    <span>afficher icône</span>
+                    <select id="mc-else" class="mc-select" onchange="updateM4Sim()">
+                      <option value="OK" selected>✅ OK (V)</option>
+                      <option value="VIDE">⬛ Vide</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <table class="truth-table" aria-label="Table de vérité de l'alarme">
+              <thead>
+                <tr>
+                  <th>P0 (PIR)</th>
+                  <th>P1 (Clé)</th>
+                  <th>Résultat programme</th>
+                  <th>Testé ?</th>
+                </tr>
+              </thead>
+              <tbody id="truth-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="microbit-sim-box">
+            <h3 style="margin-bottom:8px; color:var(--purple);">Simulateur micro:bit</h3>
+            <svg viewBox="0 0 240 205" width="100%" style="max-width:240px;" role="img" aria-label="Matrice LED 5x5 de la micro:bit">
+              <rect x="10" y="8" width="220" height="185" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+              <text x="120" y="30" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="800" font-family="sans-serif">micro:bit</text>
+              <circle cx="38" cy="100" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+              <text x="38" y="105" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">A</text>
+              <circle cx="202" cy="100" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+              <text x="202" y="105" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">B</text>
+              <rect x="65" y="45" width="110" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <g id="sim-led-matrix"></g>
+            </svg>
+            <div id="sim-status-text" style="margin-top:8px; font-weight:800; color:var(--text-main);">Affichage actuel : OK</div>
+          </div>
+        </div>
+
+        <div id="lock-box-4" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 4</div>
+          <p class="lock-waiting-msg" id="m4-lock-msg">Configure le programme correctement (P0 = 1 ET P1 = 1 ➔ Alarme) et teste les 4 combinaisons de capteurs (0/0, 0/1, 1/0, 1/1) pour ouvrir le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-feedback show ok" id="lock-fb-4">🔓 Bravo ! Ton programme d'alarme fonctionne parfaitement et tu as vérifié les 4 cas de la table de vérité !</div>
+            <button type="button" class="btn-next-mission show" id="btn-next-4" onclick="goToMission(5)">Accéder à l'Épreuve Finale (Mission 5) →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+            <div class="force-confirm-bar" id="force-confirm-4">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(4)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(4)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-5" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 5 / 5 — Épreuve Finale</span>
+          <h2 class="mission-title">🏆 Quiz Final (8 questions) &amp; Bilan</h2>
+        </div>
+
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 8</span>
+            <span id="q-score-live">Score : 0 / 8</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 12.5%;"></div>
+          </div>
+
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
+
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Capteurs Logiques &amp; micro:bit (4ème)</h2>
+            <div id="bilan-score" class="bilan-score">0 / 8 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#166534;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
+            </div>
+            <div class="bilan-col">
+              <h4 style="color:#9a3412;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
+            </div>
+          </div>
+
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
+
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu recommencer le quiz pour améliorer ton score ou terminer maintenant et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, il ne sera plus possible de refaire le quiz.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
+
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé et ne peut plus être refait.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
+    <div class="prof-active-badge" id="prof-badge">
+      <span>🔓 Mode Prof actif</span>
+      <button type="button" class="prof-reset-btn" id="btn-open-prof-panel">📊 Ouvrir le Décodeur</button>
+      <button type="button" class="prof-reset-btn" id="btn-reset-prof">Réinitialiser</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
+    <div class="modal-card objectives-modal-card">
+      <span class="mission-badge" style="margin-bottom:8px;">Mission micro:bit • 4ème</span>
+      <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de cette mission, tu sauras :</p>
+      <ul class="objectives-modal-list">
+        <li><span>✅</span><span>Distinguer un signal logique (0/1) d'un signal analogique</span></li>
+        <li><span>✅</span><span>Choisir le bon capteur logique pour un besoin</span></li>
+        <li><span>✅</span><span>Câbler un capteur (GND, 3V, SIG) sur la micro:bit</span></li>
+        <li><span>✅</span><span>Programmer une condition SI... ALORS avec ET / OU</span></li>
+      </ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn-primary" id="btn-close-objectives" style="padding:11px 22px;">🚀 C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+    <div class="modal-card">
+      <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Saisis le code secret enseignant pour accéder au pilotage et au décodeur de classe :</p>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Code secret..." autocomplete="off" />
+      <div id="prof-error" class="modal-error">❌ Code incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="prof-panel-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
+    <div class="prof-panel-card">
+      <div class="prof-panel-header">
+        <h2 id="prof-panel-title" style="font-size:1.35rem; color:var(--purple);">👩‍🏫 Espace Enseignant — Pilotage &amp; Décodeur de Classe</h2>
+        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:7px 14px;">✕ Fermer</button>
+      </div>
+
+      <div class="prof-pilot-bar">
+        <button type="button" class="btn-primary" id="btn-prof-unlock-all" style="padding:8px 14px; font-size:0.88rem;">🔓 Tout débloquer (les 5 missions)</button>
+        <button type="button" class="btn-secondary" id="btn-prof-reset-all" style="padding:8px 14px; font-size:0.88rem;">🔄 Réinitialiser le parcours</button>
+        <button type="button" class="btn-secondary" id="btn-prof-test-logs" style="padding:8px 14px; font-size:0.88rem; border-color:#2563eb; color:#1d4ed8;">📡 Tester les logs Sheets</button>
+        <button type="button" class="btn-secondary" id="btn-prof-quit" style="padding:8px 14px; font-size:0.88rem; border-color:#fca5a5; color:#991b1b;">🚪 Quitter le Mode Prof</button>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Décodeur de Classe (Codes Bilan Universels — 41 car. fixes)</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        Colle un ou plusieurs Codes Bilan (un élève par ligne, avec ou sans nom devant, ex. <code>Lucas : 4A-L2D8-07-08-14-DF00-00-131042-X7W9-K4F9</code>) :
+      </p>
+      <textarea id="prof-decoder-input" class="prof-textarea" placeholder="Colle ici les codes bilan de la classe..."></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" class="btn-primary" id="btn-decode-codes">🔍 Analyser les codes</button>
+        <button type="button" class="btn-secondary" id="btn-decode-samples">🧪 Tester avec 4 exemples</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="display:none; border-color:#16a34a; color:#166534;">📥 Exporter en CSV</button>
+      </div>
+
+      <div id="prof-decoder-results"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

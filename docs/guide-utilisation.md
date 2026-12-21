@@ -1,0 +1,13 @@
+# Guide d'utilisation
+
+## Ajouter une activité manuellement
+1. Dupliquez le dossier `activites/_template/` et renommez-le (ex. `activites/activite-02-reseaux/`).
+2. Modifiez `data.json` pour définir le contenu et les questions du quiz.
+3. Ajoutez l'activité dans `catalog.json` à la racine du projet.
+
+## Ajouter une activité avec Antigravity
+Demandez simplement à Antigravity :
+> « Utilise le workflow `.agent/workflows/nouvelle-activite.md` pour créer une nouvelle activité de niveau 4e sur le thème [votre thème] avec 5 questions de quiz. »
+
+## Suivi élève
+Les scores sont enregistrés localement dans le navigateur (`localStorage`) via `shared/js/storage.js` et apparaissent sous forme de badge sur le portail principal.

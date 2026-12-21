@@ -1,0 +1,335 @@
+{
+  "id": "activite-5a-stockage-numerique",
+  "missionId": "5A",
+  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4",
+  "badgeModal": "🔌 Technologie • 5ème • Cycle 4 • Mission 5A",
+  "titre": "Mission 5A : Le Stockage Numérique",
+  "description": "Explore les unités de volume, l'histoire des supports, la miniaturisation, le duel HDD/SSD et choisis le bon support à travers 5 missions et un quiz final.",
+  "sousTitre": "Explore les unités de volume, l'histoire des supports, la miniaturisation, les technologies HDD/SSD et le choix du bon support pour obtenir ton Code Bilan !",
+  "bilanTitre": "🎓 Bilan Final — Mission 5A : Le Stockage Numérique",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Stockage numérique",
+  "duree": "50 min",
+  "objectifs": [
+    "Convertir les unités de stockage (de l'octet au Téraoctet) et évaluer la place occupée par des fichiers courants.",
+    "Identifier les supports de stockage historiques (de la carte perforée et la cassette K7 jusqu'au SSD et au Cloud).",
+    "Expliquer la miniaturisation et comparer l'évolution des capacités des disques durs, clés USB et cartes mémoire.",
+    "Distinguer un disque dur mécanique (HDD) d'un SSD et choisir le support adapté à chaque besoin."
+  ],
+  "etapes": [
+    "1. Volumes & Labo",
+    "2. Frise",
+    "3. Évolution",
+    "4. HDD vs SSD",
+    "5. Bon support",
+    "6. Quiz Final"
+  ],
+  "cadenas": {
+    "1": {
+      "options": [
+        "100 Mo, et oui la photo de 3 Mo tient largement dans 500 Ko",
+        "1 000 Mo, et non : 3 Mo = 3 000 Ko, soit 6 fois trop gros pour une K7 de 500 Ko !",
+        "10 000 Mo, et uniquement si le fichier est renommé"
+      ],
+      "answer": 1,
+      "hint": "Indice : On multiplie par 1 000 à chaque marche (1 Go = 1 000 Mo) et 3 Mo = 3 000 Ko.",
+      "okMsg": "Bravo ! 1 Go = 1 000 Mo, et une photo de 3 Mo (3 000 Ko) déborde d'une K7 de 500 Ko. Cadenas 1 ouvert !"
+    },
+    "2": {
+      "options": [
+        "Elle pesait plus d'une tonne et nécessitait un chariot élévateur",
+        "Sa lecture était lente et séquentielle : il fallait rembobiner la bande magnétique !",
+        "Elle utilisait un rayon laser bleu très fragile"
+      ],
+      "answer": 1,
+      "hint": "Indice : Relis la fiche de la Cassette magnétique (K7) ⭐ dans la frise chronologique !",
+      "okMsg": "Exact ! Il fallait rembobiner la bande magnétique pour lire les programmes. Cadenas 2 ouvert !"
+    },
+    "3": {
+      "options": [
+        "Leur capacité a diminué au fil des années pour économiser de la place",
+        "Leur capacité a été multipliée par des milliers tout en devenant plus compacts (miniaturisation)",
+        "Leur capacité est restée bloquée à 8 Mo depuis l'an 2000"
+      ],
+      "answer": 1,
+      "hint": "Indice : Observe le badge multiplicateur (× 125 000 !) quand tu déplaces le curseur temporel.",
+      "okMsg": "Parfait ! C'est la miniaturisation : toujours plus de stockage dans moins d'espace. Cadenas 3 ouvert !"
+    },
+    "4": {
+      "options": [
+        "Parce qu'il contient un gros plateau en métal qui tourne très vite",
+        "Parce qu'il utilise des puces de mémoire flash sans aucune pièce mécanique en mouvement",
+        "Parce qu'il fonctionne avec une bande magnétique rembobinable"
+      ],
+      "answer": 1,
+      "hint": "Indice : Compare les deux schémas animés : aucune pièce ne bouge dans le SSD !",
+      "okMsg": "Bravo ! Sans aucune pièce mobile, le SSD est rapide, silencieux et résiste aux chocs. Cadenas 4 ouvert !"
+    },
+    "5": {
+      "options": [
+        "Une disquette 3,5\" dans l'appareil photo et une cassette K7 dans le PC portable",
+        "Une carte mémoire SD/microSD dans l'appareil photo et un SSD dans le PC portable",
+        "Un disque dur HDD de 1 tonne dans l'appareil photo et un CD-ROM dans le PC portable"
+      ],
+      "answer": 1,
+      "hint": "Indice : Il faut un support minuscule pour l'appareil photo et un disque rapide sans pièce mobile pour le PC portable !",
+      "okMsg": "Parfait ! Carte SD/microSD pour l'appareil photo compact et SSD rapide résistant aux chocs pour le PC portable. Cadenas 5 ouvert !"
+    }
+  },
+  "units": [
+    { "id": "o", "cls": "u-o", "title": "1 Octet (o)", "rule": "Unité de base", "repere": "1 lettre tapée au clavier" },
+    { "id": "ko", "cls": "u-ko", "title": "1 Kilooctet (Ko)", "rule": "= 1 000 o", "repere": "1 page de texte" },
+    { "id": "mo", "cls": "u-mo", "title": "1 Mégaoctet (Mo)", "rule": "= 1 000 Ko", "repere": "1 photo (3 Mo) ou 1 MP3 (4 Mo)" },
+    { "id": "go", "cls": "u-go", "title": "1 Gigaoctet (Go)", "rule": "= 1 000 Mo", "repere": "1 film HD (4 Go) ou 1 jeu (60 Go)" },
+    { "id": "to", "cls": "u-to", "title": "1 Téraoctet (To)", "rule": "= 1 000 Go", "repere": "250 films HD ou 300 000 photos" }
+  ],
+  "labSupports": [
+    { "id": "k7", "name": "Cassette K7", "label": "500 Ko", "capKB": 500, "icon": "📼" },
+    { "id": "floppy", "name": "Disquette", "label": "1,44 Mo", "capKB": 1440, "icon": "💾" },
+    { "id": "cd", "name": "CD-ROM", "label": "700 Mo", "capKB": 700000, "icon": "💿" },
+    { "id": "usb32", "name": "Clé USB", "label": "32 Go", "capKB": 32000000, "icon": "🔌" },
+    { "id": "sd128", "name": "Carte microSD", "label": "128 Go", "capKB": 128000000, "icon": "💳" },
+    { "id": "hdd1t", "name": "Disque Dur HDD", "label": "1 To", "capKB": 1000000000, "icon": "⚙️" }
+  ],
+  "labFiles": [
+    { "key": "doc", "name": "Devoir texte", "sizeKB": 50, "label": "50 Ko", "icon": "📄" },
+    { "key": "photo", "name": "Photo", "sizeKB": 3000, "label": "3 Mo", "icon": "📷" },
+    { "key": "song", "name": "Chanson MP3", "sizeKB": 4000, "label": "4 Mo", "icon": "🎵" },
+    { "key": "movie", "name": "Film HD", "sizeKB": 4000000, "label": "4 Go", "icon": "🎬" },
+    { "key": "game", "name": "Jeu vidéo", "sizeKB": 60000000, "label": "60 Go", "icon": "🎮" }
+  ],
+  "supportsHistoriques": [
+    {
+      "id": "perfo", "year": "1950s", "name": "Carte perforée", "star": false,
+      "tech": "Mécanique", "techCls": "tech-meca", "cap": "~80 octets",
+      "repere": "📝 À peine 1 petite phrase de 80 lettres !",
+      "anecdote": "Les informations étaient codées par des trous percés dans du carton."
+    },
+    {
+      "id": "ramac", "year": "1956", "name": "IBM 305 RAMAC", "star": false,
+      "tech": "Magnétique", "techCls": "tech-mag", "cap": "5 Mo (1 tonne !)",
+      "repere": "🎵 À peine 1 chanson MP3... pour la taille d'un réfrigérateur !",
+      "anecdote": "Tout premier disque dur de l'histoire : il fallait un chariot élévateur pour le déplacer."
+    },
+    {
+      "id": "k7", "year": "1970s-80s", "name": "Cassette K7", "star": true,
+      "tech": "Magnétique (bande)", "techCls": "tech-mag", "cap": "500 Ko à 1 Mo",
+      "repere": "📄 Quelques textes ou 1 mini-jeu rétro, mais même pas 1 photo moderne !",
+      "anecdote": "Utilisée sur les premiers ordinateurs familiaux (Amstrad CPC, Thomson MO5). Sa lecture était lente et séquentielle : il fallait rembobiner la bande !"
+    },
+    {
+      "id": "disquette", "year": "1984", "name": "Disquette 3,5\"", "star": false,
+      "tech": "Magnétique", "techCls": "tech-mag", "cap": "1,44 Mo",
+      "repere": "📷 Même pas 1 photo moderne de smartphone (3 Mo) !",
+      "anecdote": "Son dessin est encore utilisé aujourd'hui comme icône « Enregistrer »."
+    },
+    {
+      "id": "cd", "year": "1985", "name": "CD-ROM", "star": false,
+      "tech": "Optique (laser)", "techCls": "tech-opt", "cap": "700 Mo",
+      "repere": "🎵 Environ 175 chansons MP3.",
+      "anecdote": "Un rayon laser lit des creux microscopiques gravés sur le disque. 1 CD = presque 500 disquettes !"
+    },
+    {
+      "id": "hdd", "year": "1990s-2000s", "name": "Disque Dur HDD", "star": true,
+      "tech": "Magnétique", "techCls": "tech-mag", "cap": "10 Go à plusieurs To",
+      "repere": "🎬 De quelques films HD jusqu'à des milliers aujourd'hui.",
+      "anecdote": "Le disque dur grand public a permis de stocker systèmes, jeux et photos sur tous les PC."
+    },
+    {
+      "id": "usb", "year": "2000", "name": "Clé USB", "star": false,
+      "tech": "Mémoire Flash", "techCls": "tech-fl", "cap": "8 Mo à 1 To",
+      "repere": "📷 De 2 photos en 2000 jusqu'à 250 films HD aujourd'hui !",
+      "anecdote": "Compacte et solide, elle a définitivement remplacé la disquette."
+    },
+    {
+      "id": "microsd", "year": "2005", "name": "Carte microSD", "star": false,
+      "tech": "Mémoire Flash", "techCls": "tech-fl", "cap": "128 Mo à 2 To",
+      "repere": "📷 Jusqu'à 600 000 photos sur la taille d'un ongle !",
+      "anecdote": "Indispensable dans les smartphones, drones, caméras et consoles portables."
+    },
+    {
+      "id": "ssd", "year": "2015+", "name": "SSD NVMe", "star": false,
+      "tech": "Mémoire Flash", "techCls": "tech-fl", "cap": "500 Go à 4 To",
+      "repere": "⚡ Ultra-rapide : démarre un ordinateur en quelques secondes !",
+      "anecdote": "Aucune pièce mécanique : silencieux, ultra-rapide et résistant aux chocs."
+    },
+    {
+      "id": "cloud", "year": "2010+", "name": "Cloud / Datacenter", "star": false,
+      "tech": "Réseau / Serveurs", "techCls": "tech-net", "cap": "Quasiment illimité",
+      "repere": "🌍 Tes fichiers accessibles partout via Internet.",
+      "anecdote": "Les données sont stockées sur de vrais disques durs et SSD dans des bâtiments géants : les datacenters."
+    }
+  ],
+  "evolution": {
+    "hdd": {
+      "title": "Disque Dur (HDD)", "color": "#ea580c", "activeCls": "active-hdd",
+      "steps": [
+        { "y": "1956", "cap": "5 Mo", "pct": 12, "mult": "Référence (× 1)", "rep1": "🎵 1 chanson", "rep2": "📦 Taille d'un frigo (1 tonne)" },
+        { "y": "1980", "cap": "5 Mo (5,25\")", "pct": 25, "mult": "100 fois plus petit !", "rep1": "🎵 1 chanson", "rep2": "📦 Format boîtier PC" },
+        { "y": "1995", "cap": "1 Go", "pct": 48, "mult": "× 200 par rapport à 1956 !", "rep1": "🎵 250 chansons", "rep2": "📦 Format 3,5\" (dans le PC)" },
+        { "y": "2007", "cap": "1 To", "pct": 76, "mult": "× 200 000 par rapport à 1956 !", "rep1": "🎬 250 films HD", "rep2": "📦 Tient dans la main" },
+        { "y": "2024", "cap": "24 To", "pct": 100, "mult": "🚀 × 4 800 000 fois plus !", "rep1": "🎬 6 000 films HD", "rep2": "📦 Tient toujours dans la main" }
+      ]
+    },
+    "usb": {
+      "title": "Clé USB", "color": "#059669", "activeCls": "active-usb",
+      "steps": [
+        { "y": "2000", "cap": "8 Mo", "pct": 14, "mult": "Référence (× 1)", "rep1": "📷 2 photos", "rep2": "📏 Taille d'un pouce" },
+        { "y": "2005", "cap": "1 Go", "pct": 42, "mult": "× 125 par rapport à 2000 !", "rep1": "🎵 250 chansons", "rep2": "📏 Même taille dans la poche" },
+        { "y": "2012", "cap": "32 Go", "pct": 72, "mult": "× 4 000 par rapport à 2000 !", "rep1": "🎬 8 films HD", "rep2": "📏 Toujours minuscule" },
+        { "y": "2024", "cap": "1 To", "pct": 100, "mult": "🚀 × 125 000 fois plus !", "rep1": "🎬 250 films HD", "rep2": "📏 Même taille dans la poche !" }
+      ]
+    },
+    "sd": {
+      "title": "Carte Mémoire (SD / microSD)", "color": "#4f46e5", "activeCls": "active-sd",
+      "steps": [
+        { "y": "2000", "cap": "SD 64 Mo", "pct": 15, "mult": "Référence (× 1)", "rep1": "📷 20 photos", "rep2": "📏 Taille d'un timbre-poste" },
+        { "y": "2005", "cap": "microSD 128 Mo", "pct": 38, "mult": "× 2 et 4 fois plus petite !", "rep1": "📷 40 photos", "rep2": "📏 Taille d'un ongle !" },
+        { "y": "2014", "cap": "128 Go", "pct": 72, "mult": "× 2 000 par rapport à 2000 !", "rep1": "🎬 32 films HD", "rep2": "📏 Taille d'un ongle !" },
+        { "y": "2024", "cap": "2 To", "pct": 100, "mult": "🚀 × 31 250 fois plus !", "rep1": "🎬 500 films HD", "rep2": "📏 Toujours la taille d'un ongle !" }
+      ]
+    }
+  },
+  "conseillerChoices": [
+    { "id": "microsd", "label": "💳 Carte microSD" },
+    { "id": "usb", "label": "🔌 Clé USB" },
+    { "id": "ssd", "label": "⚡ Disque SSD interne" },
+    { "id": "hdd", "label": "⚙️ Disque Dur externe HDD (4 To)" },
+    { "id": "cloud", "label": "☁️ Cloud / ENT" }
+  ],
+  "conseillerCases": [
+    {
+      "id": 1, "icon": "🎥",
+      "title": "Situation 1 : Caméra d’action sur un casque de VTT",
+      "desc": "« Je veux filmer mes descentes en VTT en vidéo HD (environ 25 Go) avec une mini-caméra fixée sur mon casque, soumise à de fortes secousses. »",
+      "answer": "microsd",
+      "okWhy": "Exact ! La carte microSD a la taille d’un ongle, offre jusqu’à 2 To et utilise de la mémoire flash qui résiste parfaitement aux secousses.",
+      "koHint": "Attention au format et aux vibrations : il faut un support minuscule sans aucune pièce mécanique !"
+    },
+    {
+      "id": 2, "icon": "🎒",
+      "title": "Situation 2 : Exposé de Technologie au collège",
+      "desc": "« Je dois apporter mon diaporama de 18 Mo au collège pour le projeter en classe, dans une salle où il n’y a pas d’accès Internet. »",
+      "answer": "usb",
+      "okWhy": "Bravo ! La clé USB tient dans la trousse, stocke facilement 18 Mo et se branche sur n’importe quel ordinateur sans connexion Internet.",
+      "koHint": "La salle n’a pas Internet et l’élève doit transporter son fichier dans sa trousse !"
+    },
+    {
+      "id": 3, "icon": "💻",
+      "title": "Situation 3 : Accélérer un ordinateur portable",
+      "desc": "« Mon ordinateur portable met plus de 2 minutes à démarrer et je le transporte tous les jours dans mon sac à dos. Quel disque principal installer dedans ? »",
+      "answer": "ssd",
+      "okWhy": "Parfait ! Un SSD interne démarre l’ordinateur en quelques secondes et ne craint pas les chocs dans le sac à dos (aucune pièce mobile).",
+      "koHint": "Il s’agit du disque principal interne d’un PC portable qui doit démarrer vite et résister aux chocs !"
+    },
+    {
+      "id": 4, "icon": "🎬",
+      "title": "Situation 4 : Archives vidéo familiales (3,5 To)",
+      "desc": "« Mes parents veulent sauvegarder à la maison 3 500 Go (3,5 To) de vidéos et photos de famille sur un boîtier posé sur le bureau, avec un budget limité. »",
+      "answer": "hdd",
+      "okWhy": "Bien vu ! Pour archiver plusieurs Téraoctets à la maison à petit prix, le disque dur externe HDD offre le meilleur rapport capacité / prix.",
+      "koHint": "Regarde la très grande capacité demandée (3,5 To = 3 500 Go) et le budget limité pour un usage fixe à la maison !"
+    },
+    {
+      "id": 5, "icon": "🤝",
+      "title": "Situation 5 : Travail de groupe à distance",
+      "desc": "« Trois élèves de 5ème doivent rédiger ensemble un dossier depuis chez eux le week-end, sans se déplacer ni s’échanger de matériel. »",
+      "answer": "cloud",
+      "okWhy": "Exact ! Le Cloud (ou l’ENT du collège) permet de stocker les fichiers sur des serveurs distants et de collaborer à plusieurs via Internet.",
+      "koHint": "Les élèves travaillent chacun chez eux en même temps sans s’échanger d’objet physique !"
+    }
+  ],
+  "quiz": [
+    {
+      "id": 0, "topic": "Ordre des unités (o à To)",
+      "q": "Quel ordre range les unités de stockage de la plus PETITE à la plus GRANDE ?",
+      "opts": ["o < Ko < Mo < Go < To", "To < Go < Mo < Ko < o", "o < Mo < Ko < Go < To"],
+      "ans": 0,
+      "why": "On multiplie par 1 000 à chaque marche : o < Ko < Mo < Go < To."
+    },
+    {
+      "id": 1, "topic": "Règle du × 1 000",
+      "q": "Combien vaut 1 Téraoctet (1 To) en Gigaoctets ?",
+      "opts": ["100 Go", "1 000 Go", "10 000 Go"],
+      "ans": 1,
+      "why": "1 To = 1 000 Go (soit environ 250 films HD)."
+    },
+    {
+      "id": 2, "topic": "La Cassette magnétique (K7)",
+      "q": "Quelle affirmation est VRAIE à propos de la Cassette magnétique (K7) des années 1970-1980 ?",
+      "opts": [
+        "Elle stockait 1 To de données en quelques secondes",
+        "Elle utilisait une bande magnétique (~500 Ko à 1 Mo) à lecture lente qu'il fallait rembobiner",
+        "Elle utilisait un rayon laser bleu"
+      ],
+      "ans": 1,
+      "why": "La K7 (utilisée sur Amstrad CPC, Thomson MO5) stockait les données sur une bande magnétique à lecture séquentielle."
+    },
+    {
+      "id": 3, "topic": "IBM 305 RAMAC (1956)",
+      "q": "En 1956, le premier disque dur IBM 305 RAMAC pesait 1 tonne pour stocker :",
+      "opts": ["5 To", "5 Go", "5 Mo"],
+      "ans": 2,
+      "why": "Il stockait seulement 5 Mo, soit à peine 1 chanson MP3 ou 1 photo !"
+    },
+    {
+      "id": 4, "topic": "Capacité d'une disquette",
+      "q": "Une disquette de 1,44 Mo peut-elle stocker une photo moderne de smartphone de 3 Mo ?",
+      "opts": [
+        "Oui, il restera même la moitié de la place libre",
+        "Non, car 3 Mo est plus du double de 1,44 Mo",
+        "Oui, mais uniquement si la photo est en couleurs"
+      ],
+      "ans": 1,
+      "why": "3 Mo est plus du double de la capacité d'une disquette (1,44 Mo) : le fichier est trop lourd."
+    },
+    {
+      "id": 5, "topic": "Évolution de la Clé USB",
+      "q": "Entre l'an 2000 (8 Mo) et 2024 (1 To), la capacité d'une clé USB a été multipliée par :",
+      "opts": ["Environ 10", "Environ 125 000", "Elle n'a pas changé"],
+      "ans": 1,
+      "why": "1 000 000 Mo ÷ 8 Mo = 125 000 fois plus dans la même taille de poche !"
+    },
+    {
+      "id": 6, "topic": "Miniaturisation (carte microSD)",
+      "q": "Quelle est la particularité d'une carte microSD moderne ?",
+      "opts": [
+        "Elle a la taille d'un ongle mais stocke jusqu'à 2 To",
+        "Elle fonctionne avec un plateau métallique qui tourne",
+        "Elle pèse près de 500 grammes"
+      ],
+      "ans": 0,
+      "why": "C'est un exemple spectaculaire de miniaturisation grâce à la mémoire flash."
+    },
+    {
+      "id": 7, "topic": "Différence HDD vs SSD",
+      "q": "Pourquoi un SSD est-il plus rapide et résiste-t-il mieux aux chocs qu'un disque dur HDD ?",
+      "opts": [
+        "Il utilise des puces de mémoire flash sans aucune pièce mécanique en mouvement",
+        "Son plateau métallique tourne plus lentement",
+        "Il fonctionne avec une bande magnétique"
+      ],
+      "ans": 0,
+      "why": "Le SSD utilise des puces électroniques (mémoire flash) sans plateau ni bras mobile."
+    },
+    {
+      "id": 8, "topic": "Support pour caméra / drone",
+      "q": "Quel support de stockage faut-il choisir pour filmer avec un drone ou une caméra d'action soumise aux vibrations ?",
+      "opts": [
+        "Une carte microSD (minuscule et mémoire flash sans pièce mobile)",
+        "Un disque dur mécanique HDD",
+        "Une disquette 3,5 pouces"
+      ],
+      "ans": 0,
+      "why": "La carte microSD a la taille d'un ongle et fonctionne avec de la mémoire flash insensible aux secousses."
+    },
+    {
+      "id": 9, "topic": "Support adapté au besoin",
+      "q": "Pour apporter facilement un exposé de 15 Mo au collège dans une salle sans connexion Internet, quel support est le plus pratique ?",
+      "opts": ["Une clé USB", "Un serveur Cloud en ligne", "Une carte perforée"],
+      "ans": 0,
+      "why": "La clé USB tient dans la poche ou la trousse et se branche directement sur l'ordinateur sans Internet."
+    }
+  ]
+}

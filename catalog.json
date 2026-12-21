@@ -1,0 +1,42 @@
+{
+  "titre": "Portail d'activités interactives",
+  "description": "Sélectionnez une activité pour démarrer votre parcours.",
+  "activites": [
+    {
+      "id": "activite-01-decouverte",
+      "code": "01",
+      "type": "📘 Activité",
+      "icone": "🎯",
+      "titre": "Activité 1 — Découverte du parcours",
+      "description": "Exemple d'activité interactive prête à l'emploi avec fiche notionnelle et quiz autocorrectif.",
+      "niveau": "Cycle 4",
+      "niveauCourt": "Cycle 4",
+      "theme": "Découverte",
+      "path": "./activites/activite-01-decouverte/index.html"
+    },
+    {
+      "id": "activite-4a-capteurs-logiques",
+      "code": "4A",
+      "type": "🔐 Mission",
+      "icone": "⚡",
+      "titre": "Mission 4A — micro:bit : Les Capteurs Logiques",
+      "description": "Manipule 4 simulateurs (oscilloscope TOR, 5 capteurs, câblage PIR, MakeCode ET/OU) et ouvre chaque cadenas jusqu'au quiz final et au Code Bilan.",
+      "niveau": "4ème",
+      "niveauCourt": "4e",
+      "theme": "micro:bit & Capteurs",
+      "path": "./activites/activite-4a-capteurs-logiques/index.html"
+    },
+    {
+      "id": "activite-5a-stockage-numerique",
+      "code": "5A",
+      "type": "🔐 Mission",
+      "icone": "💾",
+      "titre": "Mission 5A — Le Stockage Numérique",
+      "description": "Explore les unités de volume, l'histoire des supports, la miniaturisation, le duel HDD/SSD et choisis le bon support à travers 5 missions et un quiz final.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Stockage numérique",
+      "path": "./activites/activite-5a-stockage-numerique/index.html"
+    }
+  ]
+}

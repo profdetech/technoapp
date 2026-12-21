@@ -1,0 +1,23 @@
+{
+  "id": "activite-template",
+  "titre": "Titre de l'activité",
+  "objectif": "Décrire ici l'objectif pédagogique principal.",
+  "sections": [
+    {
+      "titre": "1. Notions essentielles",
+      "contenu": "Insérez ici le texte explicatif de votre activité."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Exemple de question ?",
+      "options": [
+        "Réponse A",
+        "Réponse B",
+        "Réponse C"
+      ],
+      "answer": 0,
+      "explanation": "Explication affichée après validation."
+    }
+  ]
+}

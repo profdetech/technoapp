@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technologie 5ème — Mission 5A : Le Stockage Numérique</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-top-left">
+          <a href="../../index.html" class="portal-back-link">← Portail</a>
+          <button type="button" id="badge-classe" class="badge-classe" title="Technologie • 5ème • Cycle 4">
+            🔌 Technologie • 5ème • Cycle 4
+          </button>
+        </div>
+        <div class="hero-right-pills">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">
+            👤 ID : <span id="header-student-id">----</span>
+          </div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
+            <span id="global-prog-text">0 % (0 / 6 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">Mission 5A : Le Stockage Numérique</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Explore les unités de volume, l'histoire des supports, la miniaturisation, les technologies HDD/SSD et le choix du bon support pour obtenir ton Code Bilan !</p>
+
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 6 étapes" style="display:none;"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Termine la mission précédente pour débloquer cette étape !</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Écran d'identification obligatoire -->
+    <section id="start-gate" class="mission-panel active" aria-labelledby="login-heading">
+      <div class="card start-gate-card">
+        <div class="start-gate-icon">🔐</div>
+        <span class="mission-badge">Identification obligatoire — Mission 5A</span>
+        <h2 class="mission-title" id="login-heading" style="margin-top:6px;">Saisis ton identifiant élève</h2>
+        <p style="margin-top:8px; color:var(--text-muted); font-size:0.95rem;">
+          Entre ton code élève de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> sans accent et chiffres <strong>0–9</strong> uniquement, sans espace, ex. <strong>5B12</strong> ou <strong>L2D8</strong>).
+        </p>
+
+        <div class="start-id-box">
+          <label for="start-student-id" style="display:block; font-weight:800; color:#1e3a8a; margin-bottom:10px;">
+            Identifiant élève (4 caractères) :
+          </label>
+          <input type="text" id="start-student-id" class="start-id-input" maxlength="4" minlength="4" placeholder="5B12" autocomplete="off" spellcheck="false" autofocus />
+          <div id="start-id-counter" class="start-id-meta">0 / 4 caractères</div>
+          <div id="start-id-error" style="display:none; color:var(--red); font-weight:700; font-size:0.88rem; margin-top:8px;">
+            ⚠️ Format invalide : utilise uniquement des lettres majuscules (A–Z) et des chiffres (0–9), sans espace.
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
+        </p>
+
+        <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
+          🚀 Commencer la mission
+        </button>
+      </div>
+    </section>
+
+    <!-- MISSION 1 / 6 -->
+    <section id="mission-1" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Mission 1 / 6</span>
+            <h2 class="mission-title">📏 L'échelle des volumes &amp; le remplissage des supports</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m1-chk-units" class="check-item">☐ 0 / 5 unités explorées</span>
+          <span id="m1-chk-lab" class="check-item">☐ 0 / 2 supports testés (dont K7 ou Disquette)</span>
+          <span id="m1-chk-lock" class="check-item">☐ Défi Cadenas 1 réussi</span>
+        </div>
+
+        <div class="course-recap-grid">
+          <div class="course-box">
+            <h3>📐 Rappel 1 : Les unités et la règle du × 1 000</h3>
+            <p>L'unité de base en informatique est l'<strong>octet (o)</strong> (1 lettre = 1 octet). On multiplie par <strong>1 000</strong> à chaque marche supérieure :</p>
+            <ul>
+              <li><strong>1 Ko</strong> = 1 000 o &nbsp;|&nbsp; <strong>1 Mo</strong> = 1 000 Ko</li>
+              <li><strong>1 Go</strong> = 1 000 Mo &nbsp;|&nbsp; <strong>1 To</strong> = 1 000 Go</li>
+            </ul>
+          </div>
+          <div class="course-box indigo">
+            <h3>📁 Rappel 2 : Taille des fichiers courants</h3>
+            <p>Chaque type de fichier numérique occupe un espace différent selon la quantité d'informations qu'il contient :</p>
+            <ul>
+              <li><strong>Devoir texte :</strong> ~50 Ko &nbsp;|&nbsp; <strong>Photo / MP3 :</strong> 3 à 4 Mo</li>
+              <li><strong>Film HD :</strong> ~4 Go &nbsp;|&nbsp; <strong>Gros jeu vidéo :</strong> ~60 Go</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="section-desc"><strong>Étape A :</strong> Clique sur chacune des <strong>5 cartes unités</strong> pour révéler leurs équivalences et repères concrets :</p>
+        <div id="m1-units-grid" class="units-grid"></div>
+
+        <div class="lab-subcard">
+          <h3 style="margin-bottom:6px;">🧪 Étape B : Simulateur « Remplis ton support »</h3>
+          <p class="section-desc" style="margin-bottom:12px;">
+            Teste au moins <strong>2 supports différents</strong> en ajoutant des fichiers (dont obligatoirement la <strong>Cassette K7 (500 Ko)</strong> ou la <strong>Disquette (1,44 Mo)</strong>) :
+          </p>
+          <div id="m1-lab-supports" class="selector-row"></div>
+          <div id="m1-file-grid" class="file-grid"></div>
+
+          <div style="background:#ffffff; border:2px solid var(--mission-border); border-radius:12px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-weight:800; font-size:0.95rem;">
+              <span id="m1-gauge-name">Support</span>
+              <span id="m1-gauge-usage">0 Ko / 0 Ko (0 %)</span>
+            </div>
+            <div class="gauge-track"><div id="m1-gauge-fill" class="gauge-fill"></div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span id="m1-gauge-rem" style="font-size:0.9rem; font-weight:700; color:var(--text-muted);">Espace restant : —</span>
+              <button type="button" class="choice-btn" style="background:var(--red-light); border-color:#fca5a5; color:#991b1b;" onclick="clearLab()">🗑️ Vider le support</button>
+            </div>
+            <div id="m1-lab-alert" class="lab-alert" role="alert"></div>
+          </div>
+        </div>
+
+        <div id="lock-box-1" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
+          <p class="lock-waiting-msg">Explore les 5 cartes unités et teste 2 supports (dont K7 ou Disquette) dans le simulateur pour débloquer le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Combien faut-il de Mégaoctets (Mo) pour obtenir 1 Gigaoctet (Go), et une photo de 3 Mo tient-elle sur une Cassette K7 de 500 Ko ?</div>
+            <div class="lock-options" id="lock-opts-1"></div>
+            <div class="lock-feedback" id="lock-fb-1"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission suivante →</button>
+          </div>
+          <div class="force-lock-wrap" id="force-zone-1">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+            <div class="force-confirm-bar" id="force-confirm-1">
+              <span>⚠️ Attention : le forçage du Cadenas 1 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Confirmer le forçage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION 2 / 6 -->
+    <section id="mission-2" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Mission 2 / 6</span>
+            <h2 class="mission-title">⏳ La Grande Frise historique du stockage</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m2-chk-count" class="check-item">☐ 0 / 5 supports explorés</span>
+          <span id="m2-chk-k7" class="check-item">☐ Cassette K7 ⭐ inspectée</span>
+          <span id="m2-chk-hdd" class="check-item">☐ Disque Dur HDD ⭐ inspecté</span>
+          <span id="m2-chk-lock" class="check-item">☐ Défi Cadenas 2 réussi</span>
+        </div>
+
+        <div class="course-recap-grid">
+          <div class="course-box">
+            <h3>🔬 Rappel 1 : Les 4 grandes familles physiques</h3>
+            <ul>
+              <li><strong>Mécanique :</strong> trous dans du carton (carte perforée).</li>
+              <li><strong>Magnétique :</strong> bande K7, disquette, disque dur HDD.</li>
+              <li><strong>Optique :</strong> creux lus par un laser (CD-ROM, DVD).</li>
+              <li><strong>Mémoire Flash :</strong> puces électroniques (USB, SD, SSD).</li>
+            </ul>
+          </div>
+          <div class="course-box indigo">
+            <h3>⏩ Rappel 2 : Lecture séquentielle vs accès direct</h3>
+            <p>Sur une <strong>bande magnétique (Cassette K7)</strong>, l'accès est <strong>séquentiel</strong> : il faut rembobiner ou avancer la bande pour trouver un programme, ce qui est très lent.</p>
+            <p style="margin-top:4px;">Les disques et mémoires flash offrent un <strong>accès direct</strong> quasi instantané aux fichiers.</p>
+          </div>
+        </div>
+
+        <p class="section-desc">Explore au moins <strong>5 supports</strong> dans la frise chronologique, dont obligatoirement la <strong>Cassette magnétique (K7) ⭐</strong> et le <strong>Disque Dur HDD ⭐</strong> :</p>
+
+        <div id="m2-timeline-grid" class="timeline-grid"></div>
+        <div id="m2-support-detail" class="support-detail"></div>
+
+        <div id="lock-box-2" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
+          <p class="lock-waiting-msg">Explore au moins 5 supports (dont la Cassette K7 ⭐ et le Disque Dur HDD ⭐) pour débloquer le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Sur les premiers ordinateurs familiaux (Amstrad CPC, Thomson MO5), quel était le défaut principal de la Cassette magnétique (K7) ?</div>
+            <div class="lock-options" id="lock-opts-2"></div>
+            <div class="lock-feedback" id="lock-fb-2"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission suivante →</button>
+          </div>
+          <div class="force-lock-wrap" id="force-zone-2">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+            <div class="force-confirm-bar" id="force-confirm-2">
+              <span>⚠️ Attention : le forçage du Cadenas 2 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Confirmer le forçage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION 3 / 6 -->
+    <section id="mission-3" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Mission 3 / 6</span>
+            <h2 class="mission-title">📈 Miniaturisation &amp; évolution des capacités</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m3-chk-families" class="check-item">☐ 0 / 3 supports explorés (HDD, USB, SD)</span>
+          <span id="m3-chk-tower" class="check-item">☐ Comparaison faite dans la Tour des Supports</span>
+          <span id="m3-chk-lock" class="check-item">☐ Défi Cadenas 3 réussi</span>
+        </div>
+
+        <div class="course-recap-grid">
+          <div class="course-box">
+            <h3>🔬 Rappel 1 : Qu'est-ce que la miniaturisation ?</h3>
+            <p>La <strong>miniaturisation</strong> consiste à stocker <strong>beaucoup plus de données</strong> dans un objet <strong>de plus en plus petit</strong>.</p>
+            <p style="margin-top:4px;">Exemple : une carte microSD de la taille d'un ongle stocke aujourd'hui jusqu'à <strong>2 To</strong> (400 000 fois plus que le disque dur IBM de 1 tonne en 1956 !).</p>
+          </div>
+          <div class="course-box indigo">
+            <h3>⚖️ Rappel 2 : Comparer deux capacités</h3>
+            <p>Pour calculer combien d'anciens supports équivalent à un support moderne, on les convertit dans la <strong>même unité</strong> :</p>
+            <p style="margin-top:4px;">Exemple : <strong>32 Go = 32 000 Mo</strong>. Divisé par <strong>0,5 Mo</strong> (1 K7), cela représente <strong>64 000 cassettes</strong> !</p>
+          </div>
+        </div>
+
+        <p class="section-desc"><strong>Étape A :</strong> Sélectionne chacun des <strong>3 supports</strong> et déplace le curseur temporel pour observer l'évolution de leur capacité :</p>
+
+        <div class="evo-tabs">
+          <button type="button" class="evo-tab-btn active-hdd" data-evo="hdd">⚙️ Disque Dur (HDD)</button>
+          <button type="button" class="evo-tab-btn" data-evo="usb">🔌 Clé USB</button>
+          <button type="button" class="evo-tab-btn" data-evo="sd">💳 Carte Mémoire (SD / microSD)</button>
+        </div>
+
+        <div class="evo-workspace">
+          <div class="evo-chart-panel">
+            <div class="evo-svg-wrap">
+              <svg id="m3-chart-svg" viewBox="0 0 500 225" width="100%" height="215" role="img" aria-label="Graphique d'évolution des capacités"></svg>
+            </div>
+            <div class="evo-slider-box">
+              <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.9rem;">
+                <span>🕒 Déplace le curseur temporel :</span>
+                <span id="m3-slider-label">1956</span>
+              </div>
+              <input type="range" id="m3-slider" class="evo-range" min="0" max="4" value="0" aria-label="Curseur temporel" />
+            </div>
+          </div>
+          <div id="m3-detail-card" class="evo-detail-card"></div>
+        </div>
+
+        <div class="lab-subcard">
+          <h3 style="margin-bottom:6px;">🗼 Étape B : La Tour des Supports</h3>
+          <p class="section-desc" style="margin-bottom:12px;">
+            Clique sur un support moderne et un ancien support (Cassette K7, Disquette ou CD-ROM) pour visualiser la hauteur de la pile équivalente :
+          </p>
+          <div class="selector-row" id="m3-tower-mod">
+            <button type="button" class="choice-btn active" data-mod-mb="32000" data-mod-label="1 Clé USB (32 Go)">🔌 Clé USB 32 Go</button>
+            <button type="button" class="choice-btn" data-mod-mb="1000000" data-mod-label="1 Disque Dur (1 To)">⚙️ Disque Dur 1 To</button>
+          </div>
+          <div class="selector-row" id="m3-tower-old">
+            <button type="button" class="choice-btn active" data-old="k7">📼 Cassettes K7 (500 Ko)</button>
+            <button type="button" class="choice-btn" data-old="floppy">💾 Disquettes (1,44 Mo)</button>
+            <button type="button" class="choice-btn" data-old="cd">💿 CD-ROM (700 Mo)</button>
+          </div>
+          <div class="tower-grid">
+            <div style="background:#ffffff; border:2px solid #93c5fd; border-radius:12px; padding:16px;">
+              <div style="font-size:1.4rem; font-weight:900; color:#1d4ed8;" id="m3-tower-count">—</div>
+              <div style="font-size:1.05rem; font-weight:800; color:var(--emerald); margin-bottom:8px;" id="m3-tower-height">—</div>
+              <div id="m3-tower-text" style="font-size:0.94rem; font-weight:600;"></div>
+            </div>
+            <div class="tower-svg-box">
+              <svg id="m3-tower-svg" viewBox="0 0 300 205" width="100%" height="195" role="img" aria-label="Comparaison visuelle de la pile"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="lock-box-3" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 3</div>
+          <p class="lock-waiting-msg">Explore les 3 supports avec le curseur temporel et fais une comparaison dans la Tour des Supports pour débloquer le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Au cours du temps, comment ont évolué les disques durs, clés USB et cartes mémoire ?</div>
+            <div class="lock-options" id="lock-opts-3"></div>
+            <div class="lock-feedback" id="lock-fb-3"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission suivante →</button>
+          </div>
+          <div class="force-lock-wrap" id="force-zone-3">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+            <div class="force-confirm-bar" id="force-confirm-3">
+              <span>⚠️ Attention : le forçage du Cadenas 3 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(3)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(3)">Confirmer le forçage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION 4 / 6 -->
+    <section id="mission-4" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Mission 4 / 6</span>
+            <h2 class="mission-title">⚔️ Sous le capot : Disque Dur (HDD) vs SSD</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m4-chk-speed" class="check-item">☐ Test de vitesse lancé</span>
+          <span id="m4-chk-shock" class="check-item">☐ Test de choc lancé</span>
+          <span id="m4-chk-lock" class="check-item">☐ Défi Cadenas 4 réussi</span>
+        </div>
+
+        <div class="course-recap-grid">
+          <div class="course-box">
+            <h3>⚙️ Rappel 1 : Le Disque Dur mécanique (HDD)</h3>
+            <p>Il contient un <strong>plateau métallique en rotation</strong> et un <strong>bras mécanique</strong> qui se déplace pour lire les données magnétiques.</p>
+            <p style="margin-top:4px;"><strong>Atout :</strong> grande capacité à prix réduit. <strong>Limites :</strong> plus lent, bruyant et fragile en cas de choc.</p>
+          </div>
+          <div class="course-box indigo">
+            <h3>⚡ Rappel 2 : Le Disque SSD (Mémoire Flash)</h3>
+            <p>Il stocke les données dans des <strong>puces électroniques</strong>, sans <strong>aucune pièce mécanique en mouvement</strong>.</p>
+            <p style="margin-top:4px;"><strong>Atouts :</strong> démarrage ultra-rapide, totalement silencieux, faible consommation et très résistant aux chocs.</p>
+          </div>
+        </div>
+
+        <p class="section-desc">Observe les deux schémas animés, puis lance le <strong>Test de vitesse</strong> et le <strong>Test de choc</strong> pour comparer le HDD et le SSD :</p>
+
+        <div class="vs-grid">
+          <div class="vs-card vs-hdd" id="card-hdd">
+            <h3>⚙️ Disque Dur classique (HDD)</h3>
+            <div class="vs-stage">
+              <svg width="230" height="145" viewBox="0 0 240 150" role="img" aria-label="Disque dur HDD animé">
+                <rect x="15" y="10" width="210" height="130" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+                <g class="hdd-platter">
+                  <circle cx="95" cy="75" r="50" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                  <circle cx="95" cy="75" r="34" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <line x1="95" y1="25" x2="95" y2="55" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="95" cy="75" r="11" fill="#475569"/>
+                </g>
+                <g class="hdd-arm">
+                  <circle cx="175" cy="112" r="13" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+                  <polygon points="172,106 112,68 118,62 180,104" fill="#ea580c"/>
+                  <circle cx="114" cy="65" r="4" fill="#ef4444"/>
+                </g>
+              </svg>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; color:#9a3412;">Plateau métallique qui tourne + bras mécanique mobile.</p>
+            <div class="speed-bar-wrap">
+              <span id="hdd-speed-label">Démarrage PC / Copie : en attente</span>
+              <div class="speed-track"><div id="hdd-speed-fill" class="speed-fill" style="background:#ea580c;"></div></div>
+            </div>
+          </div>
+
+          <div class="vs-card vs-ssd" id="card-ssd">
+            <h3>⚡ Disque SSD</h3>
+            <div class="vs-stage">
+              <svg width="230" height="145" viewBox="0 0 240 150" role="img" aria-label="Disque SSD animé">
+                <rect x="15" y="18" width="210" height="114" rx="10" fill="#065f46" stroke="#064e3b" stroke-width="3"/>
+                <rect x="15" y="45" width="14" height="60" fill="#f59e0b"/>
+                <rect x="44" y="34" width="48" height="36" rx="4" fill="#1e293b"/>
+                <rect x="104" y="34" width="48" height="36" rx="4" fill="#1e293b"/>
+                <rect x="164" y="34" width="48" height="36" rx="4" fill="#1e293b"/>
+                <rect x="44" y="82" width="48" height="36" rx="4" fill="#1e293b"/>
+                <rect x="104" y="82" width="48" height="36" rx="4" fill="#1e293b"/>
+                <rect x="164" y="82" width="48" height="36" rx="4" fill="#1e293b"/>
+                <circle class="ssd-led-1" cx="68" cy="52" r="5" fill="#34d399"/>
+                <circle class="ssd-led-2" cx="128" cy="52" r="5" fill="#34d399"/>
+                <circle class="ssd-led-3" cx="188" cy="52" r="5" fill="#34d399"/>
+                <circle class="ssd-led-2" cx="68" cy="100" r="5" fill="#38bdf8"/>
+                <circle class="ssd-led-3" cx="128" cy="100" r="5" fill="#38bdf8"/>
+                <circle class="ssd-led-1" cx="188" cy="100" r="5" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; color:#065f46;">Puces de mémoire flash électroniques, aucune pièce mobile.</p>
+            <div class="speed-bar-wrap">
+              <span id="ssd-speed-label">Démarrage PC / Copie : en attente</span>
+              <div class="speed-track"><div id="ssd-speed-fill" class="speed-fill" style="background:#059669;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="duel-actions">
+          <button type="button" class="duel-action-btn" id="btn-test-speed" onclick="runSpeedTest()">⚡ Lancer le Test de vitesse</button>
+          <button type="button" class="duel-action-btn" id="btn-test-shock" onclick="runShockTest()">💥 Lancer le Test de choc (chute du PC)</button>
+        </div>
+        <div class="duel-log" id="duel-log">👆 Clique sur les deux boutons ci-dessus pour observer la réaction du HDD et du SSD !</div>
+
+        <div id="lock-box-4" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 4</div>
+          <p class="lock-waiting-msg">Lance les deux tests (vitesse et choc) pour débloquer le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Pourquoi un SSD est-il plus rapide, silencieux et résistant aux chocs qu'un disque dur HDD ?</div>
+            <div class="lock-options" id="lock-opts-4"></div>
+            <div class="lock-feedback" id="lock-fb-4"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-4" onclick="goToMission(5)">Passer à la Mission suivante →</button>
+          </div>
+          <div class="force-lock-wrap" id="force-zone-4">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+            <div class="force-confirm-bar" id="force-confirm-4">
+              <span>⚠️ Attention : le forçage du Cadenas 4 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(4)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(4)">Confirmer le forçage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION 5 / 6 -->
+    <section id="mission-5" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Mission 5 / 6</span>
+            <h2 class="mission-title">🎯 Choisir le bon support (Atelier « Conseiller technique »)</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m5-chk-cases" class="check-item">☐ 0 / 5 besoins résolus</span>
+          <span id="m5-chk-lock" class="check-item">☐ Défi Cadenas 5 réussi</span>
+        </div>
+
+        <div class="course-recap-grid">
+          <div class="course-box">
+            <h3>🧭 Rappel 1 : Les 4 critères pour choisir un support</h3>
+            <ul>
+              <li><strong>Capacité (Mo, Go, To) :</strong> suffisante pour contenir tous les fichiers prévus.</li>
+              <li><strong>Format &amp; mobilité :</strong> minuscule (microSD), poche (clé USB) ou fixe (bureau).</li>
+              <li><strong>Vitesse &amp; robustesse :</strong> SSD indispensable pour un PC portable rapide et résistant aux chocs.</li>
+            </ul>
+          </div>
+          <div class="course-box indigo">
+            <h3>💡 Rappel 2 : Quel support pour quel usage ?</h3>
+            <ul>
+              <li><strong>Carte microSD :</strong> drones, caméras d'action, smartphones (minuscule et résiste aux vibrations).</li>
+              <li><strong>Clé USB / Cloud :</strong> clé USB pour transporter sans Internet ; Cloud/ENT pour travailler à plusieurs à distance.</li>
+              <li><strong>SSD vs HDD externe :</strong> SSD pour démarrer vite un PC ; HDD externe pour archiver plusieurs To à petit prix.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="section-desc">Analyse les <strong>5 situations concrètes</strong> ci-dessous et sélectionne à chaque fois le support de stockage le plus adapté aux contraintes :</p>
+
+        <div id="m5-cases-list" class="m5-cases-list"></div>
+
+        <div id="lock-box-5" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 5</div>
+          <p class="lock-waiting-msg">Résous les 5 situations de l'atelier « Conseiller technique » pour débloquer le cadenas !</p>
+          <div class="lock-q-area">
+            <div class="lock-question">Un photographe part en randonnée en montagne avec un appareil photo compact et veut ensuite trier ses 40 Go de photos sur un PC portable rapide et résistant aux chocs. Quel duo est le plus adapté ?</div>
+            <div class="lock-options" id="lock-opts-5"></div>
+            <div class="lock-feedback" id="lock-fb-5"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-5" onclick="goToMission(6)">Passer au Quiz Final →</button>
+          </div>
+          <div class="force-lock-wrap" id="force-zone-5">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(5)">🆘 Je suis bloqué : forcer le Cadenas 5</button>
+            <div class="force-confirm-bar" id="force-confirm-5">
+              <span>⚠️ Attention : le forçage du Cadenas 5 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(5)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(5)">Confirmer le forçage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 6 / 6 : QUIZ FINAL & BILAN -->
+    <section id="mission-6" class="mission-panel">
+      <div class="card">
+        <div class="mission-header mission-header-flex">
+          <div>
+            <span class="mission-badge">Étape 6 / 6 — Épreuve Finale</span>
+            <h2 class="mission-title">🏆 Quiz Final (10 questions) &amp; Bilan</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 10</span>
+            <span id="q-score-live">Score : 0 / 10</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 10%;"></div>
+          </div>
+
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
+
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Mission 5A : Le Stockage Numérique</h2>
+            <div id="bilan-score" class="bilan-score">0 / 10 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#047857;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
+            </div>
+            <div class="bilan-col">
+              <h4 style="color:#b45309;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
+            </div>
+          </div>
+
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
+
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu retenter le quiz (questions et réponses remélangées) pour améliorer ton score, ou valider ce résultat et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, le quiz est définitivement verrouillé.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
+
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé. Colle ce code dans le devoir Pronote / ENT demandé par ton professeur.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
+    <div class="prof-active-badge" id="prof-badge">
+      <span>🔓 Mode Prof actif</span>
+      <button type="button" class="prof-reset-btn" id="btn-open-prof-panel">📊 Ouvrir le Décodeur</button>
+      <button type="button" class="prof-reset-btn" id="btn-reset-prof">Réinitialiser</button>
+    </div>
+  </footer>
+
+  <!-- Modale Objectifs -->
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
+    <div class="modal-card objectives-modal-card">
+      <span class="mission-badge" id="objectives-modal-badge" style="margin-bottom:8px;">🔌 Technologie • 5ème • Cycle 4 • Mission 5A</span>
+      <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de ce parcours interactif, tu seras capable de :</p>
+      <ul class="objectives-modal-list" id="objectives-modal-list"></ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn-primary" id="btn-close-objectives" style="padding:11px 22px;">🚀 C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Authentification Prof -->
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+    <div class="modal-card">
+      <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Entre le mot de passe enseignant pour ouvrir le Panneau de pilotage et le Décodeur de classe :</p>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off" />
+      <div id="prof-error" class="modal-error">❌ Mot de passe incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panneau Enseignant & Décodeur de Classe -->
+  <div class="prof-panel-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
+    <div class="prof-panel-card">
+      <div class="prof-panel-header">
+        <h2 id="prof-panel-title" style="font-size:1.35rem; color:var(--purple);">👩‍🏫 Espace Enseignant — Pilotage &amp; Décodeur (Mission 5A)</h2>
+        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:7px 14px;">✕ Fermer</button>
+      </div>
+
+      <div class="prof-pilot-bar">
+        <button type="button" class="btn-primary" id="btn-prof-unlock-all" style="padding:8px 14px; font-size:0.88rem;">🔓 Tout débloquer (les 6 missions)</button>
+        <button type="button" class="btn-secondary" id="btn-prof-reset-all" style="padding:8px 14px; font-size:0.88rem;">🔄 Réinitialiser le parcours</button>
+        <button type="button" class="btn-secondary" id="btn-prof-test-logs" style="padding:8px 14px; font-size:0.88rem; border-color:#2563eb; color:#1d4ed8;">📡 Tester les logs Sheets</button>
+        <button type="button" class="btn-secondary" id="btn-prof-quit" style="padding:8px 14px; font-size:0.88rem; border-color:#fca5a5; color:#991b1b;">🚪 Quitter le Mode Prof</button>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Décodeur de Classe (Codes Bilan Universels — 41 car. fixes)</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        Colle les Codes Bilan de toute la classe (un élève par ligne, avec ou sans nom devant, ex. <code>Dupont Lucas : 5A-5B12-09-10-12-FF80-00-141224-X7W9-K4F9</code>) :
+      </p>
+      <textarea id="prof-decoder-input" class="prof-textarea" placeholder="Colle ici les codes bilan de la classe..."></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" class="btn-primary" id="btn-decode-codes">🔍 Analyser les codes</button>
+        <button type="button" class="btn-secondary" id="btn-decode-samples">🧪 Tester avec 4 exemples</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="display:none; border-color:#16a34a; color:#166534;">📥 Exporter en CSV</button>
+        <button type="button" class="btn-secondary" id="btn-clear-decode">🗑️ Effacer</button>
+      </div>
+
+      <div id="prof-decoder-results"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

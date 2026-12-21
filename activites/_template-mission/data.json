@@ -1,0 +1,60 @@
+{
+  "id": "activite-XX-slug",
+  "missionId": "4X",
+  "badgeClasse": "🔌 Technologie • 4ème • Cycle 4",
+  "badgeModal": "Mission • 4ème",
+  "titre": "Titre de la mission",
+  "sousTitre": "Manipule les simulateurs et ouvre chaque cadenas pour valider la mission.",
+  "bilanTitre": "🎓 Bilan Final — Titre de la mission (4ème)",
+  "niveau": "4ème",
+  "theme": "Thème",
+  "duree": "45 min",
+  "objectifs": [
+    "Objectif pédagogique 1",
+    "Objectif pédagogique 2",
+    "Objectif pédagogique 3"
+  ],
+  "etapes": [
+    "1. Découverte",
+    "2. Atelier",
+    "3. Quiz Final"
+  ],
+  "cadenas": {
+    "1": {
+      "question": "Question du cadenas 1 ?",
+      "opts": ["Bonne réponse", "Mauvaise réponse A", "Mauvaise réponse B"],
+      "ans": 0,
+      "hint": "Indice affiché en cas d'erreur.",
+      "ok": "Bravo ! Explication de validation."
+    },
+    "2": {
+      "question": "Question du cadenas 2 ?",
+      "opts": ["Mauvaise réponse A", "Bonne réponse", "Mauvaise réponse B"],
+      "ans": 1,
+      "hint": "Indice affiché en cas d'erreur.",
+      "ok": "Parfait ! Explication de validation."
+    }
+  },
+  "quiz": [
+    {
+      "id": 0,
+      "topic": "Q1. Notion 1",
+      "q": "Première question du quiz final ?",
+      "opts": ["Option A", "Option B", "Option C"],
+      "ans": 0,
+      "why": "Explication affichée après la réponse."
+    },
+    {
+      "id": 1,
+      "topic": "Q2. Notion 2",
+      "q": "Deuxième question du quiz final ?",
+      "opts": ["Vrai", "Faux"],
+      "ans": 1,
+      "why": "Explication affichée après la réponse."
+    }
+  ],
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  }
+}

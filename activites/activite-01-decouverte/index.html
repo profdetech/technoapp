@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activité 1 — Découverte</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../../index.html" style="font-size:0.9rem; color:var(--primary); text-decoration:none;">← Retour au portail</a>
+      <h1 id="act-title">Titre de l'activité</h1>
+      <p id="act-subtitle">Objectif pédagogique</p>
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="lesson-content" class="card"></section>
+    <section class="card">
+      <h2 style="margin-top:0;">Quiz de validation</h2>
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/quiz-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

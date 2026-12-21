@@ -1,0 +1,17 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+*.swp
+
+# Environnement & logs
+.env
+.env.local
+*.log
+
+# Dépendances éventuelles
+node_modules/
+dist/

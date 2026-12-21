@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèle Mission — Titre</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-top-left">
+          <a href="../../index.html" class="portal-back-link">← Portail</a>
+          <div class="badge-classe" id="badge-classe">🔌 Technologie • Niveau • Cycle</div>
+        </div>
+        <div class="hero-right-pills">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">
+            👤 ID : <span id="header-student-id">----</span>
+          </div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
+            <span id="global-prog-text">0 % (0 / 3 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">Titre de la mission</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Sous-titre court décrivant la mission et les compétences visées.</p>
+
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des étapes" style="display:none;"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Valide l'étape précédente pour ouvrir ce cadenas !</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="start-gate" class="mission-panel active">
+      <div class="card start-gate-card">
+        <div class="start-gate-icon">🔐</div>
+        <span class="mission-badge">Identification obligatoire avant démarrage</span>
+        <h2 class="mission-title" style="margin-top:6px;">Saisis ton identifiant élève</h2>
+        <p style="margin-top:8px; color:var(--text-muted); font-size:0.95rem;">
+          Entre ton identifiant de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> ou chiffres <strong>0–9</strong> uniquement, ex. <strong>4B12</strong>).
+        </p>
+
+        <div class="start-id-box">
+          <label for="start-student-id" style="display:block; font-weight:800; color:#1e3a8a; margin-bottom:10px;">
+            Identifiant élève (4 caractères) :
+          </label>
+          <input type="text" id="start-student-id" class="start-id-input" maxlength="4" minlength="4" placeholder="4B12" autocomplete="off" autofocus />
+          <div id="start-id-counter" class="start-id-meta">0 / 4 caractères</div>
+          <div id="start-id-error" style="display:none; color:var(--red); font-weight:700; font-size:0.88rem; margin-top:8px;">
+            ⚠️ Ton identifiant doit contenir exactement 4 caractères (lettres A–Z ou chiffres 0–9, sans espace).
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
+        </p>
+
+        <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
+          🚀 Commencer la mission
+        </button>
+      </div>
+    </section>
+
+    <!-- Étape 1 (exemple avec manipulation + cadenas) -->
+    <section id="mission-1" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 1 / 3</span>
+          <h2 class="mission-title">📘 Découverte &amp; Manipulation 1</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m1-chk-action" class="check-item">☐ Action réalisée</span>
+          <span id="m1-chk-lock" class="check-item">☐ Défi Cadenas 1 réussi</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>💡 Notion clé A</h3>
+            <p>Présente ici la notion principale à retenir.</p>
+          </div>
+          <div class="info-box analog">
+            <h3>🔎 Point d'attention</h3>
+            <p>Ajoute ici un exemple concret ou une comparaison.</p>
+          </div>
+        </div>
+
+        <!-- Remplace cette zone par ton simulateur ou activité interactive -->
+        <div style="text-align:center; padding:18px; background:var(--bg-soft); border:1.5px solid var(--mission-border); border-radius:12px;">
+          <p style="margin-bottom:12px; color:var(--text-muted); font-weight:600;">Zone interactive d'exemple (simulateur à intégrer ici).</p>
+          <button type="button" class="btn-primary" id="btn-m1-demo">✅ Simuler la réussite de la manipulation</button>
+        </div>
+
+        <div id="lock-box-1" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
+          <p class="lock-waiting-msg">Réalise la manipulation ci-dessus pour débloquer la question !</p>
+          <div class="lock-q-area">
+            <div class="lock-question" id="lock-q-1"></div>
+            <div class="lock-options" id="lock-opts-1"></div>
+            <div class="lock-feedback" id="lock-fb-1"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission 2 →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+            <div class="force-confirm-bar" id="force-confirm-1">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 2 (exemple avec manipulation + cadenas) -->
+    <section id="mission-2" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 2 / 3</span>
+          <h2 class="mission-title">🔧 Atelier pratique 2</h2>
+        </div>
+
+        <div class="checklist-bar">
+          <span class="checklist-title">📋 Checklist :</span>
+          <span id="m2-chk-action" class="check-item">☐ Atelier validé</span>
+          <span id="m2-chk-lock" class="check-item">☐ Défi Cadenas 2 réussi</span>
+        </div>
+
+        <div style="text-align:center; padding:18px; background:var(--bg-soft); border:1.5px solid var(--mission-border); border-radius:12px;">
+          <p style="margin-bottom:12px; color:var(--text-muted); font-weight:600;">Zone d'atelier pratique d'exemple.</p>
+          <button type="button" class="btn-primary" id="btn-m2-demo">✅ Simuler la validation de l'atelier</button>
+        </div>
+
+        <div id="lock-box-2" class="lock-challenge-box">
+          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
+          <p class="lock-waiting-msg">Valide l'atelier ci-dessus pour débloquer la question !</p>
+          <div class="lock-q-area">
+            <div class="lock-question" id="lock-q-2"></div>
+            <div class="lock-options" id="lock-opts-2"></div>
+            <div class="lock-feedback" id="lock-fb-2"></div>
+            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Accéder à l'Épreuve Finale →</button>
+          </div>
+          <div class="force-lock-wrap">
+            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+            <div class="force-confirm-bar" id="force-confirm-2">
+              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
+                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Forcer et continuer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape finale : Quiz & Bilan -->
+    <section id="mission-3" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 3 / 3 — Épreuve Finale</span>
+          <h2 class="mission-title">🏆 Quiz Final &amp; Bilan</h2>
+        </div>
+
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 2</span>
+            <span id="q-score-live">Score : 0 / 2</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 50%;"></div>
+          </div>
+
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
+
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final</h2>
+            <div id="bilan-score" class="bilan-score">0 / 2 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#166534;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
+            </div>
+            <div class="bilan-col">
+              <h4 style="color:#9a3412;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
+            </div>
+          </div>
+
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
+
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu recommencer le quiz pour améliorer ton score ou terminer maintenant et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, il ne sera plus possible de refaire le quiz.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
+
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé et ne peut plus être refait.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
+    <div class="prof-active-badge" id="prof-badge">
+      <span>🔓 Mode Prof actif</span>
+      <button type="button" class="prof-reset-btn" id="btn-open-prof-panel">📊 Ouvrir le Décodeur</button>
+      <button type="button" class="prof-reset-btn" id="btn-reset-prof">Réinitialiser</button>
+    </div>
+  </footer>
+
+  <!-- Modale Objectifs -->
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
+    <div class="modal-card objectives-modal-card">
+      <span class="mission-badge" id="objectives-modal-badge" style="margin-bottom:8px;">Mission • Niveau</span>
+      <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de cette mission, tu sauras :</p>
+      <ul class="objectives-modal-list" id="objectives-modal-list"></ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn-primary" id="btn-close-objectives" style="padding:11px 22px;">🚀 C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Accès Mode Prof -->
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+    <div class="modal-card">
+      <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Saisis le code secret enseignant pour accéder au pilotage et au décodeur de classe :</p>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Code secret..." autocomplete="off" />
+      <div id="prof-error" class="modal-error">❌ Code incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panneau Enseignant & Décodeur -->
+  <div class="prof-panel-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
+    <div class="prof-panel-card">
+      <div class="prof-panel-header">
+        <h2 id="prof-panel-title" style="font-size:1.35rem; color:var(--purple);">👩‍🏫 Espace Enseignant — Pilotage &amp; Décodeur de Classe</h2>
+        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:7px 14px;">✕ Fermer</button>
+      </div>
+
+      <div class="prof-pilot-bar">
+        <button type="button" class="btn-primary" id="btn-prof-unlock-all" style="padding:8px 14px; font-size:0.88rem;">🔓 Tout débloquer</button>
+        <button type="button" class="btn-secondary" id="btn-prof-reset-all" style="padding:8px 14px; font-size:0.88rem;">🔄 Réinitialiser le parcours</button>
+        <button type="button" class="btn-secondary" id="btn-prof-quit" style="padding:8px 14px; font-size:0.88rem; border-color:#fca5a5; color:#991b1b;">🚪 Quitter le Mode Prof</button>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Décodeur de Classe (Codes Bilan Universels — 41 car. fixes)</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        Colle un ou plusieurs Codes Bilan (un élève par ligne, avec ou sans nom devant) :
+      </p>
+      <textarea id="prof-decoder-input" class="prof-textarea" placeholder="Colle ici les codes bilan de la classe..."></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" class="btn-primary" id="btn-decode-codes">🔍 Analyser les codes</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="display:none; border-color:#16a34a; color:#166534;">📥 Exporter en CSV</button>
+      </div>
+
+      <div id="prof-decoder-results"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
