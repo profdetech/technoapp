@@ -31,8 +31,11 @@ const StudentId = {
           </div>
         </div>
         <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
-          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
+          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final. 
         </p>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+         Les cadenas du dernier identifiant sont conservés sur cet appareil. Après rechargement, un quiz en cours doit être recommencé ; un Code Bilan généré reste disponible.
+          </p>
         <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
           🚀 Commencer la mission
         </button>
