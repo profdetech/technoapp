@@ -161,7 +161,7 @@ function renderActivities(items) {
       const icon = act.icone || (typeInfo.isActivity ? "📘" : "🚀");
       const bannerUrl = getBannerUrl(act);
 
-      const codeBadge = code
+      const codeBadge = code && !["4A", "5A", "5B"].includes(code.toUpperCase())
         ? `<span class="media-badge badge-code">${UI.escapeHtml(code)}</span>`
         : "";
 
