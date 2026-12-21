@@ -857,14 +857,7 @@ function showFinalBilan() {
 }
 
 /* --- Code Bilan Universel (41 caractères) --- */
-function sanitizeStudentId(raw) {
-  return String(raw || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "")
-    .slice(0, 4);
-}
+const sanitizeStudentId = StudentId.sanitize;
 
 function bitsToHex4(bitsStr) {
   return parseInt(bitsStr.padEnd(16, "0").slice(0, 16), 2).toString(16).toUpperCase().padStart(4, "0");
@@ -1385,34 +1378,8 @@ async function initMission() {
     .map((o) => `<li><span>✅</span><span>${UI.escapeHtml(o)}</span></li>`)
     .join("");
 
-  const startIdInput = document.getElementById("start-student-id");
-  const startIdCounter = document.getElementById("start-id-counter");
-  const startIdError = document.getElementById("start-id-error");
-  const btnStartMission = document.getElementById("btn-start-mission");
-
-  const validateStart = () => {
-    const clean = String(startIdInput.value || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toUpperCase();
-    if (startIdInput.value !== clean) startIdInput.value = clean;
-    const hasInvalid = /[^A-Z0-9]/.test(clean);
-    const ok = !hasInvalid && clean.length === 4;
-
-    startIdCounter.textContent = ok ? "4 / 4 caractères ✅" : `${clean.length} / 4 caractères`;
-    startIdCounter.style.color = ok ? "var(--green)" : "var(--text-muted)";
-    startIdError.style.display = hasInvalid ? "block" : "none";
-    btnStartMission.disabled = !ok;
-    return ok;
-  };
-
-  const launchMission = () => {
-    if (!validateStart()) {
-      startIdError.style.display = "block";
-      startIdInput.focus();
-      return;
-    }
-    currentStudentId = startIdInput.value.trim();
+  StudentId.bind((cleanId) => {
+    currentStudentId = cleanId;
     missionStarted = true;
     startTime = Date.now();
 
@@ -1433,13 +1400,7 @@ async function initMission() {
     if (!profMode) document.getElementById("btn-open-prof").style.display = "inline-block";
     goToMission(1);
     openObjectivesModal();
-  };
-
-  startIdInput.addEventListener("input", validateStart);
-  startIdInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") launchMission();
   });
-  btnStartMission.addEventListener("click", launchMission);
 
   document.getElementById("btn-close-objectives").addEventListener("click", () => {
     document.getElementById("objectives-modal").classList.remove("open");

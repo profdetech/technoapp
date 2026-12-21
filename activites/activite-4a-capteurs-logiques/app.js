@@ -915,29 +915,9 @@ function getCurrentJJHHMM() {
   return jj + hh + mm;
 }
 
-function sanitizeStudentId(raw) {
-  return raw
-    .toUpperCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^A-Z0-9]/g, "")
-    .slice(0, 4);
-}
+const sanitizeStudentId = StudentId.sanitize;
 
-const startIdInput = document.getElementById("start-student-id");
-const startIdCounter = document.getElementById("start-id-counter");
-const startIdError = document.getElementById("start-id-error");
-const btnStartMission = document.getElementById("btn-start-mission");
-
-function launchMissionWithId() {
-  const cleanId = sanitizeStudentId(startIdInput.value);
-  startIdInput.value = cleanId;
-  if (cleanId.length !== 4) {
-    startIdError.style.display = "block";
-    startIdInput.focus();
-    return;
-  }
-  startIdError.style.display = "none";
+StudentId.bind((cleanId) => {
   currentStudentId = cleanId;
   missionStarted = true;
   startTime = Date.now();
@@ -955,7 +935,7 @@ function launchMissionWithId() {
   goToMission(1);
   const objModal = document.getElementById("objectives-modal");
   if (objModal) objModal.classList.add("open");
-}
+});
 
 document.getElementById("btn-close-objectives").addEventListener("click", () => {
   document.getElementById("objectives-modal").classList.remove("open");
@@ -965,22 +945,6 @@ document.getElementById("objectives-modal").addEventListener("click", (e) => {
     document.getElementById("objectives-modal").classList.remove("open");
   }
 });
-
-startIdInput.addEventListener("input", (e) => {
-  const clean = sanitizeStudentId(e.target.value);
-  if (e.target.value !== clean) e.target.value = clean;
-  const ok = clean.length === 4;
-  startIdCounter.textContent = ok ? "4 / 4 caractères ✅" : `${clean.length} / 4 caractères`;
-  startIdCounter.style.color = ok ? "var(--green)" : "var(--text-muted)";
-  btnStartMission.disabled = !ok;
-  if (ok) startIdError.style.display = "none";
-});
-
-startIdInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") launchMissionWithId();
-});
-
-btnStartMission.addEventListener("click", launchMissionWithId);
 
 function bitsToHex4(bitsStr) {
   const padded16 = bitsStr.padEnd(16, "0").slice(0, 16);

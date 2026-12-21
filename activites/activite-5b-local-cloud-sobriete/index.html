@@ -40,37 +40,11 @@
 
   <main class="container">
 
-    <section id="start-gate" class="mission-panel active">
-      <div class="card start-gate-card">
-        <div class="start-gate-icon">🔐</div>
-        <span class="mission-badge">Identification obligatoire avant démarrage</span>
-        <h2 class="mission-title" style="margin-top:6px;">Saisis ton identifiant élève</h2>
-        <p style="margin-top:8px; color:var(--text-muted); font-size:0.95rem;">
-          Entre ton identifiant de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> ou chiffres <strong>0–9</strong> uniquement, ex. <strong>5B12</strong>).
-        </p>
-
-        <div class="start-id-box">
-          <label for="start-student-id" style="display:block; font-weight:800; color:#1e3a8a; margin-bottom:10px;">
-            Identifiant élève (4 caractères) :
-          </label>
-          <input type="text" id="start-student-id" class="start-id-input" maxlength="4" minlength="4" placeholder="5B12" autocomplete="off" autofocus />
-          <div id="start-id-counter" class="start-id-meta">0 / 4 caractères</div>
-          <div id="start-id-error" style="display:none; color:var(--red); font-weight:700; font-size:0.88rem; margin-top:8px;">
-            ⚠️ Ton identifiant doit contenir exactement 4 caractères (lettres A–Z ou chiffres 0–9, sans espace).
-          </div>
-        </div>
-
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
-          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
-        </p>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
-          Les cadenas du dernier identifiant sont conservés sur cet appareil. Après rechargement, un quiz en cours doit être recommencé ; un Code Bilan généré reste disponible.
-        </p>
-
-        <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
-          🚀 Commencer la mission
-        </button>
-      </div>
+    <section id="start-gate" class="mission-panel active" aria-labelledby="login-heading" data-example="5B12">
+      <noscript>Active JavaScript pour démarrer la mission.</noscript>
+      <p class="start-progress-info" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+        Les cadenas du dernier identifiant sont conservés sur cet appareil. Après rechargement, un quiz en cours doit être recommencé ; un Code Bilan généré reste disponible.
+      </p>
     </section>
 
       <section id="mission-1" class="mission-panel">
@@ -524,6 +498,7 @@
 
   <script src="../../shared/js/storage.js"></script>
   <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
   <script src="./app.js"></script>
 </body>
