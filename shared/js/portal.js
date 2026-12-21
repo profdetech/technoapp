@@ -134,21 +134,22 @@ function renderActivities(items) {
   }
 
   if (!items.length) {
-    const emptyMsg = fixedLevel
-      ? `Aucune activité ${fixedLevel} disponible pour le moment — revenez bientôt !`
+    const emptyLevel = fixedLevel && allActivities.length === 0;
+    const emptyMsg = emptyLevel
+      ? `Les activités de ${fixedLevel} arrivent bientôt !`
       : "Aucune activité ne correspond à votre recherche.";
     grid.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">🧭</div>
         <h2>${UI.escapeHtml(emptyMsg)}</h2>
-        <p>${fixedLevel ? '<a href="./index.html" class="btn" style="margin-top:0.8rem;">Voir toutes les activités</a>' : "Essayez de modifier ou d'effacer vos filtres."}</p>
+        <p>${emptyLevel ? '<a href="./index.html" class="btn" style="margin-top:0.8rem;">Voir toutes les activités</a>' : "Essayez de modifier ou d'effacer vos filtres."}</p>
       </div>
     `;
     return;
   }
 
   grid.innerHTML = items
-    .map((act) => {
+    .map((act, index) => {
       const progress = StorageManager.getProgress(act.id);
       const statusHtml = progress?.completed
         ? `<span class="card-status-float">✅ Terminé (${progress.score}/${progress.total})</span>`
@@ -191,7 +192,10 @@ function renderActivities(items) {
           <div class="card-body">
             ${act.theme ? `<span class="card-theme-pill">${UI.escapeHtml(act.theme)}</span>` : ""}
             <h2>${UI.escapeHtml(act.titre)}</h2>
-            <p>${UI.escapeHtml(act.description)}</p>
+            <div class="card-description">
+              <p id="description-${index}" class="is-collapsed">${UI.escapeHtml(act.description)}</p>
+              <button type="button" class="description-toggle" aria-controls="description-${index}" aria-expanded="false" hidden>Lire la suite</button>
+            </div>
             <div class="card-footer">
               <a class="btn" href="${UI.escapeHtml(act.path)}">Ouvrir →</a>
             </div>
@@ -200,6 +204,23 @@ function renderActivities(items) {
       `;
     })
     .join("");
+
+  updateDescriptionToggles();
+}
+
+function updateDescriptionToggles() {
+  document.querySelectorAll(".card-description").forEach((description) => {
+    const text = description.querySelector("p");
+    const button = description.querySelector(".description-toggle");
+    const expanded = button.getAttribute("aria-expanded") === "true";
+
+    text.classList.add("is-collapsed");
+    const overflows = text.scrollHeight > text.clientHeight + 1;
+    button.hidden = !overflows;
+    button.setAttribute("aria-expanded", String(expanded && overflows));
+    button.textContent = expanded && overflows ? "Réduire" : "Lire la suite";
+    if (expanded && overflows) text.classList.remove("is-collapsed");
+  });
 }
 
 function applyFilters() {
@@ -223,8 +244,18 @@ function applyFilters() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("activities-grid")?.addEventListener("click", (event) => {
+    const button = event.target.closest(".description-toggle");
+    if (!button) return;
+    const text = document.getElementById(button.getAttribute("aria-controls"));
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    text.classList.toggle("is-collapsed", expanded);
+    button.setAttribute("aria-expanded", String(!expanded));
+    button.textContent = expanded ? "Lire la suite" : "Réduire";
+  });
   document.getElementById("search-input")?.addEventListener("input", applyFilters);
   document.getElementById("level-filter")?.addEventListener("change", applyFilters);
   document.getElementById("theme-filter")?.addEventListener("change", applyFilters);
+  window.addEventListener("resize", updateDescriptionToggles);
   initPortal();
 });

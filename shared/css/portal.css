@@ -16,6 +16,11 @@ body.portal-page .container {
   border-bottom: 3px solid rgba(255, 255, 255, 0.2);
 }
 
+.portal-header .container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .portal-header[data-level="5e"] {
   background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #0284c7 100%);
   border-bottom-color: #f59e0b;
@@ -86,7 +91,7 @@ body.portal-page .container {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   align-items: center;
 }
 
@@ -100,6 +105,7 @@ body.portal-page .container {
   background: var(--surface);
   color: var(--text);
   min-width: 190px;
+  min-height: 44px;
 }
 
 .portal-filters input {
@@ -113,7 +119,7 @@ body.portal-page .container {
 }
 
 .results-count {
-  margin-left: auto;
+  flex-basis: 100%;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -122,8 +128,8 @@ body.portal-page .container {
 /* --- Grille des cartes --- */
 .activities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1.25rem;
 }
 
 /* --- Carte média 16:9 --- */
@@ -327,7 +333,7 @@ body.portal-page .container {
 
 /* --- Corps de la carte --- */
 .card-body {
-  padding: 1.1rem 1.2rem 1.2rem;
+  padding: 1rem 1.1rem 1.1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -352,15 +358,43 @@ body.portal-page .container {
   color: var(--text);
 }
 
-.card-body p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
+.card-description {
   flex: 1;
 }
 
+.card-description p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.card-description p.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.description-toggle {
+  padding: 0.3rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary-hover);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.description-toggle:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .card-footer {
-  margin-top: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -410,9 +444,11 @@ body.portal-page .container {
 }
 
 @media (max-width: 640px) {
-  .results-count {
-    margin-left: 0;
+  .portal-filters input,
+  .portal-filters select {
+    flex: 1 1 100%;
     width: 100%;
+    min-width: 0;
   }
 
   .activities-grid {
