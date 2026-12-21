@@ -951,17 +951,19 @@ function initProfMode() {
   };
 
   const validateProf = () => {
-    if (profInput.value === "profdetech") {
-      profMode = true;
-      btnOpenProf.style.display = "none";
-      document.getElementById("prof-badge").classList.add("show");
-      closeProfModal();
-      profPanel.classList.add("open");
-      renderStepper();
-    } else {
-      profErr.classList.add("show");
-      profInput.select();
-    }
+    MissionCore.validateProf({
+      input: profInput,
+      error: profErr,
+      expected: "profdetech",
+      onValid: () => {
+        profMode = true;
+        btnOpenProf.style.display = "none";
+        document.getElementById("prof-badge").classList.add("show");
+        closeProfModal();
+        profPanel.classList.add("open");
+        renderStepper();
+      }
+    });
   };
 
   btnOpenProf.addEventListener("click", openProfModal);

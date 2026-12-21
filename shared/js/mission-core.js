@@ -33,6 +33,29 @@ const MissionCore = (() => {
     });
   }
 
+  function validateProf({
+    input,
+    error,
+    expected,
+    onValid,
+    notConfiguredMessage = "Le mode enseignant n'est pas configuré pour cette mission."
+  }) {
+    if (!expected) {
+      error.textContent = notConfiguredMessage;
+      error.classList.add("show");
+      return false;
+    }
+    if (input.value !== expected) {
+      error.textContent = "❌ Code incorrect";
+      error.classList.add("show");
+      input.select();
+      return false;
+    }
+    error.classList.remove("show");
+    onValid();
+    return true;
+  }
+
   function renderStepper({
     labels,
     completed,
@@ -270,6 +293,7 @@ const MissionCore = (() => {
     showLockToast,
     shuffle,
     shuffleQuiz,
-    signature
+    signature,
+    validateProf
   };
 })();

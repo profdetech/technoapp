@@ -426,19 +426,19 @@ function initProfMode() {
   };
 
   const validateProf = () => {
-    // Remplace ce test par ton propre mécanisme de validation enseignant
-    const expected = config?.profCode || "";
-    if (expected && profInput.value === expected) {
-      profMode = true;
-      btnOpenProf.style.display = "none";
-      document.getElementById("prof-badge").classList.add("show");
-      closeProfModal();
-      profPanel.classList.add("open");
-      renderStepper();
-    } else {
-      profErr.classList.add("show");
-      profInput.select();
-    }
+    MissionCore.validateProf({
+      input: profInput,
+      error: profErr,
+      expected: config?.profCode,
+      onValid: () => {
+        profMode = true;
+        btnOpenProf.style.display = "none";
+        document.getElementById("prof-badge").classList.add("show");
+        closeProfModal();
+        profPanel.classList.add("open");
+        renderStepper();
+      }
+    });
   };
 
   btnOpenProf.addEventListener("click", openProfModal);

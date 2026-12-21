@@ -449,24 +449,19 @@ function initProfMode() {
   };
 
   const validateProf = () => {
-    const expected = config?.profCode || "";
-    if (!expected) {
-      profErr.textContent = "Le mode enseignant n'est pas configuré pour cette mission.";
-      profErr.classList.add("show");
-      return;
-    }
-    if (expected && profInput.value === expected) {
-      profMode = true;
-      btnOpenProf.style.display = "none";
-      document.getElementById("prof-badge").classList.add("show");
-      closeProfModal();
-      profPanel.classList.add("open");
-      renderStepper();
-    } else {
-      profErr.textContent = "❌ Code incorrect";
-      profErr.classList.add("show");
-      profInput.select();
-    }
+    MissionCore.validateProf({
+      input: profInput,
+      error: profErr,
+      expected: "profdetech",
+      onValid: () => {
+        profMode = true;
+        btnOpenProf.style.display = "none";
+        document.getElementById("prof-badge").classList.add("show");
+        closeProfModal();
+        profPanel.classList.add("open");
+        renderStepper();
+      }
+    });
   };
 
   btnOpenProf.addEventListener("click", openProfModal);
