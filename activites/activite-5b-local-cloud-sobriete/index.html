@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission 5B — Local, Cloud et sobriété numérique</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-top-left">
+          <a href="../../index.html" class="portal-back-link">← Portail</a>
+          <button type="button" class="badge-classe" id="badge-classe">☁️ Technologie • 5ème • Cycle 4</button>
+        </div>
+        <div class="hero-right-pills">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">
+            👤 ID : <span id="header-student-id">----</span>
+          </div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
+            <span id="global-prog-text">0 % (0 / 5 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">Mission 5B : Local vs Cloud &amp; Sobriété numérique</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Découvre où vivent tes fichiers, explore un datacenter, trie ton sac numérique et choisis le stockage adapté.</p>
+
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des étapes" style="display:none;"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Valide l'étape précédente pour ouvrir ce cadenas !</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="start-gate" class="mission-panel active">
+      <div class="card start-gate-card">
+        <div class="start-gate-icon">🔐</div>
+        <span class="mission-badge">Identification obligatoire avant démarrage</span>
+        <h2 class="mission-title" style="margin-top:6px;">Saisis ton identifiant élève</h2>
+        <p style="margin-top:8px; color:var(--text-muted); font-size:0.95rem;">
+          Entre ton identifiant de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> ou chiffres <strong>0–9</strong> uniquement, ex. <strong>5B12</strong>).
+        </p>
+
+        <div class="start-id-box">
+          <label for="start-student-id" style="display:block; font-weight:800; color:#1e3a8a; margin-bottom:10px;">
+            Identifiant élève (4 caractères) :
+          </label>
+          <input type="text" id="start-student-id" class="start-id-input" maxlength="4" minlength="4" placeholder="5B12" autocomplete="off" autofocus />
+          <div id="start-id-counter" class="start-id-meta">0 / 4 caractères</div>
+          <div id="start-id-error" style="display:none; color:var(--red); font-weight:700; font-size:0.88rem; margin-top:8px;">
+            ⚠️ Ton identifiant doit contenir exactement 4 caractères (lettres A–Z ou chiffres 0–9, sans espace).
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+          🔒 Vérifie bien tes 4 caractères : ton identifiant sera verrouillé pour toute la mission et intégré automatiquement dans ton Code Bilan final.
+        </p>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+          Les cadenas du dernier identifiant sont conservés sur cet appareil. Après rechargement, un quiz en cours doit être recommencé ; un Code Bilan généré reste disponible.
+        </p>
+
+        <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
+          🚀 Commencer la mission
+        </button>
+      </div>
+    </section>
+
+      <section id="mission-1" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 1 / 5</span>
+              <h2 class="mission-title">🏠 Stockage Local vs ☁️ Stockage Cloud</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m1-chk-modes" class="check-item">☐ Local et Cloud testés</span>
+            <span id="m1-chk-offline" class="check-item">☐ Coupure Internet testée</span>
+            <span id="m1-chk-share" class="check-item">☐ Partage à distance testé</span>
+            <span id="m1-chk-lock" class="check-item">☐ Défi Cadenas 1 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>🏠 Rappel 1 : Le stockage Local</h3>
+              <p>Tes fichiers sont enregistrés directement sur un support que tu possèdes près de toi (<strong>disque interne SSD/HDD, clé USB, carte microSD</strong>).</p>
+              <ul>
+                <li><strong>Atouts :</strong> fonctionne <strong>sans Internet</strong>, tu gardes le contrôle physique.</li>
+                <li><strong>Limites :</strong> risque de perte, vol ou panne si tu n'as pas de copie.</li>
+              </ul>
+            </div>
+            <div class="course-box eco">
+              <h3>☁️ Rappel 2 : Le stockage Distant (Cloud / ENT)</h3>
+              <p>Tes fichiers voyagent via Internet pour être enregistrés sur des <strong>serveurs distants</strong> (dans un datacenter), comme sur l'ENT du collège ou un Drive.</p>
+              <ul>
+                <li><strong>Atouts :</strong> accessible depuis n'importe quel appareil, <strong>partage facile</strong> à plusieurs.</li>
+                <li><strong>Limites :</strong> dépendance à <strong>Internet</strong>, question de confidentialité et d'impact écologique.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="section-desc">Manipule le simulateur ci-dessous : compare le stockage <strong>Local</strong> et le <strong>Cloud</strong>, puis teste une <strong>coupure Internet</strong> et un <strong>partage avec un camarade</strong> :</p>
+
+          <div class="sim-box">
+            <div class="m1-controls">
+              <div class="m1-group">
+                <strong style="font-size:0.9rem;">1. Où enregistres-tu ton exposé ?</strong>
+                <button type="button" class="choice-btn active" id="m1-btn-local" onclick="setM1Mode('local')">🏠 Stockage Local (Clé USB / SSD)</button>
+                <button type="button" class="choice-btn" id="m1-btn-cloud" onclick="setM1Mode('cloud')">☁️ Stockage Cloud (ENT / Drive)</button>
+              </div>
+              <div class="m1-group">
+                <strong style="font-size:0.9rem;">2. Tests en direct :</strong>
+                <button type="button" class="choice-btn" id="m1-btn-net" onclick="toggleM1Net()">🌐 Internet : ACTIVÉ</button>
+                <button type="button" class="choice-btn" id="m1-btn-share" onclick="triggerM1Share()">🤝 Partager à distance</button>
+              </div>
+            </div>
+
+            <div class="m1-stage-svg">
+              <svg id="m1-svg" viewBox="0 0 760 210" width="100%" height="205" role="img" aria-label="Schéma stockage local vs Cloud"></svg>
+            </div>
+
+            <div id="m1-live-feedback" class="m1-status-grid"></div>
+          </div>
+
+          <!-- Défi Cadenas 1 -->
+          <div id="lock-box-1" class="lock-challenge-box">
+            <div class="lock-challenge-header"><span>🔐 Défi Cadenas 1</span></div>
+            <p class="lock-waiting-msg">Teste les deux modes (Local et Cloud), coupe Internet et essaie le partage à distance pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Quelle est la principale différence entre un fichier enregistré en local (clé USB / disque interne) et un fichier enregistré dans le Cloud ?</div>
+              <div class="lock-options" id="lock-opts-1"></div>
+              <div class="lock-feedback" id="lock-fb-1"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-wrap" id="force-zone-1">
+              <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+              <div class="force-confirm-bar" id="force-confirm-1">
+                <span>⚠️ Attention : le forçage du Cadenas 1 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-primary" onclick="confirmForceLock(1)">Confirmer le forçage</button>
+                  <button type="button" class="btn-secondary" onclick="cancelForceLock(1)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 2 / 5 : DANS LES COULISSES DU CLOUD — LE DATACENTER
+           =================================================================== -->
+      <section id="mission-2" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 2 / 5</span>
+              <h2 class="mission-title">🏭 Dans les coulisses du Cloud : Le Datacenter</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m2-chk-zones" class="check-item">☐ 0 / 5 zones du Datacenter inspectées</span>
+            <span id="m2-chk-lock" class="check-item">☐ Défi Cadenas 2 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>☁️ Rappel 1 : Le « nuage » est bien physique !</h3>
+              <p>Contrairement à son nom, le Cloud ne flotte pas dans le ciel : tes données sont stockées sur des milliers de <strong>disques durs et SSD</strong> empilés dans des bâtiments géants appelés <strong>datacenters</strong> (centres de données).</p>
+            </div>
+            <div class="course-box eco">
+              <h3>🌍 Rappel 2 : Énergie, eau et confidentialité</h3>
+              <p>Pour rester accessibles <strong>24h/24 et 7j/7</strong>, les datacenters consomment énormément d'<strong>électricité</strong> et d'<strong>eau</strong> (pour refroidir les machines qui chauffent). De plus, tes fichiers sont hébergés sur les ordinateurs d'une entreprise extérieure.</p>
+            </div>
+          </div>
+
+          <p class="section-desc">Clique sur chacune des <strong>5 zones d'un Datacenter</strong> ci-dessous pour découvrir son fonctionnement et son impact réel :</p>
+
+          <div id="m2-dc-grid" class="dc-grid"></div>
+          <div id="m2-dc-detail" class="dc-detail-card"></div>
+
+          <!-- Défi Cadenas 2 -->
+          <div id="lock-box-2" class="lock-challenge-box">
+            <div class="lock-challenge-header"><span>🔐 Défi Cadenas 2</span></div>
+            <p class="lock-waiting-msg">Inspecte les 5 zones du Datacenter ci-dessus pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Pourquoi stocker des fichiers dans le Cloud consomme-t-il des ressources naturelles même quand tu n'es pas connecté ?</div>
+              <div class="lock-options" id="lock-opts-2"></div>
+              <div class="lock-feedback" id="lock-fb-2"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-wrap" id="force-zone-2">
+              <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+              <div class="force-confirm-bar" id="force-confirm-2">
+                <span>⚠️ Attention : le forçage du Cadenas 2 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-primary" onclick="confirmForceLock(2)">Confirmer le forçage</button>
+                  <button type="button" class="btn-secondary" onclick="cancelForceLock(2)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 3 / 5 : SIMULATEUR « NETTOIE TON SAC NUMÉRIQUE »
+           =================================================================== -->
+      <section id="mission-3" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 3 / 5</span>
+              <h2 class="mission-title">🧹 Simulateur « Nettoie ton sac numérique »</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m3-chk-bag" class="check-item">☐ 0 / 7 éléments triés correctement</span>
+            <span id="m3-chk-lock" class="check-item">☐ Défi Cadenas 3 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box eco">
+              <h3>🌱 Rappel 1 : Qu'est-ce que la sobriété numérique ?</h3>
+              <p>C'est adopter des <strong>gestes simples et responsables</strong> pour réduire l'empreinte écologique du numérique : éviter le stockage inutile, supprimer les doublons, vider sa corbeille et limiter la 4K quand ce n'est pas nécessaire.</p>
+            </div>
+            <div class="course-box">
+              <h3>📦 Rappel 2 : Pourquoi les vidéos &amp; doublons pèsent si lourd ?</h3>
+              <p>Un seul dossier de <strong>vidéos en 4K</strong> pèse autant que <strong>200 000 devoirs texte</strong> ! Dans le Cloud, chaque fichier est souvent dupliqué sur 2 ou 3 serveurs de secours : trier évite de faire tourner des disques inutilement.</p>
+            </div>
+          </div>
+
+          <p class="section-desc">Ton espace Cloud est saturé à <strong>17,73 Go</strong> ! Trie intelligemment les <strong>7 contenus</strong> ci-dessous (sans supprimer ce dont tu as vraiment besoin !) et observe en direct l'espace libéré et l'énergie économisée :</p>
+
+          <div class="sim-box">
+            <div class="bag-dashboard">
+              <div class="bag-kpi">
+                <div class="bag-kpi-val" id="bag-used-val">17,73 Go</div>
+                <div class="bag-kpi-lbl">☁️ Stockage Cloud occupé</div>
+              </div>
+              <div class="bag-kpi">
+                <div class="bag-kpi-val eco" id="bag-freed-val">0,00 Go</div>
+                <div class="bag-kpi-lbl">🧹 Espace libéré</div>
+              </div>
+              <div class="bag-kpi">
+                <div class="bag-kpi-val eco" id="bag-energy-val">0 Wh / an</div>
+                <div class="bag-kpi-lbl">⚡ Énergie évitée (estimation)</div>
+              </div>
+              <div class="bag-kpi">
+                <div class="bag-kpi-val eco" id="bag-equiv-val">0 recharge</div>
+                <div class="bag-kpi-lbl">📱 Équivalent recharges smartphone</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800; color:#334155;">
+              <span>Occupation du sac numérique Cloud</span>
+              <span id="bag-pct-label">89 % occupé (saturé !)</span>
+            </div>
+            <div class="gauge-track">
+              <div id="bag-gauge-fill" class="gauge-fill" style="width:89%;"></div>
+            </div>
+
+            <p class="section-desc">Estimation illustrative : 18 Wh par Go libéré et par an, et 12 Wh par recharge. L'impact réel varie selon les services et les usages ; une copie locale peut aussi consommer des ressources.</p>
+            <div id="m3-bag-list" class="bag-items-grid"></div>
+          </div>
+
+          <!-- Défi Cadenas 3 -->
+          <div id="lock-box-3" class="lock-challenge-box">
+            <div class="lock-challenge-header"><span>🔐 Défi Cadenas 3</span></div>
+            <p class="lock-waiting-msg">Trie correctement les 7 éléments de ton sac numérique pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Quel geste permet de libérer le plus d'espace et d'énergie dans ton espace Cloud sans perdre tes fichiers importants ?</div>
+              <div class="lock-options" id="lock-opts-3"></div>
+              <div class="lock-feedback" id="lock-fb-3"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-wrap" id="force-zone-3">
+              <button type="button" class="btn-force-lock" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+              <div class="force-confirm-bar" id="force-confirm-3">
+                <span>⚠️ Attention : le forçage du Cadenas 3 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-primary" onclick="confirmForceLock(3)">Confirmer le forçage</button>
+                  <button type="button" class="btn-secondary" onclick="cancelForceLock(3)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 4 / 5 : OÙ STOCKER SELON LA CONTRAINTE ?
+           =================================================================== -->
+      <section id="mission-4" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 4 / 5</span>
+              <h2 class="mission-title">🧭 Où stocker un document selon la contrainte ?</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m4-chk-cases" class="check-item">☐ 0 / 4 situations arbitrées</span>
+            <span id="m4-chk-lock" class="check-item">☐ Défi Cadenas 4 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>🚦 Rappel 1 : Les 3 questions à se poser</h3>
+              <ul>
+                <li><strong>Aurai-je Internet ?</strong> Non → <strong>Local</strong> obligatoire.</li>
+                <li><strong>Doit-on travailler à plusieurs à distance ?</strong> Oui → <strong>Cloud / ENT</strong>.</li>
+                <li><strong>Le document est-il privé ou sensible ?</strong> Oui → <strong>Local sécurisé</strong> (éviter le partage public).</li>
+              </ul>
+            </div>
+            <div class="course-box eco">
+              <h3>🛡️ Rappel 2 : La bonne habitude (double sécurité)</h3>
+              <p>Un support local peut tomber en panne ou se perdre ; Internet peut être coupé. Pour un travail très important (comme un oral de Brevet ou un exposé), la meilleure stratégie consiste à <strong>garder une copie locale + une sauvegarde</strong>.</p>
+            </div>
+          </div>
+
+          <p class="section-desc">Analyse les <strong>4 contraintes ci-dessous</strong> et choisis le mode de stockage le plus adapté pour chaque situation :</p>
+
+          <div id="m4-cases-list"></div>
+
+          <!-- Défi Cadenas 4 -->
+          <div id="lock-box-4" class="lock-challenge-box">
+            <div class="lock-challenge-header"><span>🔐 Défi Cadenas 4</span></div>
+            <p class="lock-waiting-msg">Arbitre correctement les 4 situations ci-dessus pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Deux élèves doivent rédiger un exposé ensemble depuis chez eux ce week-end, puis le projeter lundi dans une salle de classe sans connexion Internet. Quelle organisation est la meilleure ?</div>
+              <div class="lock-options" id="lock-opts-4"></div>
+              <div class="lock-feedback" id="lock-fb-4"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-4" onclick="goToMission(5)">Passer au Quiz Final →</button>
+            </div>
+            <div class="force-lock-wrap" id="force-zone-4">
+              <button type="button" class="btn-force-lock" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+              <div class="force-confirm-bar" id="force-confirm-4">
+                <span>⚠️ Attention : le forçage du Cadenas 4 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-primary" onclick="confirmForceLock(4)">Confirmer le forçage</button>
+                  <button type="button" class="btn-secondary" onclick="cancelForceLock(4)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- Étape finale : Quiz & Bilan -->
+    <section id="mission-5" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <div>
+            <span class="mission-badge">Mission 5 / 5 — Épreuve Finale</span>
+            <h2 class="mission-title">🏆 Quiz Final &amp; Bilan</h2>
+          </div>
+          <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+        </div>
+
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 8</span>
+            <span id="q-score-live">Score : 0 / 8</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 12.5%;"></div>
+          </div>
+
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
+
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final</h2>
+            <div id="bilan-score" class="bilan-score">0 / 8 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#166534;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
+            </div>
+            <div class="bilan-col">
+              <h4 style="color:#9a3412;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
+            </div>
+          </div>
+
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
+
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu recommencer le quiz pour améliorer ton score ou terminer maintenant et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, il ne sera plus possible de refaire le quiz.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
+
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé et ne peut plus être refait.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
+    <div class="prof-active-badge" id="prof-badge">
+      <span>🔓 Mode Prof actif</span>
+      <button type="button" class="prof-reset-btn" id="btn-open-prof-panel">📊 Ouvrir le Décodeur</button>
+      <button type="button" class="prof-reset-btn" id="btn-reset-prof">Réinitialiser</button>
+    </div>
+  </footer>
+
+  <!-- Modale Objectifs -->
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
+    <div class="modal-card objectives-modal-card">
+      <span class="mission-badge" id="objectives-modal-badge" style="margin-bottom:8px;">Mission • Niveau</span>
+      <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de cette mission, tu sauras :</p>
+      <ul class="objectives-modal-list" id="objectives-modal-list"></ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn-primary" id="btn-close-objectives" style="padding:11px 22px;">🚀 C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Accès Mode Prof -->
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+    <div class="modal-card">
+      <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Saisis le code secret enseignant pour accéder au pilotage et au décodeur de classe :</p>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Code secret..." autocomplete="off" />
+      <div id="prof-error" class="modal-error" role="alert">❌ Code incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panneau Enseignant & Décodeur -->
+  <div class="prof-panel-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
+    <div class="prof-panel-card">
+      <div class="prof-panel-header">
+        <h2 id="prof-panel-title" style="font-size:1.35rem; color:var(--purple);">👩‍🏫 Espace Enseignant — Pilotage &amp; Décodeur de Classe</h2>
+        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:7px 14px;">✕ Fermer</button>
+      </div>
+
+      <div class="prof-pilot-bar">
+        <button type="button" class="btn-primary" id="btn-prof-unlock-all" style="padding:8px 14px; font-size:0.88rem;">🔓 Tout débloquer</button>
+        <button type="button" class="btn-secondary" id="btn-prof-reset-all" style="padding:8px 14px; font-size:0.88rem;">🔄 Réinitialiser le parcours</button>
+        <button type="button" class="btn-secondary" id="btn-prof-quit" style="padding:8px 14px; font-size:0.88rem; border-color:#fca5a5; color:#991b1b;">🚪 Quitter le Mode Prof</button>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Décodeur de Classe (Codes Bilan Universels — 41 car. fixes)</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        Colle un ou plusieurs Codes Bilan (un élève par ligne, avec ou sans nom devant) :
+      </p>
+      <textarea id="prof-decoder-input" class="prof-textarea" placeholder="Colle ici les codes bilan de la classe..."></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" class="btn-primary" id="btn-decode-codes">🔍 Analyser les codes</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="display:none; border-color:#16a34a; color:#166534;">📥 Exporter en CSV</button>
+      </div>
+
+      <div id="prof-decoder-results"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

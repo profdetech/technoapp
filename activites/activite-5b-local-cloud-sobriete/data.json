@@ -1,0 +1,177 @@
+{
+  "id": "activite-5b-local-cloud-sobriete",
+  "missionId": "5B",
+  "badgeClasse": "☁️ Technologie • 5ème • Cycle 4",
+  "badgeModal": "☁️ Technologie • 5ème • Cycle 4 • Mission 5B",
+  "titre": "Mission 5B : Local vs Cloud & Sobriété numérique",
+  "sousTitre": "Découvre où vivent tes fichiers, explore un datacenter, trie ton sac numérique et choisis le stockage adapté.",
+  "bilanTitre": "🎓 Bilan Final — Mission 5B : Local vs Cloud & Sobriété numérique",
+  "niveau": "5ème",
+  "theme": "Stockage et sobriété numérique",
+  "duree": "50 min",
+  "objectifs": [
+    "Distinguer stockage local et Cloud : avantages, limites, accès hors connexion et partage.",
+    "Expliquer la réalité physique du Cloud : datacenters, électricité, eau et confidentialité.",
+    "Appliquer des gestes de sobriété numérique en triant un espace de stockage saturé.",
+    "Choisir où stocker un document selon les contraintes : hors ligne, travail en groupe et données sensibles."
+  ],
+  "etapes": [
+    "1. Local vs Cloud",
+    "2. Datacenter",
+    "3. Sac numérique",
+    "4. Où stocker ?",
+    "5. Quiz Final"
+  ],
+  "cadenas": {
+    "1": {
+      "opts": [
+        "Le stockage local reste sur ton support physique (accessible sans Internet), tandis que le Cloud enregistre sur des serveurs distants via Internet",
+        "Le stockage Cloud ne nécessite aucune connexion Internet et ne permet pas le partage",
+        "Le stockage local envoie automatiquement tous les fichiers dans le ciel grâce aux satellites"
+      ],
+      "ans": 0,
+      "hint": "Indice : Teste le bouton Coupure Internet en mode Local puis en mode Cloud !",
+      "ok": "Bravo ! Le stockage local est accessible hors ligne, alors que le Cloud passe par Internet et facilite le partage. Cadenas 1 ouvert !"
+    },
+    "2": {
+      "opts": [
+        "Parce que les fichiers flottent dans les nuages et bloquent le soleil",
+        "Parce que des milliers de serveurs dans les datacenters tournent 24h/24 et doivent être alimentés en électricité et refroidis (climatisation/eau)",
+        "Parce qu'une clé USB consomme autant qu'une ville entière"
+      ],
+      "ans": 1,
+      "hint": "Indice : Relis les zones Baies de serveurs, Électricité et Refroidissement du Datacenter !",
+      "ok": "Exact ! Les serveurs des datacenters restent allumés jour et nuit et demandent beaucoup d'énergie et de refroidissement. Cadenas 2 ouvert !"
+    },
+    "3": {
+      "opts": [
+        "Supprimer son exposé de Technologie en cours et garder 450 photos floues",
+        "Supprimer les doublons, vieux mails avec pièces jointes et corbeille, et archiver/alléger les grosses vidéos 4K inutiles dans le Cloud",
+        "Envoyer chaque fichier par mail à 10 amis pour le sauvegarder"
+      ],
+      "ans": 1,
+      "hint": "Indice : Regarde quels éléments ont libéré le plus de Go dans le simulateur « Nettoie ton sac numérique » !",
+      "ok": "Super ! Trier les doublons, vider la corbeille et éviter les vidéos 4K inutiles dans le Cloud libère énormément d'espace et d'énergie. Cadenas 3 ouvert !"
+    },
+    "4": {
+      "opts": [
+        "Tout laisser uniquement sur une clé USB sans jamais se l'échanger",
+        "Collaborer sur le Cloud / ENT pendant le week-end, puis copier la version finale en local (clé USB / PC) pour la projection sans Internet",
+        "Publier l'exposé et des photos privées de famille en accès libre sur un réseau social"
+      ],
+      "ans": 1,
+      "hint": "Indice : Il faut répondre aux DEUX contraintes : travailler à distance le week-end ET projeter sans Internet lundi !",
+      "ok": "Parfait ! Cloud/ENT pour collaborer à distance + copie locale sur clé USB pour présenter hors connexion lundi. Cadenas 4 ouvert !"
+    }
+  },
+  "quiz": [
+    {
+      "id": 0,
+      "num": 1,
+      "topic": "Définition Local vs Cloud",
+      "q": "Lequel de ces supports correspond à un stockage LOCAL ?",
+      "opts": [
+        "Une clé USB ou le disque SSD interne de ton ordinateur",
+        "Un espace Drive accessible uniquement sur Internet",
+        "Un serveur situé dans un datacenter à 500 km"
+      ],
+      "ans": 0,
+      "why": "Le stockage local désigne un support matériel que tu possèdes directement près de toi (SSD, HDD, clé USB, microSD)."
+    },
+    {
+      "id": 1,
+      "num": 2,
+      "topic": "Accès hors connexion",
+      "q": "Tu es dans un train sans Wi-Fi ni 4G. Quel stockage te permet quand même d'ouvrir ton exposé ?",
+      "opts": [
+        "Le stockage local (enregistré sur ta tablette ou ton PC)",
+        "Un fichier enregistré uniquement dans le Cloud",
+        "Un lien envoyé par e-mail non téléchargé"
+      ],
+      "ans": 0,
+      "why": "Le stockage Cloud dépend d'une connexion Internet : hors ligne, seul le fichier enregistré en local reste accessible."
+    },
+    {
+      "id": 2,
+      "num": 3,
+      "topic": "Réalité physique du Cloud",
+      "q": "Où sont réellement enregistrés les fichiers que tu déposes dans le « Cloud » ?",
+      "opts": [
+        "Sur des milliers de disques durs et SSD dans des bâtiments appelés datacenters",
+        "Dans les nuages de l'atmosphère grâce aux ondes Wi-Fi",
+        "Dans la batterie de ton smartphone"
+      ],
+      "ans": 0,
+      "why": "Le Cloud est bien matériel : ce sont des serveurs informatiques stockés dans des centres de données (datacenters)."
+    },
+    {
+      "id": 3,
+      "num": 4,
+      "topic": "Impact écologique des datacenters",
+      "q": "Pourquoi les datacenters ont-ils un fort impact écologique ?",
+      "opts": [
+        "Ils fonctionnent 24h/24 et consomment beaucoup d'électricité et d'eau pour refroidir les serveurs",
+        "Ils n'utilisent aucune électricité une fois allumés",
+        "Ils ne fonctionnent que le week-end"
+      ],
+      "ans": 0,
+      "why": "Alimenter des milliers de serveurs en continu et les refroidir demande d'énormes quantités d'électricité et d'eau."
+    },
+    {
+      "id": 4,
+      "num": 5,
+      "topic": "Geste de sobriété numérique",
+      "q": "Lequel de ces gestes est le PLUS efficace pour réduire l'impact de ton espace Cloud ?",
+      "opts": [
+        "Supprimer les photos en double, vider la corbeille et ne pas stocker de grosses vidéos 4K inutiles",
+        "Changer la couleur du fond d'écran de ton ordinateur",
+        "Dupliquer tous ses fichiers dans 3 dossiers différents sur le Cloud"
+      ],
+      "ans": 0,
+      "why": "Les vidéos 4K, les doublons et la corbeille pleine occupent l'essentiel de l'espace inutile sur les serveurs."
+    },
+    {
+      "id": 5,
+      "num": 6,
+      "topic": "Avantage du Cloud / ENT",
+      "q": "Quel est l'avantage principal du Cloud (ou de l'ENT) pour un travail de groupe ?",
+      "opts": [
+        "Permettre à plusieurs élèves de consulter et modifier le même document à distance",
+        "Fonctionner totalement sans électricité",
+        "Remplacer l'écran de l'ordinateur"
+      ],
+      "ans": 0,
+      "why": "Le Cloud facilite le travail collaboratif à distance et l'accès depuis différents appareils connectés."
+    },
+    {
+      "id": 6,
+      "num": 7,
+      "topic": "Confidentialité des données",
+      "q": "Quelle précaution faut-il prendre concernant la confidentialité sur le Cloud ?",
+      "opts": [
+        "Utiliser un mot de passe solide et éviter de mettre en ligne des documents très sensibles sans protection",
+        "Partager son mot de passe avec toute la classe",
+        "Mettre tous ses documents privés en accès public pour ne pas les perdre"
+      ],
+      "ans": 0,
+      "why": "Les données dans le Cloud étant hébergées chez un fournisseur tiers via Internet, leur protection et la confidentialité sont essentielles."
+    },
+    {
+      "id": 7,
+      "num": 8,
+      "topic": "Choix selon plusieurs contraintes",
+      "q": "Tu dois travailler à 3 sur un exposé depuis chez vous, puis le projeter dans une salle sans Internet. Que fais-tu ?",
+      "opts": [
+        "Travailler sur l'ENT/Cloud à distance, puis copier la version finale sur une clé USB pour la projection hors ligne",
+        "Ne travailler que sur une seule clé USB sans jamais se voir",
+        "Tout supprimer avant d'aller en classe"
+      ],
+      "ans": 0,
+      "why": "Combiner le Cloud pour collaborer à distance et une copie locale pour la salle hors connexion répond à toutes les contraintes."
+    }
+  ],
+  "logging": {
+    "skipProfMode": true,
+    "webappUrl": ""
+  }
+}

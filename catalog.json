@@ -37,6 +37,18 @@
       "niveauCourt": "5e",
       "theme": "Stockage numérique",
       "path": "./activites/activite-5a-stockage-numerique/index.html"
+    },
+    {
+      "id": "activite-5b-local-cloud-sobriete",
+      "code": "5B",
+      "type": "🔐 Mission",
+      "icone": "☁️",
+      "titre": "Mission 5B — Local, Cloud et sobriété numérique",
+      "description": "Compare le stockage local et le Cloud, explore un datacenter, trie ton sac numérique et choisis le stockage adapté.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Stockage et sobriété numérique",
+      "path": "./activites/activite-5b-local-cloud-sobriete/index.html"
     }
   ]
 }
