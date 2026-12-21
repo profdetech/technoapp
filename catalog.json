@@ -3,18 +3,6 @@
   "description": "Sélectionnez une activité pour démarrer votre parcours.",
   "activites": [
     {
-      "id": "activite-01-decouverte",
-      "code": "01",
-      "type": "📘 Activité",
-      "icone": "🎯",
-      "titre": "Activité 1 — Découverte du parcours",
-      "description": "Exemple d'activité interactive prête à l'emploi avec fiche notionnelle et quiz autocorrectif.",
-      "niveau": "Cycle 4",
-      "niveauCourt": "Cycle 4",
-      "theme": "Découverte",
-      "path": "./activites/activite-01-decouverte/index.html"
-    },
-    {
       "id": "activite-4a-capteurs-logiques",
       "code": "4A",
       "type": "🔐 Mission",

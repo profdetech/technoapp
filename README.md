@@ -4,7 +4,7 @@ Projet d'activités pédagogiques interactives développé avec **Antigravity**,
 
 ## Structure du projet
 - `index.html` & `catalog.json` : portail d'accueil listant automatiquement toutes les activités avec filtres.
-- `activites/` : un dossier par activité + un dossier `_template/` servant de modèle.
+- `activites/` : un dossier par activité et `_template-mission/`, modèle pour en créer de nouvelles.
 - `shared/` : feuille de style globale (`theme.css`) et modules JS partagés (`ui.js`, `quiz-engine.js`, `storage.js`).
 - `.agent/` & `AGENTS.md` : règles et workflows pour guider l'agent Antigravity.
 - `.github/workflows/deploy.yml` : publication automatique sur GitHub Pages à chaque push sur `main`.

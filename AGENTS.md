@@ -11,9 +11,9 @@ Ce dépôt contient un portail d'activités pédagogiques interactives (HTML / C
 
 ## Créer une nouvelle activité
 Suivre le workflow défini dans `.agent/workflows/nouvelle-activite.md` :
-1. Dupliquer `activites/_template/` vers `activites/<nom-activite>/`.
-2. Adapter `data.json`, `index.html`, `style.css` et `app.js`.
-3. Référencer la nouvelle activité dans `catalog.json` à la racine.
+1. Dupliquer `activites/_template-mission/` vers `activites/<nom-activite>/`.
+3. Adapter `data.json`, `index.html`, `style.css` et `app.js`.
+4. Référencer la nouvelle activité dans `catalog.json` à la racine.
 
 ## Règles détaillées
 Consulter `.agent/rules/guidelines.md` avant toute génération de code.
