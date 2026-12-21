@@ -3,8 +3,6 @@
    Charge la configuration depuis ./data.json et s'appuie sur StorageManager / UI
    ========================================================================== */
 
-const SAFE_ALPHA = "23456789ACDEFHJKMNPRTVWXY";
-
 let config = null;
 let missionLabels = [];
 let totalSteps = 0;
@@ -33,76 +31,38 @@ let codeGenerated = false;
 let lastDecodedRows = [];
 
 /* --- Google Sheets optionnel --- */
-function isLogConfigured() {
-  const url = config?.logging?.webappUrl || "";
-  return typeof url === "string" && url.startsWith("https://script.google.com/");
-}
-
 function sendSheetLog(type, payload) {
-  if (!isLogConfigured()) return Promise.resolve(false);
-  if (config?.logging?.skipProfMode && profMode && !payload._forceTest) {
-    return Promise.resolve(false);
-  }
-  const body = JSON.stringify({
+  return MissionCore.sendSheetLog({
+    url: config?.logging?.webappUrl || "",
     type,
     missionId: config.missionId,
-    titre: config.titre,
-    page: window.location.href,
-    userAgent: navigator.userAgent,
-    ...payload
+    title: config.titre,
+    payload,
+    skipProfMode: config?.logging?.skipProfMode,
+    profMode
   });
-  return fetch(config.logging.webappUrl, {
-    method: "POST",
-    mode: "no-cors",
-    keepalive: true,
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body
-  })
-    .then(() => true)
-    .catch(() => false);
 }
 
 /* --- Stepper & navigation --- */
 function renderStepper() {
-  const done = completedMissions.size;
-  const pct = totalSteps > 0 ? Math.round((done / totalSteps) * 100) : 0;
-  document.getElementById("global-prog-text").textContent = `${pct} % (${done} / ${totalSteps} missions)`;
-  document.getElementById("global-prog-fill").style.width = `${pct}%`;
-
-  const stepper = document.getElementById("stepper-bar");
-  stepper.style.setProperty("--steps-count", totalSteps);
-  stepper.innerHTML = missionLabels
-    .map((lbl, idx) => {
-      const num = idx + 1;
-      const isDone = completedMissions.has(num);
-      const isCur = currentMission === num;
-      const isLocked = !profMode && num > unlockedUpTo;
-
-      let cls = "step-pill";
-      let icon = "🔒";
-      if (isDone) {
-        cls += " done";
-        icon = "✅";
-      } else if (isLocked) {
-        cls += " locked";
-        icon = "🔒";
-      } else {
-        icon = "🔓";
-      }
-      if (isCur) cls += " current";
-
-      return `<button type="button" class="${cls}" onclick="tryGoMission(${num})"><span>${icon}</span><span>${UI.escapeHtml(lbl)}</span></button>`;
-    })
-    .join("");
+  MissionCore.renderStepper({
+    labels: missionLabels,
+    completed: completedMissions,
+    totalSteps,
+    currentStep: currentMission,
+    unlockedUpTo,
+    profMode,
+    missionStarted,
+    progressText: document.getElementById("global-prog-text"),
+    progressFill: document.getElementById("global-prog-fill"),
+    stepper: document.getElementById("stepper-bar")
+  });
 }
 
 window.tryGoMission = (num) => {
   if (!missionStarted && !profMode) return;
   if (!profMode && num > unlockedUpTo) {
-    const t = document.getElementById("lock-toast");
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    toastTimer = MissionCore.showLockToast(document.getElementById("lock-toast"), "", toastTimer);
     return;
   }
   goToMission(num);
@@ -111,10 +71,7 @@ window.tryGoMission = (num) => {
 window.goToMission = (num) => {
   if (num > unlockedUpTo) unlockedUpTo = num;
   currentMission = num;
-  document.querySelectorAll(".mission-panel").forEach((p) => p.classList.remove("active"));
-  document.getElementById(`mission-${num}`)?.classList.add("active");
-  renderStepper();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  MissionCore.activateMission(num, renderStepper);
 };
 
 /* --- Cadenas --- */
@@ -125,12 +82,7 @@ function initLocks() {
     if (qEl && def.question) qEl.textContent = def.question;
     const optsEl = document.getElementById(`lock-opts-${n}`);
     if (optsEl) {
-      optsEl.innerHTML = def.opts
-        .map(
-          (o, i) =>
-            `<button type="button" class="lock-opt-btn" onclick="checkLock(${n}, ${i}, this)">${UI.escapeHtml(o)}</button>`
-        )
-        .join("");
+      MissionCore.renderLockOptions(optsEl, def.opts, n);
     }
   });
 }
@@ -219,28 +171,8 @@ function bindTemplateDemos() {
 }
 
 /* --- Quiz Final --- */
-function shuffleArr(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 function prepareShuffledQuiz() {
-  shuffledQuiz = shuffleArr(baseQuizData).map((item) => {
-    const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
-    const mixedOpts = shuffleArr(indexedOpts);
-    return {
-      id: item.id,
-      topic: item.topic,
-      q: item.q,
-      why: item.why,
-      opts: mixedOpts.map((o) => o.text),
-      ans: mixedOpts.findIndex((o) => o.isCorrect)
-    };
-  });
+  shuffledQuiz = MissionCore.shuffleQuiz(baseQuizData);
   fixedResults = new Array(totalQuestions).fill(0);
   qIdx = 0;
   qScore = 0;
@@ -305,14 +237,14 @@ function showBilan() {
 
   const lvl = document.getElementById("bilan-level");
   lvl.className = "bilan-level";
-  const ratio = totalQuestions > 0 ? qScore / totalQuestions : 0;
-  if (ratio >= 0.85) {
+  const niveauCode = MissionCore.getLevelCode(qScore, totalQuestions);
+  if (niveauCode === "TBM") {
     lvl.classList.add("lvl-tbm");
     lvl.textContent = "🌟 Maîtrise très satisfaisante";
-  } else if (ratio >= 0.6) {
+  } else if (niveauCode === "MS") {
     lvl.classList.add("lvl-ms");
     lvl.textContent = "👍 Maîtrise satisfaisante";
-  } else if (ratio >= 0.35) {
+  } else if (niveauCode === "MF") {
     lvl.classList.add("lvl-mf");
     lvl.textContent = "⚠️ Maîtrise fragile";
   } else {
@@ -365,89 +297,32 @@ function restartQuiz() {
 }
 
 /* --- Code Bilan Universel (41 caractères) --- */
-function _sig4(payload) {
-  let h1 = 0x5f3759df ^ 0x1a2b3c4d;
-  let h2 = 0x9e3779b9;
-  const s = `${payload}|${config.missionId}-UNIV#97*`;
-  for (let i = 0; i < s.length; i++) {
-    const c = s.charCodeAt(i);
-    h1 = Math.imul(h1 ^ c, 0x01000193);
-    h2 = Math.imul(h2 ^ (c + i * 17), 0x85ebca6b);
-    h1 = (h1 << 7) | (h1 >>> 25);
-    h2 = (h2 << 11) | (h2 >>> 21);
-  }
-  let val = ((h1 ^ h2) >>> 0) % 390625;
-  let out = "";
-  for (let i = 0; i < 4; i++) {
-    out = SAFE_ALPHA[val % 25] + out;
-    val = Math.floor(val / 25);
-  }
-  return out;
-}
-
 function generateSalt4() {
-  let s = "";
-  if (window.crypto?.getRandomValues) {
-    const buf = new Uint32Array(4);
-    window.crypto.getRandomValues(buf);
-    for (let i = 0; i < 4; i++) s += SAFE_ALPHA[buf[i] % 25];
-  } else {
-    for (let i = 0; i < 4; i++) s += SAFE_ALPHA[Math.floor(Math.random() * 25)];
-  }
-  return s;
+  return MissionCore.generateSalt4();
 }
 
 function getCurrentJJHHMM() {
-  const now = new Date();
-  return (
-    String(now.getDate()).padStart(2, "0") +
-    String(now.getHours()).padStart(2, "0") +
-    String(now.getMinutes()).padStart(2, "0")
-  );
+  return MissionCore.getCurrentJJHHMM();
 }
 
 const sanitizeStudentId = StudentId.sanitize;
 
-function bitsToHex4(bitsStr) {
-  return parseInt(bitsStr.padEnd(16, "0").slice(0, 16), 2).toString(16).toUpperCase().padStart(4, "0");
-}
-
-function hex4ToBits(hex4, nbQ) {
-  return parseInt(hex4, 16).toString(2).padStart(16, "0").slice(0, nbQ);
-}
-
 function forcedSetToHex2(setObj) {
-  let mask = 0;
-  setObj.forEach((num) => {
-    if (num >= 1 && num <= 8) mask |= 1 << (num - 1);
-  });
-  return mask.toString(16).toUpperCase().padStart(2, "0");
+  return MissionCore.forcedSetToHex2(setObj);
 }
 
 function hex2ToForcedList(hex2) {
-  const mask = parseInt(hex2, 16);
-  const list = [];
-  for (let i = 0; i < 8; i++) {
-    if ((mask & (1 << i)) !== 0) list.push(i + 1);
-  }
-  return list;
+  return MissionCore.hex2ToForcedList(hex2);
 }
 
 function getLevelCode(score, nbQ) {
-  const ratio = nbQ > 0 ? score / nbQ : 0;
-  if (ratio >= 0.85) return "TBM";
-  if (ratio >= 0.6) return "MS";
-  if (ratio >= 0.35) return "MF";
-  return "MI";
+  return MissionCore.getLevelCode(score, nbQ);
 }
 
 function buildBilanCode(missionId, idEleve, score, nbQ, dureeMin, bitsStr, forcedHex2, jjhhmm, sel4) {
-  const score2 = String(score).padStart(2, "0");
-  const nbQ2 = String(nbQ).padStart(2, "0");
-  const duree2 = String(Math.min(99, Math.max(1, dureeMin))).padStart(2, "0");
-  const rep4 = bitsToHex4(bitsStr);
-  const core = `${missionId}-${idEleve}-${score2}-${nbQ2}-${duree2}-${rep4}-${forcedHex2}-${jjhhmm}-${sel4}`;
-  return `${core}-${_sig4(core)}`;
+  return MissionCore.buildBilanCode({
+    missionId, idEleve, score, nbQ, dureeMin, bitsStr, forcedHex2, jjhhmm, sel4
+  });
 }
 
 function generateAndDisplayBilanCode() {
@@ -621,54 +496,21 @@ function analyzeClassCodes() {
   const saltCounts = {};
 
   const parsed = rawLines.map((line, idx) => {
-    const match = line.match(codeRegex);
-    if (!match) return { lineNum: idx + 1, prefix: line, validFormat: false };
-
-    const full = match[1].toUpperCase();
-    const missionId = match[2].toUpperCase();
-    const idEleve = match[3].toUpperCase();
-    const score = parseInt(match[4], 10);
-    const nbQ = parseInt(match[5], 10);
-    const duree = parseInt(match[6], 10);
-    const rep4 = match[7].toUpperCase();
-    const forcedHex2 = match[8].toUpperCase();
-    const jjhhmm = match[9];
-    const sel4 = match[10].toUpperCase();
-    const cle4 = match[11].toUpperCase();
-
-    const bits = hex4ToBits(rep4, nbQ);
-    const forcedList = hex2ToForcedList(forcedHex2);
-    const dateHeureFmt = `J${jjhhmm.slice(0, 2)} • ${jjhhmm.slice(2, 4)}h${jjhhmm.slice(4, 6)}`;
-    const prefix = line.slice(0, match.index).replace(/[:\-–—\s]+$/, "").trim() || `Ligne ${idx + 1}`;
-    const core = `${missionId}-${idEleve}-${match[4]}-${match[5]}-${match[6]}-${rep4}-${forcedHex2}-${jjhhmm}-${sel4}`;
-    const bitsSum = bits.split("").reduce((a, b) => a + parseInt(b, 10), 0);
-    const sigOk = cle4 === _sig4(core) && bitsSum === score && nbQ >= 1 && nbQ <= 16;
-
-    saltCounts[sel4] = (saltCounts[sel4] || 0) + 1;
-
-    const missed = [];
-    for (let q = 0; q < nbQ; q++) {
-      if (bits[q] === "0") missed.push(`Q${q + 1}`);
-    }
+    const decoded = MissionCore.decodeBilanCode(line, codeRegex);
+    if (!decoded) return { lineNum: idx + 1, prefix: line, validFormat: false };
+    const prefix = line.slice(0, decoded.index).replace(/[:\-–—\s]+$/, "").trim() || `Ligne ${idx + 1}`;
+    saltCounts[decoded.sel4] = (saltCounts[decoded.sel4] || 0) + 1;
 
     return {
       lineNum: idx + 1,
       prefix,
       validFormat: true,
-      full,
-      missionId,
-      idEleve,
-      score,
-      nbQ,
-      niveau: getLevelCode(score, nbQ),
-      bits,
-      duree,
-      forcedList,
-      forcedFmt: forcedList.length ? `${forcedList.length} (C${forcedList.join(", C")})` : "Aucun",
-      dateHeureFmt,
-      sel4,
-      sigOk,
-      missed
+      ...decoded,
+      fullCode: decoded.full,
+      forcedFmt: decoded.forcedList.length
+        ? `${decoded.forcedList.length} (C${decoded.forcedList.join(", C")})`
+        : "Aucun",
+      dateHeureFmt: `J${decoded.jjhhmm.slice(0, 2)} • ${decoded.jjhhmm.slice(2, 4)}h${decoded.jjhhmm.slice(4, 6)}`
     };
   });
 
@@ -782,9 +624,8 @@ function exportCsv() {
     "Questions ratees",
     "Statut"
   ];
-  const lines = [headers.join(";")];
-  lastDecodedRows.forEach((r) => {
-    const row = r.validFormat
+  const rows = lastDecodedRows.map((r) =>
+    r.validFormat
       ? [
           r.prefix,
           r.missionId,
@@ -798,18 +639,9 @@ function exportCsv() {
           r.missed.join(" "),
           r.statusText
         ]
-      : [r.prefix, "", "", "", "", "", "", "", "", "", r.statusText];
-    lines.push(row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"));
-  });
-  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `bilan_classe_${config.missionId}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+      : [r.prefix, "", "", "", "", "", "", "", "", "", r.statusText]
+  );
+  MissionCore.downloadCsv(`bilan_classe_${config.missionId}.csv`, headers, rows);
 }
 
 /* --- Démarrage --- */

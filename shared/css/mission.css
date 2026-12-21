@@ -314,6 +314,24 @@ body.mission-page .card {
   border: 1px solid var(--border, #e2e8f0);
 }
 
+.section-desc {
+  color: var(--text-muted);
+  font-size: var(--section-desc-size, 0.96rem);
+  margin-bottom: 16px;
+}
+
+.course-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.course-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
 .mission-header {
   margin-bottom: 14px;
   padding-bottom: 12px;

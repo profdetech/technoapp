@@ -2,6 +2,7 @@
    Les styles communs du modèle « Mission » proviennent de ../../shared/css/mission.css */
 
 body.mission-page {
+  --section-desc-size: 0.97rem;
   --indigo: #4f46e5;
   --indigo-light: #e0e7ff;
   --emerald: #059669;
@@ -37,12 +38,6 @@ body.mission-page {
   background: var(--blue-light);
 }
 
-.section-desc {
-  color: var(--text-muted);
-  font-size: 0.97rem;
-  margin-bottom: 16px;
-}
-
 .check-item.forced {
   background: var(--amber-light);
   color: #92400e;
@@ -55,19 +50,10 @@ body.mission-page {
 }
 
 /* --- Encadrés de rappel de cours (2 colonnes) --- */
-.course-recap-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
 .course-box {
   background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
   border: 2px solid #bfdbfe;
   border-left: 5px solid var(--blue);
-  border-radius: 12px;
-  padding: 14px 16px;
 }
 
 .course-box.indigo {
