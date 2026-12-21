@@ -1468,14 +1468,6 @@ document.getElementById("btn-export-csv").addEventListener("click", () => {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("[data-confirm-portal]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (!window.confirm("Veux-tu vraiment quitter la mission pour retourner au portail ?")) {
-        event.preventDefault();
-      }
-    });
-  });
-
   renderStepper();
   initLocks();
   renderSensors();
