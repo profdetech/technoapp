@@ -150,6 +150,7 @@ function getPageFileName() {
 }
 
 function sendSheetLog(payload) {
+  if (ProfMode.isDemo()) return;
   if (!LOG_WEBAPP_URL) return;
   if (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest) return;
   try {
@@ -1236,11 +1237,14 @@ document.getElementById('retryQuizBtn').addEventListener('click', () => {
   showToast('Nouveau tirage mélangé du quiz prêt !');
 });
 
-document.getElementById('confirmGenerateCodeBtn').addEventListener('click', () => {
-  const ok = window.confirm(
-    'Générer ton Code Bilan maintenant verrouillera définitivement le quiz.\n\nSouhaites-tu continuer ?'
-  );
-  if (ok) generateAndDisplayBilanCode();
+document.getElementById('confirmGenerateCodeBtn').addEventListener('click', async () => {
+  if (quizLocked) return;
+  const ok = await UI.confirm({
+    title: 'Générer ton Code Bilan ?',
+    message: 'Générer ton Code Bilan maintenant verrouillera définitivement le quiz.',
+    confirmLabel: 'Générer le code'
+  });
+  if (ok && !quizLocked) generateAndDisplayBilanCode();
 });
 
 document.getElementById('copyCodeBtn').addEventListener('click', () => {
@@ -1281,47 +1285,20 @@ document.getElementById('restartFullMissionBtn').addEventListener('click', () =>
    ============================================================================ */
 const badgeClasse = document.getElementById('badge-classe');
 const btnMpf = document.getElementById('btn-mpf');
-let armTimer = null;
 
-badgeClasse.addEventListener('click', () => {
-  btnMpf.disabled = false;
-  btnMpf.classList.add('armed');
-  clearTimeout(armTimer);
-  armTimer = setTimeout(() => {
-    btnMpf.disabled = true;
-    btnMpf.classList.remove('armed');
-  }, 5000);
-});
-
-btnMpf.addEventListener('click', () => {
-  if (btnMpf.disabled) return;
-  document.getElementById('prof-pwd-input').value = '';
-  document.getElementById('prof-pwd-err').classList.remove('show');
-  document.getElementById('modal-prof-pwd').classList.add('open');
-  setTimeout(() => document.getElementById('prof-pwd-input').focus(), 50);
-});
-
-document.getElementById('prof-pwd-cancel').addEventListener('click', () => {
-  document.getElementById('modal-prof-pwd').classList.remove('open');
-});
-
-function submitProfPwd() {
-  const val = document.getElementById('prof-pwd-input').value.trim();
-  if (val === PROF_PWD) {
-    document.getElementById('modal-prof-pwd').classList.remove('open');
+ProfMode.bindAccess({
+  badge: badgeClasse, trigger: btnMpf,
+  input: document.getElementById('prof-pwd-input'), error: document.getElementById('prof-pwd-err'),
+  modal: document.getElementById('modal-prof-pwd'), submit: document.getElementById('prof-pwd-submit'),
+  cancel: document.getElementById('prof-pwd-cancel'), expected: PROF_PWD,
+  isActive: () => profMode, triggerArmedClass: 'armed', trimPassword: true,
+  onActivate: () => {
     profMode = true;
     document.getElementById('prof-panel').classList.add('open');
     document.getElementById('prof-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     updateStepperAndProgress();
     showToast('Mode Professeur activé (logs Sheets en pause).');
-  } else {
-    document.getElementById('prof-pwd-err').classList.add('show');
   }
-}
-
-document.getElementById('prof-pwd-submit').addEventListener('click', submitProfPwd);
-document.getElementById('prof-pwd-input').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') submitProfPwd();
 });
 
 document.getElementById('prof-quit-btn').addEventListener('click', () => {
@@ -1700,6 +1677,28 @@ initShuffledQuiz();
 refreshMission1Checklist();
 refreshMission2Checklist();
 refreshMission3Checklist();
+
+ProfMode.bind({
+  unlockSelector: '#prof-unlock-all-btn',
+  isActive: () => profMode,
+  unlock: () => {
+    profMode = true;
+    document.getElementById('prof-unlock-all-btn').click();
+    [1, 2, 3].forEach((number) => completeLock(number, true));
+  },
+  quiz: () => {
+    quizLocked = false;
+    generatedBilanCode = '';
+    goStep(TOTAL_STEPS);
+    initShuffledQuiz();
+    shuffledQuiz.forEach((question, index) => {
+      const wrong = question.options.findIndex((option) => !option.isCorrect);
+      if (wrong < 0) throw new Error('Une question ne possède pas de réponse fausse.');
+      handleQuizAnswer(index, wrong);
+    });
+  },
+  resume: (duration) => { if (missionStarted) startTime += duration; }
+});
 
 async function loadImportedMission() {
   try {

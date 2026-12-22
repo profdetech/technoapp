@@ -25,7 +25,6 @@
     let currentStep = 1;
     let unlockedUpTo = 1;
     let profMode = false;
-    let profArmedTimer = null;
 
     const completedSteps = new Set();
     const forcedLocks = new Set();
@@ -39,6 +38,7 @@
        JOURNALISATION GOOGLE SHEETS (APPS SCRIPT)
        ===================================================================== */
     function sendSheetLog(payload) {
+      if (ProfMode.isDemo()) return false;
       if (!LOG_WEBAPP_URL) return false;
       const forceTest = Boolean(payload && payload._forceTest);
       if (LOG_SKIP_PROF_MODE && profMode && !forceTest) return false;
@@ -1495,62 +1495,19 @@
     const profAuthError = document.getElementById('prof-auth-error');
     const profPanelModal = document.getElementById('prof-panel');
 
-    badgeClasse.addEventListener('click', () => {
-      if (profMode) {
-        profPanelModal.classList.add('open');
-        return;
-      }
-      badgeClasse.classList.add('prof-armed');
-      btnMpf.classList.add('armed');
-      btnMpf.removeAttribute('tabindex');
-
-      clearTimeout(profArmedTimer);
-      profArmedTimer = setTimeout(() => {
-        badgeClasse.classList.remove('prof-armed');
-        btnMpf.classList.remove('armed');
-        btnMpf.setAttribute('tabindex', '-1');
-      }, 5000);
-    });
-
-    btnMpf.addEventListener('click', () => {
-      if (profMode) {
-        profPanelModal.classList.add('open');
-        return;
-      }
-      if (!btnMpf.classList.contains('armed')) return;
-      profPassInput.value = '';
-      profAuthError.classList.remove('show');
-      profAuthModal.classList.add('open');
-      setTimeout(() => profPassInput.focus(), 50);
-    });
-
-    function closeProfAuthModal() {
-      profAuthModal.classList.remove('open');
-    }
-
-    function submitProfAuth() {
-      if (profPassInput.value === 'profdetech') {
+    ProfMode.bindAccess({
+      badge: badgeClasse, trigger: btnMpf, input: profPassInput, error: profAuthError, modal: profAuthModal,
+      submit: document.getElementById('btn-prof-auth-submit'), cancel: document.getElementById('btn-prof-auth-cancel'),
+      expected: 'profdetech', isActive: () => profMode,
+      badgeArmedClass: 'prof-armed', triggerArmedClass: 'armed', useTabIndex: true,
+      keepArmedWhenActive: true, onReopen: () => profPanelModal.classList.add('open'),
+      onActivate: () => {
         profMode = true;
-        clearTimeout(profArmedTimer);
         badgeClasse.classList.add('prof-armed');
         btnMpf.classList.add('armed');
         btnMpf.textContent = '🎓 Mode Prof (Ouvrir)';
-        closeProfAuthModal();
         profPanelModal.classList.add('open');
-      } else {
-        profAuthError.classList.add('show');
-        profPassInput.select();
       }
-    }
-
-    document.getElementById('btn-prof-auth-cancel').addEventListener('click', closeProfAuthModal);
-    document.getElementById('btn-prof-auth-submit').addEventListener('click', submitProfAuth);
-    profPassInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitProfAuth();
-      if (e.key === 'Escape') closeProfAuthModal();
-    });
-    profAuthModal.addEventListener('click', (e) => {
-      if (e.target === profAuthModal) closeProfAuthModal();
     });
 
     document.getElementById('btn-close-prof-panel').addEventListener('click', () => {
@@ -1893,6 +1850,23 @@
       renderMission5();
       initQuizSession();
       loginInput.focus();
+      ProfMode.bind({
+        unlockSelector: '#btn-prof-unlock-all',
+        isActive: () => profMode,
+        unlock: () => {
+          profMode = true;
+          document.getElementById('btn-prof-unlock-all').click();
+          [1, 2, 3, 4, 5].forEach((number) => completeMissionStep(number, true));
+        },
+        quiz: () => {
+          finalCodeLocked = false;
+          lastGeneratedCode = '';
+          goToMission(TOTAL_STEPS);
+          initQuizSession();
+          showFinalBilan();
+        },
+        resume: (duration) => { if (isLoggedIn) startTime += duration; }
+      });
     });
 
 async function loadImportedMission() {

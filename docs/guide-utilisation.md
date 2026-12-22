@@ -18,3 +18,8 @@ L'identifiant de démarrage est géré par `shared/js/student-id.js`. Son exempl
 Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails d'une mission dépend de ce que son code sauvegarde : pour la mission 5B, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé; un quiz interrompu avant la génération du code doit être recommencé.
 
 Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans le modèle. Le mode enseignant du modèle nécessite une configuration spécifique.
+
+## Démonstration en mode professeur
+Après activation du mode professeur, les actions « Débloquer tous les cadenas » et « Quiz tout faux » ouvrent une démonstration isolée. Les cadenas ouverts par cette démonstration sont indiqués comme forcés dans son Code Bilan. Le quiz peut être recommencé depuis la barre de démonstration avant ou après la génération du code.
+
+Aucune progression ni journal Google Sheets n'est enregistré depuis cette fenêtre. En la fermant, la tentative élève en cours reste dans la page d'origine. Le code de démonstration est destiné à la présentation, pas au suivi d'un élève. Pour activer le mode professeur d'une activité issue du modèle, renseignez `profCode` dans son fichier `data.json`.

@@ -202,7 +202,6 @@
   const completedSteps = new Set();
   const forcedLocks = new Set();
   let profMode = false;
-  let profArmTimer = null;
 
   // Etat Quiz
   let quizOrder = [];
@@ -312,6 +311,7 @@
 
   /* ==================== JOURNALISATION GOOGLE SHEETS ==================== */
   function sendSheetLog(payload) {
+    if (ProfMode.isDemo()) return;
     if (!LOG_WEBAPP_URL || (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest)) return;
     const clean = Object.assign({}, payload);
     delete clean._forceTest;
@@ -1219,9 +1219,14 @@
     }
   }
 
-  $('btn-confirm-bilan').addEventListener('click', () => {
-    const ok = window.confirm('Confirmer la génération du Code Bilan ?\nUne fois généré, le quiz sera définitivement verrouillé.');
-    if (!ok) return;
+  $('btn-confirm-bilan').addEventListener('click', async () => {
+    if (quizLocked) return;
+    const ok = await UI.confirm({
+      title: 'Générer ton Code Bilan ?',
+      message: 'Une fois généré, le quiz sera définitivement verrouillé.',
+      confirmLabel: 'Générer le code'
+    });
+    if (!ok || quizLocked) return;
     $('bilan-choice-box').classList.add('hidden');
     generateAndDisplayBilanCode();
   });
@@ -1294,48 +1299,21 @@
   /* ==================== MODE PROF DISCRET & DECODEUR DE CLASSE ==================== */
   const btnMpf = $('btn-mpf');
 
-  $('badge-classe').addEventListener('click', () => {
-    btnMpf.disabled = false;
-    btnMpf.classList.add('armed');
-    clearTimeout(profArmTimer);
-    profArmTimer = setTimeout(() => {
-      if (!profMode) {
-        btnMpf.disabled = true;
-        btnMpf.classList.remove('armed');
-      }
-    }, 5000);
-  });
-
-  btnMpf.addEventListener('click', () => {
-    if (btnMpf.disabled) return;
-    if (profMode) {
-      $('prof-panel').scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    $('prof-pw-input').value = '';
-    $('prof-pw-err').classList.add('hidden');
-    $('modal-prof-pw').classList.remove('hidden');
-    setTimeout(() => $('prof-pw-input').focus(), 40);
-  });
-
-  $('btn-prof-cancel').addEventListener('click', () => $('modal-prof-pw').classList.add('hidden'));
-
-  function tryProfLogin() {
-    if ($('prof-pw-input').value === PROF_PASSWORD) {
+  ProfMode.bindAccess({
+    badge: $('badge-classe'), trigger: btnMpf, input: $('prof-pw-input'), error: $('prof-pw-err'),
+    modal: $('modal-prof-pw'), submit: $('btn-prof-login'), cancel: $('btn-prof-cancel'),
+    expected: PROF_PASSWORD, isActive: () => profMode, triggerArmedClass: 'armed',
+    hiddenModal: true, hiddenError: true, keepArmedWhenActive: true,
+    onReopen: () => $('prof-panel').scrollIntoView({ behavior: 'smooth' }),
+    onActivate: () => {
       profMode = true;
-      $('modal-prof-pw').classList.add('hidden');
       $('prof-panel').classList.remove('hidden');
       btnMpf.disabled = false;
       btnMpf.classList.add('armed');
       renderStepper();
       showToast('🔓 Mode Prof activé.');
-    } else {
-      $('prof-pw-err').classList.remove('hidden');
     }
-  }
-
-  $('btn-prof-login').addEventListener('click', tryProfLogin);
-  $('prof-pw-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryProfLogin(); });
+  });
 
   $('prof-unlock-all').addEventListener('click', () => {
     if (!currentStudentId) {
@@ -1600,6 +1578,23 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(a.href);
+  });
+
+  ProfMode.bind({
+    unlockSelector: '#prof-unlock-all',
+    isActive: () => profMode,
+    unlock: () => {
+      profMode = true;
+      $('prof-unlock-all').click();
+      for (let number = 1; number <= TOTAL_LOCKS; number++) markLockSolved(number, true);
+    },
+    quiz: () => {
+      quizLocked = false;
+      goToMission(TOTAL_STEPS);
+      startQuizAttempt();
+      showQuizSummary();
+    },
+    resume: (duration) => { if (currentStudentId) startTime += duration; }
   });
 
 })();

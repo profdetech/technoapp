@@ -48,6 +48,7 @@ const ImportedMission = (() => {
   }
 
   function save(config) {
+    if (typeof ProfMode !== "undefined" && (ProfMode.isDemo() || ProfMode.isDemoOpen())) return;
     const studentId = getStudentId();
     if (studentId.length !== 4) return;
     const startGate = document.getElementById("start-gate");
@@ -74,6 +75,7 @@ const ImportedMission = (() => {
   }
 
   function scheduleSave(config) {
+    if (typeof ProfMode !== "undefined" && (ProfMode.isDemo() || ProfMode.isDemoOpen())) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => save(config), 120);
   }
@@ -81,7 +83,16 @@ const ImportedMission = (() => {
   function bind(config) {
     document.addEventListener("click", () => scheduleSave(config), true);
     document.addEventListener("input", () => scheduleSave(config), true);
-    new MutationObserver(() => scheduleSave(config)).observe(document.body, {
+    document.addEventListener("prof-demo-closed", () => scheduleSave(config));
+    new MutationObserver((mutations) => {
+      const affectsMission = mutations.some((mutation) => {
+        if (mutation.target.closest?.("[data-prof-demo-overlay]")) return false;
+        if (mutation.type !== "childList" || mutation.target !== document.body) return true;
+        return [...mutation.addedNodes, ...mutation.removedNodes]
+          .some((node) => !node.matches?.("[data-prof-demo-overlay]"));
+      });
+      if (affectsMission) scheduleSave(config);
+    }).observe(document.body, {
       attributes: true,
       childList: true,
       characterData: true,

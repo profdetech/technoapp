@@ -404,32 +404,6 @@ function initProfMode() {
   const badgeClasse = document.getElementById("badge-classe");
   const btnOpenProf = document.getElementById("btn-open-prof");
 
-  let profGateUnlocked = false;
-  let profGateTimer = null;
-
-  badgeClasse.addEventListener("click", () => {
-    profGateUnlocked = true;
-    badgeClasse.classList.add("prof-armed");
-    btnOpenProf.disabled = false;
-    if (!profMode) btnOpenProf.style.display = "inline-block";
-    clearTimeout(profGateTimer);
-    profGateTimer = setTimeout(() => {
-      profGateUnlocked = false;
-      badgeClasse.classList.remove("prof-armed");
-      btnOpenProf.disabled = true;
-    }, 5000);
-  });
-
-  const openProfModal = () => {
-    if (!profGateUnlocked) return;
-    profInput.value = "";
-    profErr.classList.remove("show");
-    profModal.classList.add("open");
-    setTimeout(() => profInput.focus(), 50);
-  };
-
-  const closeProfModal = () => profModal.classList.remove("open");
-
   const unlockAllMissions = () => {
     if (!missionStarted) {
       missionStarted = true;
@@ -448,31 +422,36 @@ function initProfMode() {
     renderStepper();
   };
 
-  const validateProf = () => {
-    MissionCore.validateProf({
-      input: profInput,
-      error: profErr,
-      expected: "profdetech",
-      onValid: () => {
-        profMode = true;
-        btnOpenProf.style.display = "none";
-        document.getElementById("prof-badge").classList.add("show");
-        closeProfModal();
-        profPanel.classList.add("open");
-        renderStepper();
-      }
-    });
-  };
-
-  btnOpenProf.addEventListener("click", openProfModal);
-  document.getElementById("btn-prof-cancel").addEventListener("click", closeProfModal);
-  document.getElementById("btn-prof-ok").addEventListener("click", validateProf);
-  profInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") validateProf();
-    if (e.key === "Escape") closeProfModal();
+  ProfMode.bind({
+    unlockSelector: "#btn-prof-unlock-all",
+    isActive: () => profMode,
+    unlock: () => {
+      profMode = true;
+      unlockAllMissions();
+      Object.keys(lockDefs).forEach((number) => window.confirmForceLock(Number(number)));
+    },
+    quiz: () => {
+      codeGenerated = false;
+      lastGeneratedCode = "";
+      goToMission(totalSteps);
+      prepareShuffledQuiz();
+      qRes = baseQuizData.map((item) => ({ id: item.id, topic: item.topic, ok: false }));
+      showBilan();
+    },
+    resume: (duration) => { if (missionStarted) startTime += duration; }
   });
-  profModal.addEventListener("click", (e) => {
-    if (e.target === profModal) closeProfModal();
+
+  ProfMode.bindAccess({
+    badge: badgeClasse, trigger: btnOpenProf, input: profInput, error: profErr, modal: profModal,
+    submit: document.getElementById("btn-prof-ok"), cancel: document.getElementById("btn-prof-cancel"),
+    expected: "profdetech", isActive: () => profMode, badgeArmedClass: "prof-armed", showTrigger: true,
+    onActivate: () => {
+      profMode = true;
+      btnOpenProf.style.display = "none";
+      document.getElementById("prof-badge").classList.add("show");
+      profPanel.classList.add("open");
+      renderStepper();
+    }
   });
 
   document.getElementById("btn-open-prof-panel").addEventListener("click", () => profPanel.classList.add("open"));

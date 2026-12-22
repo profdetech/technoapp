@@ -972,7 +972,7 @@
   <!-- FOOTER -->
   <footer>
     <span>🏝️ Mission 5F — Techno-Lanta (Technologie 5ème • Cycle 4 • Fichier 100 % autonome)</span>
-    <button type="button" id="btn-mpf" disabled onclick="openProfPasswordModal()">Mpf</button>
+    <button type="button" id="btn-mpf" disabled>Mpf</button>
   </footer>
 
 </div>
@@ -1004,15 +1004,16 @@
     <input type="password" id="prof-pwd-input" placeholder="Mot de passe" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:1rem;">
     <div id="prof-pwd-err" class="feedback-msg err hidden" style="margin-top:10px;">Mot de passe incorrect.</div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
-      <button type="button" class="btn btn-outline" onclick="closeProfPasswordModal()">Annuler</button>
-      <button type="button" class="btn btn-purple" onclick="submitProfPassword()">Valider</button>
+      <button type="button" class="btn btn-outline" id="prof-pwd-cancel">Annuler</button>
+      <button type="button" class="btn btn-purple" id="prof-pwd-submit">Valider</button>
     </div>
   </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="../../shared/js/storage.js"></script>
+<script src="../../shared/js/prof-mode.js"></script>
+  <script src="../../shared/js/storage.js"></script>
   <script src="../../shared/js/ui.js"></script>
   <script src="../../shared/js/mission-core.js"></script>
   <script src="../../shared/js/imported-mission.js"></script>

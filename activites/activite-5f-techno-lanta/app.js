@@ -21,7 +21,6 @@ let maxUnlockedStep = 1;
 let completedSteps = new Set();
 let forcedLocks = new Set();
 let profMode = false;
-let mpfArmTimer = null;
 
 /* ==========================================================================
    UTILITAIRES UI & TOAST
@@ -119,6 +118,7 @@ function buildBilanCode(opts) {
    JOURNALISATION GOOGLE SHEETS (APPS SCRIPT)
    ========================================================================== */
 function sendSheetLog(payload) {
+  if (ProfMode.isDemo()) return;
   if (!LOG_WEBAPP_URL) return;
   if (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest) return;
   try {
@@ -864,13 +864,15 @@ function restartQuizAttempt() {
   startNewQuizAttempt();
 }
 
-function confirmAndGenerateBilan() {
+async function confirmAndGenerateBilan() {
   if (quizLocked) return;
-  const ok = window.confirm(
-    'Générer ton Code Bilan maintenant va verrouiller définitivement le quiz pour cette session.\n' +
-    'Souhaites-tu terminer avec ton score actuel (' + qScore + ' / ' + TOTAL_QUESTIONS + ') ?'
-  );
+  const ok = await UI.confirm({
+    title: 'Générer ton Code Bilan ?',
+    message: 'Le quiz sera verrouillé pour cette session avec ton score actuel (' + qScore + ' / ' + TOTAL_QUESTIONS + ').',
+    confirmLabel: 'Générer le code'
+  });
   if (!ok) return;
+  if (quizLocked) return;
   generateAndDisplayBilanCode();
 }
 
@@ -954,46 +956,19 @@ function restartWholeMission() {
 /* ==========================================================================
    MODE PROF DISCRET & DÉCODEUR DE CLASSE
    ========================================================================== */
-document.getElementById('badge-classe').addEventListener('click', () => {
-  const mpf = document.getElementById('btn-mpf');
-  mpf.disabled = false;
-  mpf.classList.add('armed');
-  clearTimeout(mpfArmTimer);
-  mpfArmTimer = setTimeout(() => {
-    mpf.disabled = true;
-    mpf.classList.remove('armed');
-  }, 5000);
-});
-
-function openProfPasswordModal() {
-  const mpf = document.getElementById('btn-mpf');
-  if (mpf.disabled) return;
-  document.getElementById('prof-pwd-input').value = '';
-  document.getElementById('prof-pwd-err').classList.add('hidden');
-  document.getElementById('modal-prof-pwd').classList.remove('hidden');
-  setTimeout(() => document.getElementById('prof-pwd-input').focus(), 50);
-}
-
-function closeProfPasswordModal() {
-  document.getElementById('modal-prof-pwd').classList.add('hidden');
-}
-
-document.getElementById('prof-pwd-input').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') submitProfPassword();
-});
-
-function submitProfPassword() {
-  const val = document.getElementById('prof-pwd-input').value.trim();
-  if (val === PROF_PASSWORD) {
+ProfMode.bindAccess({
+  badge: document.getElementById('badge-classe'), trigger: document.getElementById('btn-mpf'),
+  input: document.getElementById('prof-pwd-input'), error: document.getElementById('prof-pwd-err'),
+  modal: document.getElementById('modal-prof-pwd'), submit: document.getElementById('prof-pwd-submit'),
+  cancel: document.getElementById('prof-pwd-cancel'), expected: PROF_PASSWORD,
+  isActive: () => profMode, triggerArmedClass: 'armed', hiddenModal: true, hiddenError: true, trimPassword: true,
+  onActivate: () => {
     profMode = true;
-    closeProfPasswordModal();
     document.getElementById('prof-panel').classList.remove('hidden');
     showToast('👩‍🏫 Mode Prof activé (logs automatiques suspendus).');
     document.getElementById('prof-panel').scrollIntoView({ behavior: 'smooth' });
-  } else {
-    document.getElementById('prof-pwd-err').classList.remove('hidden');
   }
-}
+});
 
 function exitProfMode() {
   profMode = false;
@@ -1254,6 +1229,24 @@ function escapeHtml(s) {
 initMission1();
 selectHotspot(1);
 updateEcoSim();
+
+ProfMode.bind({
+  unlockSelector: '#prof-panel button[onclick="profUnlockAll()"]',
+  isActive: () => profMode,
+  unlock: () => {
+    profMode = true;
+    profUnlockAll();
+    for (let number = 1; number < TOTAL_STEPS; number++) unlockMissionLock(number, true);
+  },
+  quiz: () => {
+    quizLocked = false;
+    finalBilanCode = '';
+    renderStep(TOTAL_STEPS);
+    startNewQuizAttempt();
+    showQuizBilan();
+  },
+  resume: (duration) => { if (currentStudentId) startTime += duration; }
+});
 
 async function loadImportedMission() {
   try {

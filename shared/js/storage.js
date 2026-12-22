@@ -2,6 +2,7 @@ const StorageManager = {
   prefix: "antigravity_activites_",
 
   saveProgress(activityId, data) {
+    if (typeof ProfMode !== "undefined" && ProfMode.isDemo()) return;
     try {
       const payload = {
         ...data,
@@ -14,6 +15,7 @@ const StorageManager = {
   },
 
   getProgress(activityId) {
+    if (typeof ProfMode !== "undefined" && ProfMode.isDemo()) return null;
     try {
       const raw = localStorage.getItem(this.prefix + activityId);
       return raw ? JSON.parse(raw) : null;
@@ -23,6 +25,7 @@ const StorageManager = {
   },
 
   clearProgress(activityId) {
+    if (typeof ProfMode !== "undefined" && ProfMode.isDemo()) return;
     localStorage.removeItem(this.prefix + activityId);
   }
 };
