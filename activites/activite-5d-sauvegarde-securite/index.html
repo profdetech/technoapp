@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technologie 5ème — Mission 5D : Sauvegarde et sécurité des données (« Mission Anti-Catastrophe »)</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+  <div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+  <p id="activity-load-error" class="activity-load-error" role="alert" hidden></p>
+
+  <!-- =======================================================================
+       1. EN-TÊTE HERO ET NAVIGATION GLOBALE
+       ======================================================================= -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top-row">
+        <button type="button" id="badge-classe" class="badge-classe" title="Technologie • 5ème • Cycle 4">
+          🛡️ Technologie • 5ème • Cycle 4
+        </button>
+
+        <!-- Masqués tant que la mission n'a pas démarré -->
+        <div id="session-status-group" class="session-status-group">
+          <div class="student-id-pill" id="header-id-pill">👤 ID : XXXX</div>
+          <div class="global-progress-pill">
+            <span id="global-prog-text">0 % (0 / 6 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Mission 5D : Sauvegarde &amp; Sécurité — « Mission Anti-Catastrophe »</h1>
+      <p class="hero-subtitle">Ne perds plus jamais tes exposés ! Distingue PC, clé USB et ENT, maîtrise copier/déplacer/sauvegarder et teste ta stratégie face aux pannes et incidents.</p>
+
+      <!-- Barre de progression par étapes (Stepper : 6 boutons cliquables) -->
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 6 étapes"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Termine la mission précédente pour débloquer cette étape !</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =====================================================================
+         2. ÉCRAN D'IDENTIFICATION OBLIGATOIRE (#start-gate)
+         ===================================================================== -->
+    <section id="start-gate" class="login-card" aria-labelledby="login-heading">
+      <span class="login-badge">🔐 Identification obligatoire — Mission 5D</span>
+      <h2 class="login-title" id="login-heading">Saisis ton identifiant élève</h2>
+      <p class="login-desc">
+        Entre ton code élève de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> sans accent et chiffres <strong>0–9</strong> uniquement, sans espace, par exemple <code>5D12</code> ou <code>L2D8</code>).
+      </p>
+
+      <div class="login-input-wrap">
+        <input
+          type="text"
+          id="login-id-input"
+          class="login-id-input"
+          maxlength="4"
+          placeholder="5D12"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Identifiant élève de 4 caractères"
+        >
+        <div id="login-counter" class="login-counter">0 / 4 caractères</div>
+      </div>
+
+      <div id="login-error" class="login-error" role="alert"></div>
+
+      <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
+        🚀 Commencer la mission
+      </button>
+    </section>
+
+    <!-- =====================================================================
+         ESPACE DES 6 ÉTAPES (MISSIONS 1 À 5 + ÉTAPE 6 QUIZ FINAL)
+         ===================================================================== -->
+    <div id="missions-workspace">
+
+      <!-- ===================================================================
+           MISSION 1 / 6 : OÙ EST ENREGISTRÉ MON FICHIER ? (PC, CLÉ USB, ENT)
+           =================================================================== -->
+      <section id="mission-1" class="mission-panel active">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 1 / 6</span>
+              <h2 class="mission-title">📍 Où est vraiment enregistré mon travail ?</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m1-chk-places" class="check-item">☐ 0 / 4 lieux explorés</span>
+            <span id="m1-chk-cases" class="check-item">☐ 0 / 3 enquêtes résolues</span>
+            <span id="m1-chk-lock" class="check-item">☐ Défi Cadenas 1 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>💻 Rappel 1 : Stockage local vs amovible vs en ligne</h3>
+              <ul>
+                <li><strong>PC (Disque dur / Bureau) :</strong> le fichier reste <strong>uniquement sur cet ordinateur</strong>.</li>
+                <li><strong>Clé USB :</strong> support <strong>amovible</strong> qui te suit dans la trousse (sans Internet), mais facile à perdre.</li>
+                <li><strong>ENT / Cloud :</strong> le fichier est sur un <strong>serveur distant</strong> accessible depuis le collège et la maison (avec Internet).</li>
+              </ul>
+            </div>
+            <div class="course-box indigo">
+              <h3>⚠️ Rappel 2 : L'erreur n°1 au collège</h3>
+              <p>Beaucoup d'élèves enregistrent leur exposé sur le <strong>Bureau</strong> ou dans <strong>Téléchargements</strong> d'un PC de la salle de technologie… puis pensent qu'il sera sur leur PC à la maison ou sur l'ENT !</p>
+              <p style="margin-top:4px;"><strong>Réflexe :</strong> vérifie toujours le <strong>chemin d'enregistrement</strong> avant de fermer ton logiciel.</p>
+            </div>
+          </div>
+
+          <p class="section-desc"><strong>Étape A :</strong> Clique sur les <strong>4 emplacements</strong> ci-dessous pour découvrir où va réellement ton fichier et quels sont ses avantages/limites :</p>
+          <div id="m1-places-grid" class="reveal-grid"></div>
+
+          <div class="lab-subcard">
+            <h3 style="margin-bottom:6px;">🕵️ Étape B : Enquêtes « Mais où est passé mon exposé ? »</h3>
+            <p class="section-desc" style="margin-bottom:12px;">Résous ces <strong>3 situations fréquentes au collège</strong> en cliquant sur la bonne explication :</p>
+            <div id="m1-cases-list" style="display:grid; gap:12px;"></div>
+          </div>
+
+          <!-- Boîte Défi Cadenas 1 -->
+          <div id="lock-box-1" class="lock-challenge-box">
+            <div class="lock-challenge-header">
+              <span>🔐 Défi Cadenas 1</span>
+            </div>
+            <p class="lock-waiting-msg">Explore les 4 emplacements et résous les 3 enquêtes pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">En salle de technologie, tu enregistres ton exposé uniquement dans le dossier « Documents » du PC n°8 (disque local). Le soir chez toi, pourras-tu l'ouvrir depuis ton ordinateur personnel ?</div>
+              <div class="lock-options" id="lock-opts-1"></div>
+              <div class="lock-feedback" id="lock-fb-1"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-zone" id="force-zone-1">
+              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(1, true)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+              <div class="force-confirm-bar" id="force-confirm-1">
+                <span>⚠️ Attention : le forçage du Cadenas 1 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(1)">Confirmer le forçage</button>
+                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(1, false)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 2 / 6 : COPIER, DÉPLACER OU SAUVEGARDER ?
+           =================================================================== -->
+      <section id="mission-2" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 2 / 6</span>
+              <h2 class="mission-title">🔀 Copier, Déplacer ou Sauvegarder ?</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m2-chk-move" class="check-item">☐ Action « Déplacer » testée</span>
+            <span id="m2-chk-copy" class="check-item">☐ Action « Copier (même PC) » testée</span>
+            <span id="m2-chk-backup" class="check-item">☐ Action « Sauvegarder (autre support) » testée</span>
+            <span id="m2-chk-lock" class="check-item">☐ Défi Cadenas 2 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>✂️ Rappel 1 : Copier ≠ Déplacer</h3>
+              <ul>
+                <li><strong>Déplacer (Couper / Coller) :</strong> le fichier change d'endroit et <strong>disparaît de l'origine</strong> → il n'existe toujours qu'en <strong>1 seul exemplaire</strong> !</li>
+                <li><strong>Copier (Copier / Coller) :</strong> crée un <strong>double</strong> tout en gardant l'original → il existe en <strong>2 exemplaires</strong>.</li>
+              </ul>
+            </div>
+            <div class="course-box indigo">
+              <h3>🛡️ Rappel 2 : Qu'est-ce que « Sauvegarder » ?</h3>
+              <p><strong>Sauvegarder</strong>, ce n'est pas seulement cliquer sur « Enregistrer » ni copier un fichier dans un autre dossier du <em>même</em> PC.</p>
+              <p style="margin-top:4px;"><strong>Sauvegarder</strong> = faire une <strong>copie de sécurité</strong> sur un <strong>support différent et indépendant</strong> (clé USB, disque externe ou ENT/Cloud).</p>
+            </div>
+          </div>
+
+          <p class="section-desc">Expérimente les <strong>3 opérations</strong> sur le fichier <code>📄 Expose_5e.pptx</code> (qui démarre sur le PC) et observe attentivement le nombre d'exemplaires et le niveau de sécurité :</p>
+
+          <div class="ops-zones-grid" id="m2-zones-grid"></div>
+
+          <div class="ops-actions-row">
+            <button type="button" class="ops-action-btn" id="btn-op-move" onclick="runFileOp('move')">
+              ✂️ 1. Déplacer (Couper-Coller)<br><small style="font-weight:600;">Du PC vers la Clé USB</small>
+            </button>
+            <button type="button" class="ops-action-btn" id="btn-op-copy-local" onclick="runFileOp('copy_local')">
+              📋 2. Copier sur le MÊME PC<br><small style="font-weight:600;">Dans un 2e dossier du PC</small>
+            </button>
+            <button type="button" class="ops-action-btn" id="btn-op-backup" onclick="runFileOp('backup')">
+              🛡️ 3. Sauvegarder (Double support)<br><small style="font-weight:600;">Copier du PC vers Clé USB ou ENT</small>
+            </button>
+          </div>
+
+          <div id="m2-ops-status" class="ops-status-box">
+            👆 Clique sur les 3 boutons ci-dessus pour observer la différence entre <strong>Déplacer</strong>, <strong>Copier localement</strong> et <strong>Sauvegarder</strong> !
+          </div>
+
+          <!-- Boîte Défi Cadenas 2 -->
+          <div id="lock-box-2" class="lock-challenge-box">
+            <div class="lock-challenge-header">
+              <span>🔐 Défi Cadenas 2</span>
+            </div>
+            <p class="lock-waiting-msg">Teste les 3 opérations (Déplacer, Copier sur le même PC et Sauvegarder) pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Lucas fait « Couper » sur son exposé rangé sur son PC, puis « Coller » sur sa clé USB. A-t-il fait une sauvegarde de son exposé ?</div>
+              <div class="lock-options" id="lock-opts-2"></div>
+              <div class="lock-feedback" id="lock-fb-2"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-zone" id="force-zone-2">
+              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(2, true)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+              <div class="force-confirm-bar" id="force-confirm-2">
+                <span>⚠️ Attention : le forçage du Cadenas 2 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(2)">Confirmer le forçage</button>
+                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(2, false)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 3 / 6 : LES 5 RISQUES DE PERTE DE DONNÉES
+           =================================================================== -->
+      <section id="mission-3" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 3 / 6</span>
+              <h2 class="mission-title">⚠️ Les 5 grands risques de perte de données</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m3-chk-risks" class="check-item">☐ 0 / 5 risques explorés</span>
+            <span id="m3-chk-diag" class="check-item">☐ 0 / 4 incidents identifiés</span>
+            <span id="m3-chk-lock" class="check-item">☐ Défi Cadenas 3 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>💥 Rappel 1 : Risques physiques &amp; erreurs humaines</h3>
+              <ul>
+                <li><strong>Panne matérielle :</strong> un disque dur, un SSD ou une clé USB peut tomber en panne sans prévenir.</li>
+                <li><strong>Perte ou vol :</strong> clé USB oubliée en salle info ou perdue dans la cour, cartable volé.</li>
+                <li><strong>Suppression accidentelle :</strong> fichier effacé, corbeille vidée ou document écrasé par erreur.</li>
+              </ul>
+            </div>
+            <div class="course-box indigo">
+              <h3>🦠 Rappel 2 : Risques logiciels &amp; numériques</h3>
+              <ul>
+                <li><strong>Virus / Rançongiciel (ransomware) :</strong> programme malveillant qui bloque, détruit ou chiffre tes fichiers (et aussi ceux de la clé USB si elle est branchée !).</li>
+                <li><strong>Piratage de compte :</strong> un mot de passe trop simple (<code>123456</code>) permet à quelqu'un d'effacer tes fichiers sur l'ENT.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="section-desc"><strong>Étape A :</strong> Clique sur les <strong>5 cartes risques</strong> pour découvrir comment tes données peuvent disparaître et comment t'en protéger :</p>
+          <div id="m3-risks-grid" class="reveal-grid"></div>
+
+          <div class="lab-subcard">
+            <h3 style="margin-bottom:6px;">🔎 Étape B : Diagnostic rapide — Quel risque a frappé ?</h3>
+            <p class="section-desc" style="margin-bottom:12px;">Associe chacun de ces <strong>4 incidents réels</strong> au bon type de risque :</p>
+            <div id="m3-diag-list" style="display:grid; gap:12px;"></div>
+          </div>
+
+          <!-- Boîte Défi Cadenas 3 -->
+          <div id="lock-box-3" class="lock-challenge-box">
+            <div class="lock-challenge-header">
+              <span>🔐 Défi Cadenas 3</span>
+            </div>
+            <p class="lock-waiting-msg">Explore les 5 risques et identifie les 4 incidents du diagnostic pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Un élève branche sa clé USB sur un ordinateur infecté par un rançongiciel (virus). Que risque-t-il de se passer pour les fichiers de sa clé USB ?</div>
+              <div class="lock-options" id="lock-opts-3"></div>
+              <div class="lock-feedback" id="lock-fb-3"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission suivante →</button>
+            </div>
+            <div class="force-lock-zone" id="force-zone-3">
+              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(3, true)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+              <div class="force-confirm-bar" id="force-confirm-3">
+                <span>⚠️ Attention : le forçage du Cadenas 3 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(3)">Confirmer le forçage</button>
+                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(3, false)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 4 / 6 : LA RÈGLE DE LA DOUBLE SAUVEGARDE (AUDIT DE STRATÉGIES)
+           =================================================================== -->
+      <section id="mission-4" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 4 / 6</span>
+              <h2 class="mission-title">🛡️ La Règle d'Or : la Double Sauvegarde</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m4-chk-audit" class="check-item">☐ 0 / 5 stratégies évaluées</span>
+            <span id="m4-chk-lock" class="check-item">☐ Défi Cadenas 4 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>🏆 Rappel 1 : La règle simple de la Double Sauvegarde</h3>
+              <p>Un dossier important doit toujours exister en <strong>au moins 2 exemplaires</strong> stockés sur <strong>2 supports différents et indépendants</strong> :</p>
+              <ul>
+                <li>Exemple 1 : <strong>PC de la maison + ENT / Cloud</strong> (2 supports, 2 lieux !).</li>
+                <li>Exemple 2 : <strong>PC + Clé USB</strong> (ou disque externe) rangée séparément.</li>
+              </ul>
+            </div>
+            <div class="course-box indigo">
+              <h3>🚫 Rappel 2 : Attention aux « fausses sauvegardes » !</h3>
+              <ul>
+                <li><strong>2 copies sur le même PC :</strong> si le disque dur tombe en panne, les 2 copies meurent ensemble !</li>
+                <li><strong>Copie obsolète :</strong> une sauvegarde vieille de 2 semaines ne protège pas ton travail du jour.</li>
+                <li><strong>Tout au même endroit :</strong> PC + clé USB dans le même sac = tout perdu en cas de vol.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="section-desc">Tu es <strong>Expert Anti-Catastrophe</strong> : évalue ces <strong>5 stratégies d'élèves</strong> pour dire si le dossier est vraiment protégé ou en danger :</p>
+
+          <div id="m4-audit-list" style="display:grid; gap:13px; margin-bottom:16px;"></div>
+
+          <!-- Boîte Défi Cadenas 4 -->
+          <div id="lock-box-4" class="lock-challenge-box">
+            <div class="lock-challenge-header">
+              <span>🔐 Défi Cadenas 4 — Défi Anti-Panne Matérielle</span>
+            </div>
+            <p class="lock-waiting-msg">Évalue les 5 stratégies ci-dessus pour débloquer le Défi Cadenas 4 !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Parmi les stratégies suivantes, quelle est la SEULE qui protège vraiment un dossier important contre une panne matérielle de l'ordinateur ?</div>
+              <div class="lock-options" id="lock-opts-4"></div>
+              <div class="lock-feedback" id="lock-fb-4"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-4" onclick="goToMission(5)">Passer au Simulateur d'Incidents →</button>
+            </div>
+            <div class="force-lock-zone" id="force-zone-4">
+              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(4, true)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+              <div class="force-confirm-bar" id="force-confirm-4">
+                <span>⚠️ Attention : le forçage du Cadenas 4 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(4)">Confirmer le forçage</button>
+                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(4, false)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MISSION 5 / 6 : SIMULATEUR D'INCIDENTS « ANTI-CATASTROPHE »
+           =================================================================== -->
+      <section id="mission-5" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Mission 5 / 6 — Atelier Interactif</span>
+              <h2 class="mission-title">💥 Simulateur d'Incidents : ton exposé survit-il ?</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div class="checklist-bar">
+            <span class="checklist-title">📋 Checklist :</span>
+            <span id="m5-chk-fail" class="check-item">☐ 1 catastrophe observée (stratégie fragile)</span>
+            <span id="m5-chk-survive" class="check-item">☐ 0 / 4 incidents survécus avec ta stratégie blindée</span>
+            <span id="m5-chk-lock" class="check-item">☐ Défi Cadenas 5 réussi</span>
+          </div>
+
+          <div class="course-recap-grid">
+            <div class="course-box">
+              <h3>🧪 Rappel 1 : Mode d'emploi du simulateur</h3>
+              <p>1. Choisis ci-dessous <strong>où tu enregistres ton exposé</strong> (tu peux activer 1 ou plusieurs emplacements).</p>
+              <p style="margin-top:4px;">2. Déclenche les <strong>4 incidents</strong> pour voir si tu récupères ton travail à temps ou si tu as tout perdu !</p>
+            </div>
+            <div class="course-box indigo">
+              <h3>🎯 Rappel 2 : Objectif « Zéro Catastrophe »</h3>
+              <p>Commence par tester une stratégie fragile (par ex. <em>uniquement la clé USB</em> ou <em>2 dossiers sur le même PC</em>), puis construis une <strong>stratégie blindée</strong> qui résiste aux <strong>4 incidents</strong> !</p>
+            </div>
+          </div>
+
+          <div class="lab-subcard" style="margin-top:0;">
+            <h3 style="margin-bottom:6px;">1️⃣ Configure ta stratégie de sauvegarde pour <code>📄 Expose_Techno.pptx</code></h3>
+            <p class="section-desc" style="margin-bottom:12px;">Clique sur les emplacements pour y placer (ou retirer) une copie à jour de ton exposé :</p>
+
+            <div class="sim-strategy-grid" id="sim-strategy-grid"></div>
+
+            <div class="sim-summary-strip" id="sim-summary-strip">
+              <span id="sim-summary-copies">📦 Exemplaires actifs : 1</span>
+              <span id="sim-summary-indep">🛡️ Supports indépendants : 1</span>
+              <span id="sim-summary-advice">⚠️ Stratégie fragile</span>
+            </div>
+
+            <h3 style="margin-bottom:6px;">2️⃣ Déclenche un incident pour tester ta stratégie !</h3>
+            <p class="section-desc" style="margin-bottom:12px;">Chaque incident frappe un ou plusieurs supports. Vérifie s'il te reste au moins un exemplaire intact :</p>
+
+            <div class="sim-incidents-grid" id="sim-incidents-grid"></div>
+
+            <div id="sim-verdict-box" class="sim-verdict-box">
+              👆 Choisis ta stratégie ci-dessus, puis clique sur un incident (ex. <strong>Clé USB perdue dans la cour</strong> ou <strong>PC en panne</strong>) pour lancer la simulation !
+            </div>
+
+            <div class="sim-score-bar">
+              <span id="sim-current-score">Résistance de la stratégie actuelle : 0 / 4 incidents testés</span>
+              <button type="button" class="choice-btn" onclick="resetIncidentHighlight()">🔄 Réinitialiser l'affichage des incidents</button>
+            </div>
+          </div>
+
+          <!-- Boîte Défi Cadenas 5 -->
+          <div id="lock-box-5" class="lock-challenge-box">
+            <div class="lock-challenge-header">
+              <span>🔐 Défi Cadenas 5</span>
+            </div>
+            <p class="lock-waiting-msg">Observe au moins 1 catastrophe avec une stratégie fragile, puis réussis à survivre aux 4 incidents avec ta stratégie blindée pour débloquer le cadenas !</p>
+            <div class="lock-q-area">
+              <div class="lock-question">Dans le simulateur, quelle combinaison d'emplacements permet à ton exposé de survivre aux 4 incidents (y compris une panne du PC ET un virus qui attaque le PC + la clé USB branchée) ?</div>
+              <div class="lock-options" id="lock-opts-5"></div>
+              <div class="lock-feedback" id="lock-fb-5"></div>
+              <button type="button" class="btn-next-mission" id="btn-next-5" onclick="goToMission(6)">Passer au Quiz Final →</button>
+            </div>
+            <div class="force-lock-zone" id="force-zone-5">
+              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(5, true)">🆘 Je suis bloqué : forcer le Cadenas 5</button>
+              <div class="force-confirm-bar" id="force-confirm-5">
+                <span>⚠️ Attention : le forçage du Cadenas 5 sera signalé dans ton Code Bilan envoyé au professeur.</span>
+                <div class="force-confirm-actions">
+                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(5)">Confirmer le forçage</button>
+                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(5, false)">Annuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5 & 6. ÉTAPE 6 : QUIZ FINAL (10 QUESTIONS) & CODE BILAN (41 CAR.)
+           =================================================================== -->
+      <section id="mission-6" class="mission-panel">
+        <div class="card">
+          <div class="mission-header">
+            <div>
+              <span class="mission-badge">Étape 6 / 6 — Épreuve Finale</span>
+              <h2 class="mission-title">🏆 Quiz Final (10 questions) &amp; Bilan</h2>
+            </div>
+            <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
+          </div>
+
+          <div id="quiz-active-area">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span id="q-prog-label">Question 1 / 10</span>
+              <span id="q-score-live">Score : 0 / 10</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div id="q-prog-fill" class="quiz-progress-fill" style="width: 10%;"></div>
+            </div>
+
+            <div id="q-text" style="font-size:1.16rem; font-weight:800; margin-bottom:14px;"></div>
+            <div id="q-options"></div>
+            <div id="q-feedback" class="quiz-feedback"></div>
+
+            <div style="margin-top:16px; text-align:right;">
+              <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+            </div>
+          </div>
+
+          <div id="quiz-bilan" class="bilan-box">
+            <div class="bilan-header">
+              <h2 style="font-size:1.4rem; margin-bottom:4px;">🎓 Bilan Final — Mission 5D : Sauvegarde &amp; Sécurité (« Mission Anti-Catastrophe »)</h2>
+              <div id="bilan-score" class="bilan-score">0 / 10 (0 %)</div>
+              <div id="bilan-level" class="bilan-level"></div>
+            </div>
+
+            <div class="bilan-grid">
+              <div class="bilan-col">
+                <h4 style="color:#047857;">🌟 Notions réussies</h4>
+                <ul id="bilan-ok-list"></ul>
+              </div>
+              <div class="bilan-col">
+                <h4 style="color:#b45309;">📌 Notions à revoir</h4>
+                <ul id="bilan-ko-list"></ul>
+              </div>
+            </div>
+
+            <!-- Choix explicite si score < 100 % avant génération du Code Bilan -->
+            <div id="pre-code-choice-box" class="pre-code-choice-box" style="display:none;">
+              <h3>🤔 Ton score est inférieur à 100 %</h3>
+              <p>Souhaites-tu retenter le quiz (questions et propositions remélangées) pour améliorer ton score, ou valider ce résultat ? <strong>Attention : la génération du Code Bilan verrouille définitivement le quiz.</strong></p>
+              <div class="choice-actions-row">
+                <button type="button" class="btn-secondary" id="btn-retry-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-lock-generate" id="btn-lock-generate-code">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <!-- Code Bilan Final (41 caractères fixes) -->
+            <div id="code-bilan-card" class="code-bilan-card">
+              <h3>🔐 Ton Code Bilan Final (41 caractères)</h3>
+              <p class="code-bilan-sub">
+                Le quiz est maintenant verrouillé. Copie ce code sécurisé et colle-le dans le devoir Pronote / ENT demandé par ton professeur.
+              </p>
+              <div id="code-display-box" class="code-display-box" aria-live="polite"></div>
+              <div id="code-meta-row" class="code-meta-row"></div>
+              <button type="button" class="btn-copy-code" id="btn-copy-code">📋 Copier mon Code Bilan</button>
+              <div id="copy-confirm" class="copy-confirm">✅ Code copié dans le presse-papiers ! Tu peux le coller dans Pronote / l'ENT.</div>
+            </div>
+
+            <!-- Bouton Recommencer toute la mission -->
+            <div id="restart-full-wrap" class="restart-full-wrap">
+              <button type="button" class="btn-secondary" id="btn-restart-all">🔄 Recommencer toute la mission</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       PIED DE PAGE AVEC DÉCLENCHEUR DISCRET Mpf CENTRÉ
+       ======================================================================= -->
+  <footer class="site-footer">
+    <span>Technologie • 5ème • Cycle 4 — Mission 5D : Sauvegarde et sécurité des données (« Mission Anti-Catastrophe »)</span>
+    <button type="button" id="btn-mpf" class="mpf-trigger-btn" tabindex="-1" aria-label="Accès enseignant">Mpf</button>
+  </footer>
+
+  <!-- =======================================================================
+       MODALE « CE QUE JE VAIS APPRENDRE »
+       ======================================================================= -->
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
+    <div class="modal-card">
+      <span class="login-badge">🛡️ Technologie • 5ème • Cycle 4 • Mission 5D</span>
+      <h3 class="modal-title" id="obj-modal-title">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:#475569;">À la fin de cette Mission Anti-Catastrophe, tu seras capable de :</p>
+      <ul class="obj-list">
+        <li><span>📍</span><span><strong>Distinguer les lieux d'enregistrement</strong> : PC local, Clé USB amovible et ENT / Cloud.</span></li>
+        <li><span>🔀</span><span><strong>Différencier copier, déplacer et sauvegarder</strong> un fichier sans créer de faux sentiment de sécurité.</span></li>
+        <li><span>⚠️</span><span><strong>Identifier les 5 grands risques de perte</strong> : panne matérielle, vol, perte, suppression accidentelle et virus.</span></li>
+        <li><span>🛡️</span><span><strong>Appliquer la règle de la double sauvegarde</strong> et tester ta stratégie dans le simulateur d'incidents.</span></li>
+      </ul>
+      <div style="text-align:center;">
+        <button type="button" id="btn-close-objectives" class="btn-start-mission" style="width:100%;">🚀 C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODALE AUTHENTIFICATION ENSEIGNANT (mot de passe : profdetech)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="prof-auth-modal" role="dialog" aria-modal="true" aria-labelledby="prof-auth-title">
+    <div class="modal-card modal-sm">
+      <h3 class="modal-title" id="prof-auth-title">🔑 Accès Enseignant</h3>
+      <p style="font-size:0.9rem; color:#475569;">Entre le mot de passe enseignant pour ouvrir le Panneau de pilotage et le Décodeur de classe :</p>
+      <input type="password" id="prof-pass-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off">
+      <div id="prof-auth-error" class="modal-error">❌ Mot de passe incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-auth-cancel" style="padding:9px 16px; font-size:0.92rem;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-auth-submit" style="padding:9px 16px; font-size:0.92rem;">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       PANNEAU ENSEIGNANT (#prof-panel) & DÉCODEUR DE CLASSE
+       ======================================================================= -->
+  <div class="modal-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
+    <div class="modal-card modal-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h3 class="modal-title" id="prof-panel-title">🎓 Panneau Enseignant &amp; Décodeur de classe — Mission 5D</h3>
+        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:6px 14px; font-size:0.86rem;">✖ Fermer la fenêtre</button>
+      </div>
+
+      <!-- Barre de Pilotage -->
+      <div class="prof-pilot-bar">
+        <strong style="font-size:0.92rem; color:#1e3a8a;">🎛️ Pilotage du parcours :</strong>
+        <div class="prof-pilot-btns">
+          <button type="button" class="btn-prof-action" id="btn-prof-unlock-all">🔓 Tout débloquer (les 6 missions)</button>
+          <button type="button" class="btn-prof-action" id="btn-prof-reset-all">🔄 Réinitialiser le parcours</button>
+          <button type="button" class="btn-prof-action sheets" id="btn-prof-test-sheets">📡 Tester les logs Sheets</button>
+          <button type="button" class="btn-prof-action danger" id="btn-prof-quit">🚪 Quitter le Mode Prof</button>
+        </div>
+      </div>
+
+      <div class="prof-pilot-note">
+        ℹ️ <strong>Journalisation Google Sheets :</strong> tant que le Mode Prof est actif, les connexions et Codes Bilan ne sont pas envoyés vers Google Sheets (<code>LOG_SKIP_PROF_MODE = true</code>). Utilisez <strong>Tester les logs Sheets</strong> pour vérifier l'écriture dans <code>web_connexion</code> et <code>web_codes</code>, ou cliquez sur <strong>Quitter le Mode Prof</strong> avant de générer un vrai Code Bilan.
+      </div>
+
+      <!-- Décodeur de classe -->
+      <h4 style="font-size:1.05rem; font-weight:800; color:#1e293b; margin-bottom:4px;">🔍 Décodeur de classe (Codes Bilan 41 caractères)</h4>
+      <p style="font-size:0.88rem; color:#475569;">
+        Colle les Codes Bilan de toute la classe (un élève par ligne, avec ou sans nom devant, ex. <code>Dupont Lucas : 5D-5D12-09-10-12-FFC0-00-141224-X7W9-K4F9</code>).
+      </p>
+      <textarea id="decoder-input" class="decoder-textarea" placeholder="Colle ici les Codes Bilan des élèves (un par ligne)..."></textarea>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-primary" id="btn-run-decode" style="padding:9px 18px; font-size:0.92rem;">🔎 Analyser les codes</button>
+        <button type="button" class="btn-secondary" id="btn-test-examples" style="padding:9px 16px; font-size:0.92rem;">🧪 Tester avec 4 exemples</button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="padding:9px 16px; font-size:0.92rem;" disabled>📥 Exporter en CSV</button>
+        <button type="button" class="btn-secondary" id="btn-clear-decode" style="padding:9px 14px; font-size:0.92rem;">🗑️ Effacer</button>
+      </div>
+
+      <div id="decoder-results" class="decoder-table-wrap"></div>
+      <div id="decoder-q-chart" class="q-chart-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT 100 % AUTONOME
+       ======================================================================= -->
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

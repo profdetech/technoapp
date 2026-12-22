@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5F — Mission Techno-Lanta : Survie & Conception (5ème)</title>
+<link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+  <div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+  <p id="activity-load-error" class="activity-load-error" role="alert" hidden></p>
+<div class="app-shell">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="badge-row">
+        <span id="badge-classe" title="Technologie Cycle 4">🏝️ Technologie • 5ème • Cycle 4</span>
+        <span class="code-pill">MISSION 5F</span>
+      </div>
+      <div id="student-hud" class="student-hud hidden">
+        <span class="id-pill">ID : <span id="hud-id">----</span></span>
+        <button type="button" class="btn btn-outline" style="padding:5px 12px;font-size:0.82rem;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="openObjectivesModal()">🎯 Objectifs</button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div>
+        <h1>Mission Techno-Lanta : Survie &amp; Conception sur l’Île</h1>
+        <p class="hero-sub">Relève les 4 épreuves technologiques de la tribu (interacteurs, ergonomie &amp; sécurité, développement durable, choix d’un OST), débloque les 4 cadenas et remporte le Totem à l’épreuve des Poteaux !</p>
+      </div>
+      <div class="hero-totem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54">
+          <defs>
+            <linearGradient id="totemG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#e07a16"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="54" width="24" height="6" rx="3" fill="#9c5412"/>
+          <rect x="25" y="10" width="14" height="44" rx="5" fill="url(#totemG)"/>
+          <polygon points="32,3 23,13 41,13" fill="#ffe49e"/>
+          <path d="M12 24 L25 22 L25 32 L15 30 Z" fill="#f4a261"/>
+          <path d="M52 24 L39 22 L39 32 L49 30 Z" fill="#f4a261"/>
+          <circle cx="29" cy="21" r="2" fill="#1d2b3a"/>
+          <circle cx="35" cy="21" r="2" fill="#1d2b3a"/>
+          <path d="M28 28 Q32 31 36 28" stroke="#1d2b3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M27 39 L37 39 M27 45 L37 45" stroke="#8a4408" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="global-progress-wrap" class="global-progress-wrap hidden">
+      <div class="progress-head">
+        <span>Progression de l’aventure Techno-Lanta</span>
+        <span id="progress-label">0 % (0 / 5 missions)</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEPPER -->
+  <nav id="stepper-bar" class="hidden" aria-label="Étapes de la mission">
+    <button type="button" class="step-btn current" data-step="1" onclick="goToStep(1)">
+      <span class="step-top"><span>Épreuve 1</span><span class="step-ico" id="ico-step-1">🔓</span></span>
+      <span class="step-title">Interacteurs extérieurs</span>
+    </button>
+    <button type="button" class="step-btn locked" data-step="2" onclick="goToStep(2)">
+      <span class="step-top"><span>Épreuve 2</span><span class="step-ico" id="ico-step-2">🔒</span></span>
+      <span class="step-title">Ergonomie &amp; Sécurité</span>
+    </button>
+    <button type="button" class="step-btn locked" data-step="3" onclick="goToStep(3)">
+      <span class="step-top"><span>Épreuve 3</span><span class="step-ico" id="ico-step-3">🔒</span></span>
+      <span class="step-title">Éco-conception &amp; ODD</span>
+    </button>
+    <button type="button" class="step-btn locked" data-step="4" onclick="goToStep(4)">
+      <span class="step-top"><span>Épreuve 4</span><span class="step-ico" id="ico-step-4">🔒</span></span>
+      <span class="step-title">Choisir le bon OST</span>
+    </button>
+    <button type="button" class="step-btn locked" data-step="5" onclick="goToStep(5)">
+      <span class="step-top"><span>Épreuve 5</span><span class="step-ico" id="ico-step-5">🔒</span></span>
+      <span class="step-title">Poteaux : Quiz &amp; Bilan</span>
+    </button>
+  </nav>
+
+  <!-- START GATE -->
+  <section id="start-gate" class="card">
+    <div class="start-gate-grid">
+      <div>
+        <span class="mission-tag tag-orange">🔥 Embarquement pour l’île Techno-Lanta</span>
+        <h2 style="margin:6px 0 10px;font-size:1.5rem;">Prêt à rejoindre le campement de la 5ème ?</h2>
+        <p style="margin:0 0 12px;color:var(--muted);">
+          Ton équipe vient de débarquer sur une île déserte. Pour équiper le camp sans erreur, tu vas devoir analyser des <strong>Objets et Systèmes Techniques (OST)</strong>, vérifier leur ergonomie, leur sécurité et leur impact sur la planète, puis choisir le matériel le plus adapté.
+        </p>
+        <ul style="margin:0;padding-left:18px;color:#2e4157;font-size:0.93rem;">
+          <li><strong>OST 2.1.1a</strong> — Lister les interacteurs extérieurs d’un OST.</li>
+          <li><strong>OST 2.1.1b</strong> — Repérer et expliquer les choix d’ergonomie, de sécurité et de développement durable (ODD).</li>
+          <li><strong>OST 3.1.1c</strong> — Choisir un OST parmi plusieurs propositions pour répondre à un besoin.</li>
+        </ul>
+      </div>
+
+      <div class="id-input-box">
+        <h3 style="margin:0 0 6px;font-size:1.08rem;">🪪 Identifiant aventurier (4 caractères)</h3>
+        <p style="margin:0;font-size:0.88rem;color:#3b526b;">
+          Saisis ton identifiant élève de <strong>4 caractères exacts</strong> (lettres A–Z et chiffres 0–9, ex. <code>LUK4</code> ou <code>M5F2</code>).
+        </p>
+        <div class="id-input-row">
+          <input type="text" id="student-id-input" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false" aria-label="Identifiant élève 4 caractères">
+          <button type="button" id="btn-start-mission" class="btn btn-primary" disabled onclick="launchMissionWithId()">
+            🚀 Commencer la mission
+          </button>
+        </div>
+        <div id="id-char-counter" class="char-counter">0 / 4 caractères</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 1 ==================== -->
+  <section id="mission-1" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag tag-blue">OST 2.1.1a • Épreuve 1 / 5</span>
+        <h2>L’Île aux Interacteurs : la Lampe de Survie</h2>
+        <p style="margin:0;color:var(--muted);">Identifier tous les éléments extérieurs en relation avec un Objet ou Système Technique (OST).</p>
+      </div>
+      <span class="mission-tag tag-orange">🔦 Campement — Nuit 1</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="m1-chk-1">⬜ 1. Repérer les 6 interacteurs extérieurs sur le schéma</span>
+      <span class="chk-item" id="m1-chk-2">⬜ 2. Écarter les composants internes (intrus)</span>
+      <span class="chk-item" id="m1-chk-3">⬜ 3. Déverrouiller le Cadenas 1</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box">
+        <h3>📦 Qu’est-ce qu’un OST ?</h3>
+        <p>Un <strong>Objet ou Système Technique (OST)</strong> est un objet fabriqué par l’être humain pour répondre à un besoin (ex. : lampe dynamo, gourde filtrante, réchaud, abri).</p>
+      </div>
+      <div class="course-box green">
+        <h3>🌐 Qu’est-ce qu’un interacteur extérieur ?</h3>
+        <p>C’est un élément <strong>extérieur à l’OST</strong> avec lequel il est en relation lors de son utilisation : l’<strong>utilisateur</strong>, l’<strong>environnement</strong> (pluie, nuit, vent), l’<strong>énergie</strong> (soleil, main), un <strong>support</strong>…</p>
+      </div>
+      <div class="course-box orange">
+        <h3>⚠️ Attention au piège !</h3>
+        <p>Une pièce située <strong>à l’intérieur</strong> de l’objet (batterie interne, LED, engrenage, vis) est un <strong>composant interne</strong> : ce n’est PAS un interacteur extérieur !</p>
+      </div>
+    </div>
+
+    <div class="workshop">
+      <h3 class="workshop-title">🐙 Atelier interactif : Le Diagramme des Interacteurs de la Lampe Dynamo Solaire</h3>
+      <p class="workshop-desc">Clique sur chaque élément à droite : les <strong>6 vrais interacteurs extérieurs</strong> se connectent automatiquement autour de la lampe. Évite les composants internes et les éléments hors sujet !</p>
+
+      <div class="m1-layout">
+        <div class="svg-stage">
+          <svg id="svg-pieuvre" viewBox="0 0 540 350" aria-label="Diagramme pieuvre de la lampe dynamo solaire">
+            <rect x="0" y="0" width="540" height="350" rx="14" fill="#f8fbff"/>
+            <!-- Connection lines (revealed dynamically) -->
+            <g id="pieuvre-links" stroke="#1d63dc" stroke-width="3" stroke-dasharray="6 4">
+              <line id="link-user" x1="270" y1="175" x2="95" y2="62" opacity="0.14"/>
+              <line id="link-sun" x1="270" y1="175" x2="270" y2="42" opacity="0.14"/>
+              <line id="link-rain" x1="270" y1="175" x2="445" y2="62" opacity="0.14"/>
+              <line id="link-hand" x1="270" y1="175" x2="95" y2="288" opacity="0.14"/>
+              <line id="link-dark" x1="270" y1="175" x2="270" y2="308" opacity="0.14"/>
+              <line id="link-branch" x1="270" y1="175" x2="445" y2="288" opacity="0.14"/>
+            </g>
+
+            <!-- 6 outer slots -->
+            <g id="node-user">
+              <rect x="20" y="34" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="95" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 1</text>
+            </g>
+            <g id="node-sun">
+              <rect x="195" y="14" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="270" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 2</text>
+            </g>
+            <g id="node-rain">
+              <rect x="370" y="34" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="445" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 3</text>
+            </g>
+            <g id="node-hand">
+              <rect x="20" y="262" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="95" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 4</text>
+            </g>
+            <g id="node-dark">
+              <rect x="195" y="282" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="270" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 5</text>
+            </g>
+            <g id="node-branch">
+              <rect x="370" y="262" width="150" height="52" rx="26" fill="#edf2f9" stroke="#b9cbe2" stroke-width="2"/>
+              <text x="445" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#6b7e94">? Interacteur 6</text>
+            </g>
+
+            <!-- Center OST -->
+            <ellipse cx="270" cy="175" rx="92" ry="56" fill="#1d63dc" stroke="#0f3d91" stroke-width="3"/>
+            <!-- Mini lamp icon -->
+            <rect x="242" y="143" width="38" height="20" rx="5" fill="#ffd166"/>
+            <polygon points="280,143 296,136 296,170 280,163" fill="#fff3bf"/>
+            <rect x="248" y="147" width="18" height="10" rx="2" fill="#17386b"/>
+            <text x="270" y="191" text-anchor="middle" font-size="13.5" font-weight="800" fill="#ffffff">OST : Lampe</text>
+            <text x="270" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dce9ff">Dynamo Solaire</text>
+          </svg>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">Éléments à trier :</strong>
+            <span id="m1-counter" class="mission-tag tag-blue" style="margin:0;">0 / 6 trouvés</span>
+          </div>
+          <div id="m1-tokens" class="token-bank"></div>
+          <div id="m1-sim-feedback" class="feedback-msg info" style="margin-top:12px;">
+            Clique sur les éléments extérieurs qui interagissent avec la lampe sur le campement.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CADENAS 1 -->
+    <div id="lock-box-1" class="lock-box">
+      <div class="lock-head">
+        <div>
+          <h3 style="margin:0;">🔐 Défi Cadenas 1 — Nouveau cas : le Purificateur d’eau</h3>
+          <p style="margin:3px 0 0;font-size:0.89rem;color:var(--muted);">Termine l’atelier ci-dessus puis réponds aux 3 vérifications sur la gourde filtrante.</p>
+        </div>
+        <span id="lock-status-1" class="lock-status-badge">🔒 Verrouillé</span>
+      </div>
+
+      <div id="lock-body-1">
+        <div class="lock-form-grid">
+          <div class="lock-field">
+            <label for="c1-q1">1. Pour une gourde filtrante, l’« eau de rivière » est :</label>
+            <select id="c1-q1">
+              <option value="">— Choisir —</option>
+              <option value="ext">Un interacteur extérieur</option>
+              <option value="int">Un composant interne</option>
+              <option value="none">Sans lien avec l’OST</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="c1-q2">2. Lequel de ces éléments est un INTRUS (composant interne) ?</label>
+            <select id="c1-q2">
+              <option value="">— Choisir —</option>
+              <option value="aventurier">L’aventurier qui boit</option>
+              <option value="sac">Le sac à dos de transport</option>
+              <option value="membrane">La membrane filtrante intégrée</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="c1-q3">3. Pourquoi liste-t-on les interacteurs extérieurs ?</label>
+            <select id="c1-q3">
+              <option value="">— Choisir —</option>
+              <option value="deco">Uniquement pour décorer le dessin</option>
+              <option value="contraintes">Pour repérer toutes les contraintes d’utilisation de l’OST</option>
+              <option value="prix">Pour calculer le salaire de l’usine</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lock-actions">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="btn-check-lock-1" class="btn btn-primary" onclick="checkLock1()">🔓 Valider le Cadenas 1</button>
+            <button type="button" id="btn-next-1" class="btn btn-success hidden" onclick="goToStep(2)">➡️ Passer à l’Épreuve 2</button>
+          </div>
+          <button type="button" class="btn btn-ghost-warn" onclick="forceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+        </div>
+        <div id="lock-fb-1" class="feedback-msg hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 2 ==================== -->
+  <section id="mission-2" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag tag-purple">OST 2.1.1b • Épreuve 2 / 5</span>
+        <h2>L’Épreuve Confort &amp; Sécurité : le Réchaud de Camp</h2>
+        <p style="margin:0;color:var(--muted);">Repérer et expliquer les choix de conception dans les domaines de l’ergonomie et de la sécurité.</p>
+      </div>
+      <span class="mission-tag tag-orange">🔥 Campement — Jour 2</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="m2-chk-1">⬜ 1. Inspecter et classer les 6 zones du Réchaud (0 / 6)</span>
+      <span class="chk-item" id="m2-chk-2">⬜ 2. Configurer le prototype sécurisé (Cadenas 2)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box purple">
+        <h3>🖐️ Ergonomie (Confort &amp; Usage)</h3>
+        <p>Ensemble des choix de conception qui <strong>adaptent l’OST à l’être humain</strong> : prise en main facile, poids réduit, réglages simples, lisibilité des commandes, confort sans fatigue.</p>
+      </div>
+      <div class="course-box orange">
+        <h3>🛡️ Sécurité (Protection)</h3>
+        <p>Ensemble des choix qui <strong>protègent l’utilisateur et le milieu contre les risques</strong> : isolation thermique anti-brûlure, stabilité anti-renversement, bords arrondis, verrouillage, étanchéité (IP).</p>
+      </div>
+      <div class="course-box">
+        <h3>💡 Double rôle possible !</h3>
+        <p>Un même choix technique peut servir à la fois l’<strong>ergonomie</strong> ET la <strong>sécurité</strong> (ex. : une poignée en silicone antidérapante évite les brûlures et assure une prise confortable).</p>
+      </div>
+    </div>
+
+    <div class="workshop">
+      <h3 class="workshop-title">🔍 Atelier interactif : Inspecteur du Réchaud Biomasse d’Aventurier</h3>
+      <p class="workshop-desc">Clique sur chacune des <strong>6 pastilles numérotées</strong> sur le schéma du réchaud, lis le choix technique, puis indique s’il relève principalement de l’<strong>Ergonomie</strong>, de la <strong>Sécurité</strong> ou des <strong>Deux</strong>.</p>
+
+      <div class="m2-layout">
+        <div class="svg-stage">
+          <svg viewBox="0 0 500 340" aria-label="Schéma du réchaud de camp avec 6 zones interactives">
+            <rect x="0" y="0" width="500" height="340" rx="14" fill="#fafcff"/>
+            <!-- Ground -->
+            <ellipse cx="250" cy="292" rx="175" ry="18" fill="#e5edf7"/>
+            <!-- Foldable legs with anti-slip pads (Zone 2) -->
+            <path d="M165 245 L125 288 L145 288 L182 248 Z" fill="#495a70"/>
+            <path d="M335 245 L375 288 L355 288 L318 248 Z" fill="#495a70"/>
+            <rect x="118" y="284" width="32" height="10" rx="4" fill="#172536"/>
+            <rect x="350" y="284" width="32" height="10" rx="4" fill="#172536"/>
+
+            <!-- Stove body -->
+            <rect x="158" y="132" width="184" height="118" rx="16" fill="#2d435e" stroke="#18273a" stroke-width="3"/>
+            <rect x="172" y="146" width="156" height="90" rx="10" fill="#3c5778"/>
+
+            <!-- Rounded wind shield top (Zone 6) -->
+            <path d="M150 132 Q150 96 184 96 L316 96 Q350 96 350 132 Z" fill="#7c93ad" stroke="#364a63" stroke-width="3"/>
+            <path d="M190 96 L190 80 L310 80 L310 96" fill="none" stroke="#364a63" stroke-width="5" stroke-linecap="round"/>
+            <!-- Flame -->
+            <path d="M250 58 C264 78 268 92 250 102 C232 92 236 78 250 58 Z" fill="#f97316"/>
+            <path d="M250 74 C257 84 258 92 250 98 C242 92 243 84 250 74 Z" fill="#fde047"/>
+
+            <!-- Silicone ergonomic handle (Zone 1) -->
+            <path d="M342 152 C398 152 398 228 342 228" fill="none" stroke="#ea580c" stroke-width="16" stroke-linecap="round"/>
+            <path d="M342 152 C398 152 398 228 342 228" fill="none" stroke="#fdba74" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+            <!-- Lockable ignition button (Zone 3) -->
+            <rect x="184" y="192" width="60" height="32" rx="8" fill="#172536"/>
+            <circle cx="204" cy="208" r="9" fill="#ef4444"/>
+            <rect x="219" y="201" width="18" height="14" rx="4" fill="#fbbf24"/>
+
+            <!-- Clear dial & tactile symbols (Zone 5) -->
+            <rect x="256" y="156" width="58" height="58" rx="10" fill="#e8f1ff" stroke="#1d63dc" stroke-width="2"/>
+            <path d="M268 195 A18 18 0 0 1 302 195" fill="none" stroke="#14804a" stroke-width="5"/>
+            <line x1="285" y1="195" x2="297" y2="177" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+            <text x="285" y="170" text-anchor="middle" font-size="10" font-weight="800" fill="#172536">MAX</text>
+
+            <!-- Padded shoulder strap (Zone 4) -->
+            <path d="M158 164 C92 164 82 228 135 236" fill="none" stroke="#6d3fd1" stroke-width="11" stroke-linecap="round"/>
+            <rect x="86" y="182" width="24" height="34" rx="8" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2"/>
+
+            <!-- 6 Interactive Hotspots -->
+            <g class="hotspot-circle" id="hs-1" onclick="selectHotspot(1)">
+              <circle cx="384" cy="190" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="384" y="195" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">1</text>
+            </g>
+            <g class="hotspot-circle" id="hs-2" onclick="selectHotspot(2)">
+              <circle cx="134" cy="288" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="134" y="293" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">2</text>
+            </g>
+            <g class="hotspot-circle" id="hs-3" onclick="selectHotspot(3)">
+              <circle cx="212" cy="222" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="212" y="227" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">3</text>
+            </g>
+            <g class="hotspot-circle" id="hs-4" onclick="selectHotspot(4)">
+              <circle cx="98" cy="198" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="98" y="203" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">4</text>
+            </g>
+            <g class="hotspot-circle" id="hs-5" onclick="selectHotspot(5)">
+              <circle cx="285" cy="184" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="285" y="189" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">5</text>
+            </g>
+            <g class="hotspot-circle" id="hs-6" onclick="selectHotspot(6)">
+              <circle cx="206" cy="108" r="18" fill="#1d63dc" stroke="#fff" stroke-width="3"/>
+              <text x="206" y="113" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">6</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="mission-tag tag-purple" style="margin:0;" id="m2-hs-tag">Zone sélectionnée : 1</span>
+            <strong id="m2-done-count" style="font-size:0.88rem;color:var(--green);">0 / 6 validées</strong>
+          </div>
+          <h4 id="m2-hs-title" style="margin:4px 0 6px;font-size:1.05rem;">Poignée isolante en silicone antidérapant</h4>
+          <p id="m2-hs-desc" style="margin:0;font-size:0.9rem;color:#3b4f66;">Permet de déplacer le réchaud confortablement sans glisser et sans se brûler les doigts.</p>
+
+          <div style="margin-top:14px;">
+            <strong style="font-size:0.88rem;">À quel domaine répond ce choix de conception ?</strong>
+            <div class="choice-pills">
+              <button type="button" class="pill-btn" onclick="classifyHotspot('ergo')">🖐️ Ergonomie</button>
+              <button type="button" class="pill-btn" onclick="classifyHotspot('secu')">🛡️ Sécurité</button>
+              <button type="button" class="pill-btn" onclick="classifyHotspot('both')">🤝 Les deux</button>
+            </div>
+          </div>
+
+          <div id="m2-hs-fb" class="feedback-msg info" style="margin-top:12px;">
+            Clique sur une catégorie pour valider la zone 1, puis explore les pastilles 1 à 6.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CADENAS 2 -->
+    <div id="lock-box-2" class="lock-box">
+      <div class="lock-head">
+        <div>
+          <h3 style="margin:0;">🔐 Défi Cadenas 2 — Concevoir la Lampe Frontale des Aventuriers</h3>
+          <p style="margin:3px 0 0;font-size:0.89rem;color:var(--muted);">Choisis les 3 solutions techniques qui garantissent ergonomie ET sécurité sous la pluie tropicale.</p>
+        </div>
+        <span id="lock-status-2" class="lock-status-badge">🔒 Verrouillé</span>
+      </div>
+
+      <div class="lock-form-grid">
+        <div class="lock-field">
+          <label for="c2-q1">1. Pour l’ERGONOMIE (maintien sur toutes les têtes) :</label>
+          <select id="c2-q1">
+            <option value="">— Choisir —</option>
+            <option value="rigide">Arceau en métal rigide taille unique</option>
+            <option value="bandeau">Bandeau élastique réglable et léger avec mousse</option>
+            <option value="lourd">Boîtier de 1,2 kg fixé sur le front</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c2-q2">2. Pour la SÉCURITÉ électrique sous une forte pluie :</label>
+          <select id="c2-q2">
+            <option value="">— Choisir —</option>
+            <option value="ouvert">Boîtier aéré avec fentes ouvertes</option>
+            <option value="ipx6">Boîtier étanche avec joint (indice IPX6)</option>
+            <option value="peinture">Peinture brillante jaune fluo</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c2-q3">3. Pour éviter l’allumage accidentel et la surchauffe dans le sac :</label>
+          <select id="c2-q3">
+            <option value="">— Choisir —</option>
+            <option value="verrou">Interrupteur à verrouillage de transport</option>
+            <option value="scotch">Retirer la LED à chaque randonnée</option>
+            <option value="auto">Allumage automatique au moindre mouvement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lock-actions">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btn-check-lock-2" class="btn btn-primary" onclick="checkLock2()">🔓 Valider le Cadenas 2</button>
+          <button type="button" id="btn-next-2" class="btn btn-success hidden" onclick="goToStep(3)">➡️ Passer à l’Épreuve 3</button>
+        </div>
+        <button type="button" class="btn btn-ghost-warn" onclick="forceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+      </div>
+      <div id="lock-fb-2" class="feedback-msg hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 3 ==================== -->
+  <section id="mission-3" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag tag-green">OST 2.1.1b • Épreuve 3 / 5</span>
+        <h2>Le Conseil de l’Éco-Conception : Protéger l’Île (ODD)</h2>
+        <p style="margin:0;color:var(--muted);">Repérer et expliquer les choix de conception en lien avec les Objectifs de Développement Durable (ODD).</p>
+      </div>
+      <span class="mission-tag tag-orange">🌿 Campement — Jour 3</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="m3-chk-1">⬜ 1. Atteindre un Éco-Score A (&ge; 85 / 100) dans le simulateur</span>
+      <span class="chk-item" id="m3-chk-2">⬜ 2. Relier les choix techniques aux ODD (Cadenas 3)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box green">
+        <h3>☀️ ODD 7 : Énergie propre</h3>
+        <p>Privilégier une <strong>énergie renouvelable</strong> (solaire, dynamo manuelle) et des composants sobres (LED) plutôt que des piles jetables polluantes.</p>
+      </div>
+      <div class="course-box">
+        <h3>♻️ ODD 12 : Consommation responsable</h3>
+        <p>Utiliser des <strong>matériaux recyclés ou biosourcés</strong>, limiter les emballages et concevoir un objet <strong>démontable et réparable</strong> (vis standard au lieu de colle) pour allonger sa durée de vie.</p>
+      </div>
+      <div class="course-box purple">
+        <h3>🌍 ODD 13 : Action pour le climat</h3>
+        <p>Réduire l’<strong>empreinte carbone (CO₂)</strong> sur tout le cycle de vie de l’OST : fabrication, transport compact, utilisation économe et recyclage en fin de vie.</p>
+      </div>
+    </div>
+
+    <div class="workshop">
+      <h3 class="workshop-title">🌱 Simulateur interactif : Éco-Concevoir la Station d’Énergie du Camp</h3>
+      <p class="workshop-desc">Modifie les 4 choix de conception ci-dessous et observe en direct l’impact sur l’<strong>Éco-Score</strong>, les émissions de CO₂, la durée de vie et l’état de l’île ! Objectif : atteindre le grade <strong>A (≥ 85/100)</strong>.</p>
+
+      <div class="m3-layout">
+        <div>
+          <div class="eco-control">
+            <label>1. Alimentation en énergie</label>
+            <div class="eco-opts" data-group="energy">
+              <button type="button" class="eco-opt-btn selected" onclick="setEco('energy',0,this)">🔋 Piles alcalines jetables</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('energy',1,this)">🔌 Batterie secteur simple</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('energy',2,this)">☀️ Panneau solaire + Dynamo</button>
+            </div>
+          </div>
+
+          <div class="eco-control">
+            <label>2. Matériau du boîtier</label>
+            <div class="eco-opts" data-group="mat">
+              <button type="button" class="eco-opt-btn selected" onclick="setEco('mat',0,this)">🛢️ Plastique vierge pétrole</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('mat',1,this)">♻️ Plastique recyclé (80 %)</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('mat',2,this)">🎋 Bioplastique + Alu recyclé</button>
+            </div>
+          </div>
+
+          <div class="eco-control">
+            <label>3. Assemblage &amp; Réparabilité</label>
+            <div class="eco-opts" data-group="repair">
+              <button type="button" class="eco-opt-btn selected" onclick="setEco('repair',0,this)">🧪 Coque collée (irréparable)</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('repair',1,this)">🔧 Clips fragiles sans notice</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('repair',2,this)">🔩 Vis standard + pièces dispo</button>
+            </div>
+          </div>
+
+          <div class="eco-control" style="margin-bottom:0;">
+            <label>4. Emballage &amp; Transport</label>
+            <div class="eco-opts" data-group="pack">
+              <button type="button" class="eco-opt-btn selected" onclick="setEco('pack',0,this)">📦 Sur-emballage polystyrène</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('pack',1,this)">📄 Carton mixte + film plastique</button>
+              <button type="button" class="eco-opt-btn" onclick="setEco('pack',2,this)">🌿 Carton recyclé compact</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-meter-card">
+          <svg id="svg-island" viewBox="0 0 360 175" style="width:100%;max-width:340px;height:auto;border-radius:12px;">
+            <rect id="isl-sky" x="0" y="0" width="360" height="125" fill="#cbd5e1"/>
+            <circle id="isl-sun" cx="295" cy="40" r="22" fill="#e2e8f0"/>
+            <!-- Cloud / smoke -->
+            <g id="isl-smoke" opacity="0.85">
+              <circle cx="80" cy="45" r="18" fill="#94a3b8"/>
+              <circle cx="102" cy="42" r="22" fill="#94a3b8"/>
+              <circle cx="126" cy="48" r="16" fill="#94a3b8"/>
+            </g>
+            <!-- Sea -->
+            <rect id="isl-sea" x="0" y="118" width="360" height="57" fill="#64748b"/>
+            <!-- Island -->
+            <path d="M55 128 Q180 72 305 128 Z" fill="#d4b483"/>
+            <!-- Palm tree -->
+            <path d="M180 105 Q172 78 165 62" stroke="#8a5a2b" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path id="isl-leaf1" d="M165 62 Q138 52 126 70" stroke="#7c8f6e" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path id="isl-leaf2" d="M165 62 Q194 48 210 64" stroke="#7c8f6e" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path id="isl-leaf3" d="M165 62 Q158 38 182 36" stroke="#7c8f6e" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <!-- Trash dots (hidden when eco score high) -->
+            <g id="isl-trash" opacity="0.9">
+              <rect x="112" y="114" width="12" height="7" rx="2" fill="#ef4444"/>
+              <rect x="220" y="112" width="14" height="8" rx="2" fill="#f97316"/>
+              <circle cx="255" cy="118" r="5" fill="#475569"/>
+            </g>
+          </svg>
+
+          <div style="margin-top:8px;">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--muted);">ÉCO-SCORE DU PROTOTYPE</div>
+            <div id="eco-grade-badge" class="eco-grade" style="background:var(--red);">E</div>
+            <div id="eco-score-text" style="font-weight:800;font-size:1.05rem;">15 / 100</div>
+          </div>
+
+          <div class="eco-kpis">
+            <div class="kpi-box">CO₂ estimé<strong id="kpi-co2">42 kg</strong></div>
+            <div class="kpi-box">Durée de vie<strong id="kpi-life">1,5 ans</strong></div>
+            <div class="kpi-box">Réparabilité<strong id="kpi-rep">2 / 10</strong></div>
+          </div>
+
+          <div id="m3-sim-fb" class="feedback-msg err" style="margin-top:12px;text-align:left;">
+            Impact trop élevé ! Améliore les 4 choix pour atteindre le grade A (≥ 85/100).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CADENAS 3 -->
+    <div id="lock-box-3" class="lock-box">
+      <div class="lock-head">
+        <div>
+          <h3 style="margin:0;">🔐 Défi Cadenas 3 — Justifier les choix d’Éco-Conception</h3>
+          <p style="margin:3px 0 0;font-size:0.89rem;color:var(--muted);">Atteins d’abord l’Éco-Score A puis associe chaque choix technique à son bénéfice durable.</p>
+        </div>
+        <span id="lock-status-3" class="lock-status-badge">🔒 Verrouillé</span>
+      </div>
+
+      <div class="lock-form-grid">
+        <div class="lock-field">
+          <label for="c3-q1">1. Remplacer la colle par des vis standard permet surtout :</label>
+          <select id="c3-q1">
+            <option value="">— Choisir —</option>
+            <option value="reparer">De démonter, réparer et recycler plus facilement l’OST</option>
+            <option value="alourdir">D’augmenter le poids de l’objet</option>
+            <option value="jeter">De forcer l’achat d’un objet neuf chaque année</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c3-q2">2. Intégrer un mini-panneau solaire répond directement à :</label>
+          <select id="c3-q2">
+            <option value="">— Choisir —</option>
+            <option value="odd7">L’ODD 7 (énergie propre) en évitant les piles jetables</option>
+            <option value="mode">Un choix purement esthétique</option>
+            <option value="bruit">La réduction du bruit</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c3-q3">3. Utiliser un carton recyclé compact pour l’emballage réduit :</label>
+          <select id="c3-q3">
+            <option value="">— Choisir —</option>
+            <option value="co2">Les déchets plastiques et les émissions de CO₂ liées au transport</option>
+            <option value="solide">L’autonomie de la batterie</option>
+            <option value="lumiere">La puissance d’éclairage</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lock-actions">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btn-check-lock-3" class="btn btn-primary" onclick="checkLock3()">🔓 Valider le Cadenas 3</button>
+          <button type="button" id="btn-next-3" class="btn btn-success hidden" onclick="goToStep(4)">➡️ Passer à l’Épreuve 4</button>
+        </div>
+        <button type="button" class="btn btn-ghost-warn" onclick="forceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+      </div>
+      <div id="lock-fb-3" class="feedback-msg hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 4 ==================== -->
+  <section id="mission-4" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag tag-orange">OST 3.1.1c • Épreuve 4 / 5</span>
+        <h2>L’Épreuve d’Orientation : Choisir le bon OST</h2>
+        <p style="margin:0;color:var(--muted);">Comparer plusieurs propositions d’OST à partir d’un besoin précis et justifier son choix.</p>
+      </div>
+      <span class="mission-tag tag-orange">🧭 Expédition — Jour 4</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="m4-chk-1">⬜ 1. Auditer les 4 OST candidats pour l’eau potable (0 / 4)</span>
+      <span class="chk-item" id="m4-chk-2">⬜ 2. Sélectionner les meilleurs OST (Cadenas 4)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box orange">
+        <h3>📋 1. Lire le besoin et les contraintes</h3>
+        <p>Avant de choisir un OST, on relève chaque <strong>contrainte impérative</strong> du cahier des charges : fonction attendue, budget maximal, poids, autonomie, environnement, impact écologique.</p>
+      </div>
+      <div class="course-box">
+        <h3>⚖️ 2. Comparer objectivement</h3>
+        <p>On compare les OST dans un tableau multicritères. Un seul critère impératif non respecté (ex. : besoin d’une prise 230 V sur une île sans électricité) <strong>élimine</strong> la solution !</p>
+      </div>
+      <div class="course-box green">
+        <h3>✅ 3. Justifier son choix</h3>
+        <p>Le meilleur OST n’est pas forcément le moins cher ni le plus high-tech : c’est celui qui <strong>respecte toutes les contraintes du besoin</strong> au meilleur compromis.</p>
+      </div>
+    </div>
+
+    <div class="workshop">
+      <h3 class="workshop-title">💧 Atelier interactif : Choisir la solution « Eau Potable » pour l’expédition</h3>
+      <div class="need-banner">
+        <h4>🎯 Besoin de la tribu (Cahier des charges) :</h4>
+        <p style="margin:0;font-size:0.92rem;">
+          Fournir <strong>21 litres d’eau potable</strong> (3 L/jour pendant 7 jours) à partir d’une rivière boueuse, lors d’une marche autonome :
+          <strong>Budget ≤ 45 €</strong> • <strong>Poids &lt; 300 g</strong> • <strong>0 électricité secteur</strong> • <strong>Très peu de déchets</strong>.
+        </p>
+      </div>
+
+      <p class="workshop-desc">Examine les 4 fiches techniques puis clique sur le bouton d’audit sous chaque OST : <strong>« ✅ Conforme au besoin »</strong> ou <strong>« ❌ Éliminé »</strong>.</p>
+
+      <div class="ost-cards-grid" id="m4-cards">
+        <!-- OST A -->
+        <div class="ost-card" id="ost-card-A">
+          <div style="text-align:center;">
+            <svg viewBox="0 0 120 70" width="96" height="56">
+              <rect x="20" y="14" width="80" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <circle cx="42" cy="35" r="8" fill="#fff" stroke="#d97706" stroke-width="2"/>
+              <circle cx="62" cy="35" r="8" fill="#fff" stroke="#d97706" stroke-width="2"/>
+              <circle cx="82" cy="35" r="8" fill="#fff" stroke="#d97706" stroke-width="2"/>
+            </svg>
+          </div>
+          <h4>OST A : Boîte 10 pastilles chimiques</h4>
+          <ul class="crit-list">
+            <li><span>Prix</span><strong>12 €</strong></li>
+            <li><span>Poids</span><strong>40 g</strong></li>
+            <li><span>Capacité</span><strong style="color:var(--red);">10 L max</strong></li>
+            <li><span>Électricité</span><strong>Aucune</strong></li>
+            <li><span>Déchets / boue</span><strong style="color:var(--red);">Blister + ne filtre pas</strong></li>
+          </ul>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('A', true)">✅ Conforme</button>
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('A', false)">❌ Éliminé</button>
+          </div>
+          <div id="ost-fb-A" style="font-size:0.8rem;font-weight:700;"></div>
+        </div>
+
+        <!-- OST B -->
+        <div class="ost-card" id="ost-card-B">
+          <div style="text-align:center;">
+            <svg viewBox="0 0 120 70" width="96" height="56">
+              <rect x="35" y="12" width="46" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+              <path d="M81 20 Q96 20 96 34 Q96 48 81 48" fill="none" stroke="#475569" stroke-width="5"/>
+              <path d="M24 56 L35 50" stroke="#ef4444" stroke-width="3"/>
+              <rect x="14" y="51" width="12" height="10" rx="2" fill="#1e293b"/>
+            </svg>
+          </div>
+          <h4>OST B : Bouilloire électrique 230 V</h4>
+          <ul class="crit-list">
+            <li><span>Prix</span><strong>35 €</strong></li>
+            <li><span>Poids</span><strong style="color:var(--red);">650 g</strong></li>
+            <li><span>Capacité</span><strong>Illimitée</strong></li>
+            <li><span>Électricité</span><strong style="color:var(--red);">Prise 230 V</strong></li>
+            <li><span>Déchets</span><strong>Très faibles</strong></li>
+          </ul>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('B', true)">✅ Conforme</button>
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('B', false)">❌ Éliminé</button>
+          </div>
+          <div id="ost-fb-B" style="font-size:0.8rem;font-weight:700;"></div>
+        </div>
+
+        <!-- OST C -->
+        <div class="ost-card" id="ost-card-C">
+          <div style="text-align:center;">
+            <svg viewBox="0 0 120 70" width="96" height="56">
+              <rect x="44" y="16" width="32" height="46" rx="10" fill="#dbeafe" stroke="#1d63dc" stroke-width="2.5"/>
+              <rect x="50" y="7" width="20" height="10" rx="3" fill="#1d63dc"/>
+              <rect x="54" y="24" width="12" height="28" rx="4" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <h4>OST C : Gourde filtrante réutilisable</h4>
+          <ul class="crit-list">
+            <li><span>Prix</span><strong style="color:var(--green);">39 €</strong></li>
+            <li><span>Poids</span><strong style="color:var(--green);">210 g</strong></li>
+            <li><span>Capacité</span><strong style="color:var(--green);">1 000 L</strong></li>
+            <li><span>Électricité</span><strong style="color:var(--green);">Aucune</strong></li>
+            <li><span>Déchets / boue</span><strong style="color:var(--green);">Filtre + quasi 0 déchet</strong></li>
+          </ul>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('C', true)">✅ Conforme</button>
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('C', false)">❌ Éliminé</button>
+          </div>
+          <div id="ost-fb-C" style="font-size:0.8rem;font-weight:700;"></div>
+        </div>
+
+        <!-- OST D -->
+        <div class="ost-card" id="ost-card-D">
+          <div style="text-align:center;">
+            <svg viewBox="0 0 120 70" width="96" height="56">
+              <rect x="24" y="14" width="72" height="44" rx="8" fill="#ede9fe" stroke="#6d3fd1" stroke-width="2.5"/>
+              <rect x="34" y="22" width="26" height="26" rx="4" fill="#1e293b"/>
+              <circle cx="77" cy="35" r="10" fill="#8b5cf6"/>
+            </svg>
+          </div>
+          <h4>OST D : Station UV Solaire Pro</h4>
+          <ul class="crit-list">
+            <li><span>Prix</span><strong style="color:var(--red);">119 €</strong></li>
+            <li><span>Poids</span><strong>260 g</strong></li>
+            <li><span>Capacité</span><strong>500 L</strong></li>
+            <li><span>Électricité</span><strong>Solaire autonome</strong></li>
+            <li><span>Déchets</span><strong>Très faibles</strong></li>
+          </ul>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('D', true)">✅ Conforme</button>
+            <button type="button" class="btn btn-outline" style="flex:1;padding:7px;font-size:0.8rem;" onclick="auditOst('D', false)">❌ Éliminé</button>
+          </div>
+          <div id="ost-fb-D" style="font-size:0.8rem;font-weight:700;"></div>
+        </div>
+      </div>
+
+      <div id="m4-sim-fb" class="feedback-msg info">
+        Audite les 4 OST (0 / 4) en vérifiant chaque contrainte du besoin.
+      </div>
+    </div>
+
+    <!-- CADENAS 4 -->
+    <div id="lock-box-4" class="lock-box">
+      <div class="lock-head">
+        <div>
+          <h3 style="margin:0;">🔐 Défi Cadenas 4 — Décision finale du Conseil</h3>
+          <p style="margin:3px 0 0;font-size:0.89rem;color:var(--muted);">Termine l’audit des 4 OST puis valide les choix d’équipement de la tribu.</p>
+        </div>
+        <span id="lock-status-4" class="lock-status-badge">🔒 Verrouillé</span>
+      </div>
+
+      <div class="lock-form-grid">
+        <div class="lock-field">
+          <label for="c4-q1">1. Quel OST répond à TOUTES les contraintes « Eau Potable » ?</label>
+          <select id="c4-q1">
+            <option value="">— Choisir —</option>
+            <option value="A">OST A : Boîte 10 pastilles chimiques</option>
+            <option value="B">OST B : Bouilloire électrique 230 V</option>
+            <option value="C">OST C : Gourde filtrante réutilisable</option>
+            <option value="D">OST D : Station UV Solaire Pro</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c4-q2">2. Pourquoi l’OST D (Station UV Solaire) est-il éliminé ici ?</label>
+          <select id="c4-q2">
+            <option value="">— Choisir —</option>
+            <option value="poids">Il dépasse 300 g</option>
+            <option value="budget">Son prix (119 €) dépasse le budget maximal de 45 €</option>
+            <option value="secteur">Il a besoin d’une prise 230 V</option>
+          </select>
+        </div>
+        <div class="lock-field">
+          <label for="c4-q3">3. Autre besoin : éclairer un camp fixe de 8 personnes le soir (budget 50 €, sans prise 230 V). Tu choisis :</label>
+          <select id="c4-q3">
+            <option value="">— Choisir —</option>
+            <option value="cle">Mini-lampe porte-clés (5 €, portée 1 m)</option>
+            <option value="lanterne">Lanterne solaire 360° rechargeable (34 €, éclaire tout le camp)</option>
+            <option value="chantier">Projecteur halogène de chantier 230 V (42 €)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lock-actions">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btn-check-lock-4" class="btn btn-primary" onclick="checkLock4()">🔓 Valider le Cadenas 4</button>
+          <button type="button" id="btn-next-4" class="btn btn-success hidden" onclick="goToStep(5)">🏆 Accéder aux Poteaux (Quiz)</button>
+        </div>
+        <button type="button" class="btn btn-ghost-warn" onclick="forceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+      </div>
+      <div id="lock-fb-4" class="feedback-msg hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 5 : QUIZ & BILAN ==================== -->
+  <section id="mission-5" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag tag-red">🏆 Épreuve finale • 5 / 5</span>
+        <h2>L’Épreuve des Poteaux : Quiz Final &amp; Code Bilan</h2>
+        <p style="margin:0;color:var(--muted);">8 questions mélangées sur les 3 compétences de 5ème pour décrocher ton Totem et générer ton Code Bilan sécurisé.</p>
+      </div>
+      <span class="mission-tag tag-blue" id="quiz-attempt-badge">Tentative 1</span>
+    </div>
+
+    <!-- QUIZ RUNNER -->
+    <div id="quiz-runner">
+      <div class="quiz-progress-bar">
+        <span id="quiz-q-counter">Question 1 / 8</span>
+        <span id="quiz-live-score">Score actuel : 0</span>
+      </div>
+      <div class="progress-track" style="background:#e2eaf4;margin-bottom:16px;">
+        <div id="quiz-bar-fill" class="progress-fill" style="background:linear-gradient(90deg,var(--blue),var(--purple));width:0%;"></div>
+      </div>
+
+      <div class="quiz-question-card">
+        <span id="quiz-notion-tag" class="mission-tag tag-blue">OST 2.1.1a</span>
+        <h3 id="quiz-question-text" style="margin:6px 0 4px;font-size:1.15rem;"></h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-why" class="why-box hidden"></div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="btn btn-primary hidden" onclick="nextQuizQuestion()">Question suivante ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILAN VIEW -->
+    <div id="quiz-bilan" class="hidden">
+      <div class="bilan-hero">
+        <div>
+          <span class="mission-tag tag-green" style="margin-bottom:6px;">🏁 Bilan de l’aventure Techno-Lanta</span>
+          <h3 id="bilan-score-title" style="margin:0 0 4px;font-size:1.55rem;">Score : 0 / 8 (0 %)</h3>
+          <p id="bilan-summary-text" style="margin:0;color:var(--muted);"></p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--muted);margin-bottom:4px;">NIVEAU DE MAÎTRISE</div>
+          <span id="bilan-level-badge" class="level-badge lvl-MS">MS</span>
+        </div>
+      </div>
+
+      <div class="notions-grid">
+        <div class="notions-box ok">
+          <strong style="color:var(--green);">✅ Notions réussies</strong>
+          <ul id="bilan-list-ok"></ul>
+        </div>
+        <div class="notions-box ko">
+          <strong style="color:var(--red);">📌 Notions à revoir</strong>
+          <ul id="bilan-list-ko"></ul>
+        </div>
+      </div>
+
+      <!-- Choice zone when score < 100% and not yet locked -->
+      <div id="bilan-choice-zone" class="card" style="margin-top:0;background:#fffaf2;border-color:#f3cb8f;">
+        <h4 style="margin:0 0 6px;">⚖️ Que veux-tu faire maintenant ?</h4>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:#5c4524;">
+          Tu peux <strong>recommencer le quiz</strong> pour viser 8/8 (100 %), ou <strong>générer ton Code Bilan</strong> dès maintenant.
+          <br><strong>Attention :</strong> générer le Code Bilan <u>verrouille définitivement le quiz</u> pour cette session.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <button type="button" class="btn btn-primary" onclick="restartQuizAttempt()">🔄 Recommencer le quiz</button>
+          <button type="button" class="btn btn-orange" onclick="confirmAndGenerateBilan()">🔐 Terminer et générer mon Code Bilan</button>
+        </div>
+      </div>
+
+      <!-- Generated Code Bilan box -->
+      <div id="code-bilan-zone" class="code-bilan-box hidden">
+        <div style="font-size:0.86rem;letter-spacing:0.06em;text-transform:uppercase;color:#93c5fd;font-weight:800;">
+          🏆 Code Bilan Universel (41 caractères) — Mission 5F
+        </div>
+        <div id="code-bilan-display" class="code-bilan-value"></div>
+        <p style="margin:0 0 14px;font-size:0.88rem;color:#cbd5e1;">
+          Copie ce code et remets-le à ton professeur (Pronote / ENT) si demandé. Il est unique, horodaté et vérifié contre toute modification.
+        </p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-success" onclick="copyBilanCode()">📋 Copier mon Code Bilan</button>
+          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="restartWholeMission()">🔁 Recommencer toute la mission</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROF PANEL ==================== -->
+  <section id="prof-panel" class="card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span class="mission-tag tag-purple">👩‍🏫 Mode Professeur activé</span>
+        <h2 style="margin:4px 0 0;font-size:1.35rem;">Pilotage de classe &amp; Décodeur universel 41 caractères</h2>
+      </div>
+      <span class="mission-tag tag-orange" style="margin:0;">Logs auto suspendus en Mode Prof</span>
+    </div>
+
+    <div class="prof-toolbar">
+      <button type="button" class="btn btn-purple" onclick="profUnlockAll()">🔓 Tout débloquer (les 5 missions)</button>
+      <button type="button" class="btn btn-outline" onclick="profResetCourse()">🔄 Réinitialiser le parcours</button>
+      <button type="button" class="btn btn-orange" onclick="testSheetsLogs()">📡 Tester les logs Sheets</button>
+      <button type="button" class="btn btn-danger" onclick="exitProfMode()">🚪 Quitter le Mode Prof</button>
+    </div>
+
+    <div style="border-top:1px solid #e2d8f9;padding-top:16px;">
+      <h3 style="margin:0 0 6px;font-size:1.06rem;">🔎 Décodeur de classe (coller 1 ou plusieurs codes Bilan)</h3>
+      <p style="margin:0 0 10px;font-size:0.87rem;color:var(--muted);">
+        Accepte les lignes au format <code>Nom Prénom : CODE</code> ou <code>CODE</code> seul. Vérifie la signature anti-falsification, la cohérence des bits, les copies (sel identique) et la durée suspecte (≤ 1 min).
+      </p>
+      <textarea id="decoder-input" placeholder="Exemples :&#10;Camille D. : 5F-CAM1-08-08-12-FF00-00-191015-K7M2-XXXX&#10;5F-LUC4-06-08-09-F500-02-191018-P3R9-YYYY"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <button type="button" class="btn btn-primary" onclick="decodeClassCodes()">📊 Décoder les codes</button>
+        <button type="button" class="btn btn-outline" onclick="fillDecoderExamples()">🧪 Tester avec 4 exemples</button>
+        <button type="button" id="btn-export-csv" class="btn btn-success" disabled onclick="exportDecodedCsv()">📥 Exporter en CSV</button>
+      </div>
+
+      <div id="decoder-results" class="hidden" style="margin-top:16px;">
+        <div id="decoder-summary" style="font-weight:700;margin-bottom:8px;"></div>
+        <div class="decoder-table-wrap">
+          <table class="decoder-table">
+            <thead>
+              <tr>
+                <th>Élève / Libellé</th>
+                <th>Mission</th>
+                <th>ID</th>
+                <th>Score</th>
+                <th>Niveau</th>
+                <th>Durée</th>
+                <th>Horodatage</th>
+                <th>Cadenas forcés</th>
+                <th>Questions ratées</th>
+                <th>Contrôle</th>
+              </tr>
+            </thead>
+            <tbody id="decoder-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="decoder-chart-wrap" style="margin-top:18px;background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:14px;">
+          <h4 style="margin:0 0 10px;">📈 Taux de réussite de la classe par notion (codes valides)</h4>
+          <div id="decoder-chart"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>🏝️ Mission 5F — Techno-Lanta (Technologie 5ème • Cycle 4 • Fichier 100 % autonome)</span>
+    <button type="button" id="btn-mpf" disabled onclick="openProfPasswordModal()">Mpf</button>
+  </footer>
+
+</div>
+
+<!-- MODAL OBJECTIFS -->
+<div id="modal-objectives" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
+  <div class="modal-card">
+    <span class="mission-tag tag-blue">🎯 Feuille de route — Mission 5F</span>
+    <h2 id="obj-modal-title" style="margin:6px 0 10px;font-size:1.35rem;">Ce que je vais apprendre</h2>
+    <p style="margin:0 0 12px;font-size:0.93rem;color:var(--muted);">Bienvenue sur l’île Techno-Lanta, aventurier <strong id="modal-student-id"></strong> ! Voici les objectifs de ta mission :</p>
+    <ul style="margin:0 0 18px;padding-left:20px;display:grid;gap:8px;font-size:0.93rem;">
+      <li><strong>OST 2.1.1a :</strong> Faire la liste des <strong>interacteurs extérieurs</strong> d’un OST (et ne pas les confondre avec ses composants internes).</li>
+      <li><strong>OST 2.1.1b (Ergonomie &amp; Sécurité) :</strong> Repérer et expliquer les choix de conception qui assurent le <strong>confort d’usage</strong> et la <strong>protection</strong>.</li>
+      <li><strong>OST 2.1.1b (Développement durable) :</strong> Repérer et expliquer les choix d’<strong>éco-conception</strong> liés aux ODD (énergie propre, recyclage, réparabilité).</li>
+      <li><strong>OST 3.1.1c :</strong> Comparer plusieurs OST proposés et <strong>choisir celui qui répond le mieux au besoin</strong>.</li>
+    </ul>
+    <div style="text-align:right;">
+      <button type="button" class="btn btn-primary" onclick="closeObjectivesModal()">🔥 C’est parti !</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MOT DE PASSE PROF -->
+<div id="modal-prof-pwd" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
+  <div class="modal-card" style="max-width:410px;">
+    <span class="mission-tag tag-purple">🔐 Accès Enseignant</span>
+    <h3 id="pwd-modal-title" style="margin:6px 0 8px;">Ouvrir le Mode Prof</h3>
+    <p style="margin:0 0 12px;font-size:0.89rem;color:var(--muted);">Saisissez le mot de passe professeur pour accéder au décodeur de classe et aux outils de pilotage.</p>
+    <input type="password" id="prof-pwd-input" placeholder="Mot de passe" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:1rem;">
+    <div id="prof-pwd-err" class="feedback-msg err hidden" style="margin-top:10px;">Mot de passe incorrect.</div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+      <button type="button" class="btn btn-outline" onclick="closeProfPasswordModal()">Annuler</button>
+      <button type="button" class="btn btn-purple" onclick="submitProfPassword()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

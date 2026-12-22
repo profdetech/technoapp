@@ -37,6 +37,54 @@
       "niveauCourt": "5e",
       "theme": "Stockage et sobriété numérique",
       "path": "./activites/activite-5b-local-cloud-sobriete/index.html"
+    },
+    {
+      "id": "activite-5c-poids-fichiers",
+      "code": "5C",
+      "type": "🔐 Mission",
+      "icone": "📷",
+      "titre": "Mission 5C — Pourquoi une photo pèse plus lourd qu'un texte ?",
+      "description": "Explore le poids des fichiers, la définition des images et des vidéos, les capacités de stockage et la compression.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Poids des fichiers et compression",
+      "path": "./activites/activite-5c-poids-fichiers/index.html"
+    },
+    {
+      "id": "activite-5d-sauvegarde-securite",
+      "code": "5D",
+      "type": "🔐 Mission",
+      "icone": "🛡️",
+      "titre": "Mission 5D — Sauvegarde & Sécurité des données : Mission Anti-Catastrophe",
+      "description": "Enquête sur les emplacements de stockage, les opérations sur les fichiers, les risques et les stratégies de sauvegarde.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Sauvegarde et sécurité des données",
+      "path": "./activites/activite-5d-sauvegarde-securite/index.html"
+    },
+    {
+      "id": "activite-5e-cybersecurite",
+      "code": "5E",
+      "type": "🔐 Mission",
+      "icone": "🔐",
+      "titre": "Mission 5E — Cybersécurité : Protéger ses données et son réseau",
+      "description": "Défends tes comptes et ton ordinateur : mots de passe, double authentification, phishing, malwares et protections.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Cybersécurité",
+      "path": "./activites/activite-5e-cybersecurite/index.html"
+    },
+    {
+      "id": "activite-5f-techno-lanta",
+      "code": "5F",
+      "type": "🔐 Mission",
+      "icone": "🏝️",
+      "titre": "Mission 5F — Techno-Lanta : Survie & Conception",
+      "description": "Conçois des objets techniques adaptés à une expédition en étudiant les interacteurs, l’ergonomie, la sécurité et l’éco-conception.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Conception, ergonomie et éco-conception",
+      "path": "./activites/activite-5f-techno-lanta/index.html"
     }
   ]
 }

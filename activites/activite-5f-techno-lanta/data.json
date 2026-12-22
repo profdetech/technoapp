@@ -1,0 +1,33 @@
+{
+  "id": "activite-5f-techno-lanta",
+  "missionId": "5F",
+  "titre": "Mission 5F — Techno-Lanta : Survie & Conception",
+  "description": "Conçois des objets techniques adaptés à une expédition en étudiant les interacteurs, l’ergonomie, la sécurité et l’éco-conception.",
+  "sousTitre": "Relève les épreuves de l’île, justifie tes choix de conception et décroche ton Code Bilan.",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Conception, ergonomie et éco-conception",
+  "duree": "50 min",
+  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5F",
+  "objectifs": [
+    "Identifier les interacteurs extérieurs d’un objet technique.",
+    "Analyser des choix de conception selon l’ergonomie et la sécurité.",
+    "Réduire l’impact environnemental d’un objet technique.",
+    "Comparer des solutions au regard d’un cahier des charges."
+  ],
+  "etapes": [
+    "1. Interacteurs",
+    "2. Ergonomie & sécurité",
+    "3. Éco-conception",
+    "4. Choisir un OST",
+    "5. Quiz & Bilan"
+  ],
+  "lockCount": 4,
+  "quizCount": 8,
+  "codeSelector": "#code-bilan-display",
+  "exampleId": "5F12",
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  }
+}

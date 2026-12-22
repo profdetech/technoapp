@@ -299,7 +299,7 @@ function restartQuiz() {
 
 /* --- Code Bilan Universel (41 caractères) --- */
 function _sig4(payload) {
-  return MissionCore.signature(payload, config.missionId);
+  return MissionCore.signature(payload);
 }
 
 function generateSalt4() {

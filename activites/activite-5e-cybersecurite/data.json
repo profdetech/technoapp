@@ -1,0 +1,35 @@
+{
+  "id": "activite-5e-cybersecurite",
+  "missionId": "5E",
+  "titre": "Mission 5E — Cybersécurité : Protéger ses données et son réseau",
+  "description": "Défends tes comptes et ton ordinateur : mots de passe, double authentification, phishing, malwares et protections.",
+  "sousTitre": "Déverrouille les six cadenas de défense numérique, puis réussis le quiz final pour obtenir ton Code Bilan.",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Cybersécurité",
+  "duree": "55 min",
+  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5E",
+  "objectifs": [
+    "Créer et protéger des mots de passe robustes.",
+    "Comprendre la double authentification.",
+    "Repérer les tentatives d’hameçonnage.",
+    "Reconnaître les malwares et les protections du poste."
+  ],
+  "etapes": [
+    "1. Mot de passe",
+    "2. Double authentification",
+    "3. Hameçonnage",
+    "4. Types de virus",
+    "5. Vulnérabilités",
+    "6. Antivirus & pare-feu",
+    "7. Quiz & Bilan"
+  ],
+  "lockCount": 6,
+  "quizCount": 12,
+  "codeSelector": "#code-bilan-value",
+  "exampleId": "5E12",
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  }
+}

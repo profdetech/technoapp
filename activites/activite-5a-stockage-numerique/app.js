@@ -830,7 +830,7 @@ function generateSalt4() {
 }
 
 function _sig4(payload) {
-  return MissionCore.signature(payload, MISSION_ID);
+  return MissionCore.signature(payload);
 }
 
 function buildBilanCode(missionId, idEleve, score, nbQ, dureeMin, bitsStr, forcedSet, forcedSalt4) {

@@ -812,7 +812,7 @@ document.getElementById("btn-restart-mission").addEventListener("click", () => {
 
 /* --- Code Bilan Universel (41 caractères) --- */
 function _sig4(payload) {
-  return MissionCore.signature(payload, MISSION_ID);
+  return MissionCore.signature(payload);
 }
 
 function generateSalt4() {

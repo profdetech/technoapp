@@ -1,0 +1,34 @@
+{
+  "id": "activite-5d-sauvegarde-securite",
+  "missionId": "5D",
+  "titre": "Mission 5D — Sauvegarde & Sécurité des données : Mission Anti-Catastrophe",
+  "description": "Enquête sur les emplacements de stockage, les opérations sur les fichiers, les risques et les stratégies de sauvegarde.",
+  "sousTitre": "Protège ton exposé contre les erreurs, les pannes et les incidents en testant plusieurs stratégies de sauvegarde.",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Sauvegarde et sécurité des données",
+  "duree": "50 min",
+  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5D",
+  "objectifs": [
+    "Différencier stockage local et distant.",
+    "Distinguer copier, déplacer et sauvegarder.",
+    "Identifier les risques de perte de données.",
+    "Construire une stratégie de double sauvegarde."
+  ],
+  "etapes": [
+    "1. PC / USB / ENT",
+    "2. Copier / Déplacer",
+    "3. Les risques",
+    "4. Double sauvegarde",
+    "5. Simulateur d’incidents",
+    "6. Quiz final"
+  ],
+  "lockCount": 5,
+  "quizCount": 10,
+  "codeSelector": "#code-display-box",
+  "exampleId": "5D12",
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  }
+}

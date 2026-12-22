@@ -184,12 +184,10 @@ const MissionCore = (() => {
     return salt;
   }
 
-  function signature(payload, missionId) {
+  function signature(payload) {
     let h1 = 0x5f3759df ^ 0x1a2b3c4d;
     let h2 = 0x9e3779b9;
-    // Les codes 4A et 5A déjà distribués utilisent tous deux le marqueur historique « 4A ».
-    const signatureMissionId = missionId === "4A" || missionId === "5A" ? "4A" : missionId;
-    const text = `${payload}|${signatureMissionId}-UNIV#97*`;
+    const text = `${payload}|4A-UNIV#97*`;
     for (let i = 0; i < text.length; i++) {
       const char = text.charCodeAt(i);
       h1 = Math.imul(h1 ^ char, 0x01000193);
@@ -206,12 +204,17 @@ const MissionCore = (() => {
     return output;
   }
 
+  function verifySignature(payload, candidate) {
+    const normalizedCandidate = String(candidate).toUpperCase();
+    return normalizedCandidate === signature(payload);
+  }
+
   function buildBilanCode({ missionId, idEleve, score, nbQ, dureeMin, bitsStr, forcedHex2, jjhhmm, sel4 }) {
     const score2 = String(score).padStart(2, "0");
     const nbQ2 = String(nbQ).padStart(2, "0");
     const duree2 = String(Math.min(99, Math.max(1, dureeMin))).padStart(2, "0");
     const core = `${missionId}-${idEleve}-${score2}-${nbQ2}-${duree2}-${bitsToHex4(bitsStr)}-${forcedHex2}-${jjhhmm}-${sel4}`;
-    return `${core}-${signature(core, missionId)}`;
+    return `${core}-${signature(core)}`;
   }
 
   function decodeBilanCode(line, regex) {
@@ -245,7 +248,7 @@ const MissionCore = (() => {
       missed,
       taux: nbQ > 0 ? Math.round((score / nbQ) * 100) : 0,
       niveau: getLevelCode(score, nbQ),
-      sigOk: cle4.toUpperCase() === signature(core, missionId.toUpperCase()) &&
+      sigOk: verifySignature(core, cle4) &&
         bitsSum === score && nbQ >= 1 && nbQ <= 16
     };
   }
@@ -294,6 +297,7 @@ const MissionCore = (() => {
     shuffle,
     shuffleQuiz,
     signature,
+    verifySignature,
     validateProf
   };
 })();

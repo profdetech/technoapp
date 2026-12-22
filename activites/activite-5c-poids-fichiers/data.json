@@ -1,0 +1,32 @@
+{
+  "id": "activite-5c-poids-fichiers",
+  "missionId": "5C",
+  "titre": "Mission 5C — Pourquoi une photo pèse plus lourd qu'un texte ?",
+  "description": "Explore le poids des fichiers, la définition des images et des vidéos, les capacités de stockage et la compression.",
+  "sousTitre": "Poids des fichiers (Ko, Mo, Go), définition (SD → 4K), clé USB de 32 Go et compression : relève les défis puis passe le quiz final.",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Poids des fichiers et compression",
+  "duree": "45 min",
+  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5C",
+  "objectifs": [
+    "Comparer la taille de fichiers courants en Ko, Mo et Go.",
+    "Expliquer l’effet de la définition sur le poids d’une image ou d’une vidéo.",
+    "Distinguer compression avec perte et sans perte.",
+    "Choisir une compression adaptée à un besoin."
+  ],
+  "etapes": [
+    "1. Poids des fichiers",
+    "2. Définition & stockage",
+    "3. Compression",
+    "4. Quiz & Bilan"
+  ],
+  "lockCount": 3,
+  "quizCount": 8,
+  "codeSelector": "#codeBilanText",
+  "exampleId": "5C12",
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  }
+}

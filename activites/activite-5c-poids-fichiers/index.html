@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission 5C — Pourquoi une photo pèse plus lourd qu'un texte ? | Technologie 5ème</title>
+<link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+  <div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+  <p id="activity-load-error" class="activity-load-error" role="alert" hidden></p>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-badges">
+          <span class="badge mission-code">MISSION 5C</span>
+          <span class="badge" id="badge-classe" title="Technologie • 5ème • Cycle 4">Technologie • 5ème • Cycle 4</span>
+          <span class="badge">Parcours autonome à cadenas</span>
+        </div>
+        <div class="hero-status" id="hero-status">
+          <span class="student-pill" id="student-id-pill">ID : ----</span>
+          <button type="button" class="badge" id="open-obj-btn" style="cursor:pointer;">Objectifs</button>
+        </div>
+      </div>
+
+      <h1>Pourquoi une photo pèse plus lourd qu'un texte ?</h1>
+      <p class="hero-sub">
+        Poids des fichiers (Ko, Mo, Go), définition (SD → 4K), clé USB de 32 Go et compression : relève les 3 défis à cadenas puis passe le quiz final pour obtenir ton Code Bilan !
+      </p>
+
+      <!-- Barre de progression globale -->
+      <div class="global-progress-wrap" id="global-progress-wrap">
+        <div class="global-progress-head">
+          <span id="global-progress-label">Progression : 0 % (0 / 4 missions)</span>
+          <span id="global-timer-hint">Déverrouille chaque cadenas pour avancer</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Barre d'étapes -->
+      <nav id="stepper-bar" aria-label="Étapes de la mission">
+        <button type="button" class="step-pill current" data-step="1" id="step-btn-1">
+          <span class="step-ico" id="step-ico-1">1</span>
+          <span>M1 • Unités &amp; Loupe</span>
+        </button>
+        <button type="button" class="step-pill locked" data-step="2" id="step-btn-2">
+          <span class="step-ico" id="step-ico-2">🔒</span>
+          <span>M2 • Labo Clé USB 32 Go</span>
+        </button>
+        <button type="button" class="step-pill locked" data-step="3" id="step-btn-3">
+          <span class="step-ico" id="step-ico-3">🔒</span>
+          <span>M3 • La Compression</span>
+        </button>
+        <button type="button" class="step-pill locked" data-step="4" id="step-btn-4">
+          <span class="step-ico" id="step-ico-4">🔒</span>
+          <span>M4 • Quiz &amp; Code Bilan</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PANNEAU MODE PROF ==================== -->
+    <section id="prof-panel" aria-label="Panneau Mode Professeur">
+      <div class="prof-head">
+        <div>
+          <span class="mission-kicker" style="margin-bottom:0.2rem;">MODE PROFESSEUR ACTIF</span>
+          <h2 style="margin:0; font-size:1.22rem; color:var(--violet);">Pilotage de la mission 5C &amp; Décodeur universel de classe</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="prof-quit-btn">Quitter le Mode Prof</button>
+      </div>
+
+      <div class="prof-controls">
+        <button type="button" class="btn btn-violet" id="prof-unlock-all-btn">Tout débloquer (les 4 missions)</button>
+        <button type="button" class="btn btn-outline" id="prof-reset-btn">Réinitialiser le parcours</button>
+        <button type="button" class="btn btn-orange" id="prof-test-logs-btn">Tester les logs Sheets</button>
+      </div>
+
+      <div class="callout warning" style="margin-top:0; font-size:0.86rem;">
+        <strong>Rappel logs Google Sheets :</strong> tant que le Mode Prof est actif, les lancements et Codes Bilan ne sont pas envoyés dans les feuilles de suivi (<code>LOG_SKIP_PROF_MODE = true</code>), sauf via le bouton <strong>Tester les logs Sheets</strong>. Quittez le Mode Prof avant de tester un vrai Code Bilan élève.
+      </div>
+
+      <h3 style="margin-top:1rem;">Décodeur de classe (Codes Bilan 41 caractères)</h3>
+      <p style="margin:0 0 0.5rem; font-size:0.88rem; color:var(--muted);">
+        Collez les codes des élèves ci-dessous (une ligne par élève : <code>Nom : CODE</code> ou <code>CODE</code> seul) puis cliquez sur <strong>Décoder</strong>.
+      </p>
+      <textarea id="decoder-input" placeholder="Ex :&#10;Léa Martin : 5C-LM01-08-08-12-FF00-00-171920-K7M2-4P9X&#10;5C-TR04-06-08-09-DB00-02-171925-V3N8-7C2H"></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.65rem;">
+        <button type="button" class="btn btn-primary" id="decoder-run-btn">Décoder la classe</button>
+        <button type="button" class="btn btn-outline" id="decoder-sample-btn">Tester avec 4 exemples</button>
+        <button type="button" class="btn btn-green" id="decoder-csv-btn" disabled>Exporter en CSV</button>
+        <button type="button" class="btn btn-outline" id="decoder-clear-btn">Effacer</button>
+      </div>
+
+      <div id="decoder-summary" style="margin-top:0.85rem; font-size:0.9rem; font-weight:700; color:var(--blue-dark);"></div>
+
+      <div class="decoder-table-wrap" id="decoder-table-wrap"></div>
+
+      <div class="chart-wrap" id="decoder-chart-wrap" style="display:none;">
+        <h4 style="margin:0 0 0.75rem; color:var(--blue-dark);">Taux de réussite de la classe par notion (codes valides 5C)</h4>
+        <div id="decoder-chart-rows"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ECRAN D'IDENTIFICATION OBLIGATOIRE ==================== -->
+    <section class="card" id="start-gate">
+      <div class="gate-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 style="justify-content:center; margin-bottom:0.4rem;">Identification avant le départ</h2>
+      <p class="lead" style="max-width:500px; margin:0 auto 0.6rem;">
+        Entre ton <strong>identifiant élève à 4 caractères</strong> (lettres A-Z et chiffres 0-9, ex. tes initiales + numéro) pour démarrer la <strong>Mission 5C</strong>.
+      </p>
+
+      <div class="id-input-wrap">
+        <label for="student-id-input" style="display:block; font-weight:800; font-size:0.86rem; color:var(--muted); margin-bottom:0.4rem;">
+          Mon identifiant élève (4 caractères exacts)
+        </label>
+        <input type="text" id="student-id-input" maxlength="4" autocomplete="off" placeholder="AB12" aria-describedby="id-helper-text">
+        <div class="id-helper" id="id-helper-text">0 / 4 caractères saisis</div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="start-mission-btn" disabled style="padding:0.8rem 1.8rem; font-size:1rem;">
+        Commencer la mission →
+      </button>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MISSION 1 : TEXTE, PHOTO, UNITES & CADENAS 1                              -->
+    <!-- ========================================================================= -->
+    <section class="mission-section" id="mission-1">
+      <div class="card mission-head-card">
+        <span class="mission-kicker">Mission 1 / 4 • Découverte</span>
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          D'où vient le « poids » d'un fichier ?
+        </h2>
+        <p class="lead" style="margin-bottom:0;">
+          Explore l'échelle des unités (o, Ko, Mo, Go) puis passe différents fichiers sous la loupe pour débloquer le <strong>Cadenas 1</strong>.
+        </p>
+        <div class="checklist-bar" id="checklist-1">
+          <span class="check-chip" id="m1-chk-units">○ Explorer au moins 3 unités (1 / 3)</span>
+          <span class="check-chip" id="m1-chk-files">○ Inspecter au moins 3 fichiers sous la loupe (1 / 3)</span>
+          <span class="check-chip" id="m1-chk-lock">○ Ouvrir le Cadenas 1</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="callout" style="margin-top:0;">
+          <div class="callout-title">L'idée clé à comprendre</div>
+          Plus un fichier contient d'<strong>informations détaillées à mémoriser</strong>, plus son <strong>poids</strong> (sa taille en mémoire) est grand. On mesure ce poids en <strong>octets</strong> (noté <code>o</code>).
+        </div>
+
+        <h3>1. L'échelle des unités : clique sur chaque unité pour voir un exemple concret</h3>
+        <div class="units-grid" id="unitsGrid">
+          <button type="button" class="unit-card active" data-unit="o">
+            <div class="unit-symbol">1 o</div>
+            <div class="unit-name">Octet</div>
+            <span class="unit-factor">Unité de base</span>
+          </button>
+          <button type="button" class="unit-card" data-unit="ko">
+            <div class="unit-symbol">1 Ko</div>
+            <div class="unit-name">Kilooctet</div>
+            <span class="unit-factor">≈ 1 000 octets</span>
+          </button>
+          <button type="button" class="unit-card" data-unit="mo">
+            <div class="unit-symbol">1 Mo</div>
+            <div class="unit-name">Mégaoctet</div>
+            <span class="unit-factor">≈ 1 000 Ko</span>
+          </button>
+          <button type="button" class="unit-card" data-unit="go">
+            <div class="unit-symbol">1 Go</div>
+            <div class="unit-name">Gigaoctet</div>
+            <span class="unit-factor">≈ 1 000 Mo</span>
+          </button>
+        </div>
+
+        <div class="unit-detail" id="unitDetail">
+          <div><strong>1 octet (o)</strong> permet de mémoriser <strong>1 seul caractère</strong> (une lettre comme <code>A</code>, un chiffre ou un espace).</div>
+          <div style="font-size:0.86rem; color:#cbd5e1;">Analogie : 1 grain de sable</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          2. Sous la loupe : que contient vraiment chaque fichier ?
+        </h2>
+        <p class="lead">Clique sur chaque type de fichier ci-dessous pour observer la quantité d'informations stockées.</p>
+
+        <div class="inspector-buttons" id="inspectorButtons">
+          <button type="button" class="file-choice-btn active" data-file="text">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            <span>1 page de texte</span>
+          </button>
+          <button type="button" class="file-choice-btn" data-file="audio">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>1 chanson (3 min)</span>
+          </button>
+          <button type="button" class="file-choice-btn" data-file="photo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>1 photo 4K</span>
+          </button>
+          <button type="button" class="file-choice-btn" data-file="video">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span>1 vidéo 4K (1 min)</span>
+          </button>
+        </div>
+
+        <div class="inspector-stage">
+          <div class="svg-box" id="inspectorSvg"></div>
+          <div>
+            <span class="weight-pill" id="inspectorWeight">≈ 2 Ko</span>
+            <h3 id="inspectorTitle" style="margin-top:0; color:var(--blue-dark);">Une page de texte brut</h3>
+            <p id="inspectorDesc" style="margin:0.4rem 0; color:#334155;"></p>
+            <p id="inspectorWhy" style="margin:0.4rem 0; font-size:0.92rem; color:var(--teal); font-weight:700;"></p>
+            <div class="scale-bar-wrap">
+              <div class="scale-bar-label" id="inspectorRatio"></div>
+              <div class="scale-bar"><div class="scale-bar-fill" id="inspectorBar" style="width: 3%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout remember">
+          <div class="callout-title">À retenir</div>
+          <strong>Une photo</strong> est composée de millions de petits carrés colorés appelés <strong>pixels</strong>. Mémoriser la couleur de chaque pixel demande des milliers de fois plus de place qu'une page de texte.<br>
+          <strong>Une vidéo</strong> est encore plus lourde : elle enchaîne <strong>30 à 60 images chaque seconde</strong>, plus le son !
+        </div>
+
+        <!-- DEFI CADENAS 1 -->
+        <div class="cadenas-box" id="cadenasBox1">
+          <div class="cadenas-header">
+            <span class="cadenas-tag" id="cadenasTag1">🔒 Défi Cadenas 1 • En attente des manipulations</span>
+            <span style="font-size:0.85rem; color:#78350f; font-weight:700;">Classement du plus léger au plus lourd</span>
+          </div>
+
+          <div class="cadenas-gate-notice" id="cadenasNotice1">
+            Termine d'abord les 2 manipulations de la checklist ci-dessus (clique sur 3 unités et 3 fichiers sous la loupe) pour activer la validation du Cadenas 1.
+          </div>
+
+          <p style="margin:0 0 0.6rem;">
+            Clique sur les 4 fichiers ci-dessous dans l'ordre, <strong>du plus léger (1er) au plus lourd (4e)</strong> :
+          </p>
+          <div class="order-grid" id="orderGrid">
+            <button type="button" class="order-item" data-id="photo">Photo HD (1,5 Mo)</button>
+            <button type="button" class="order-item" data-id="video">Film HD 1 h (1,8 Go)</button>
+            <button type="button" class="order-item" data-id="texte">Devoir texte (4 Ko)</button>
+            <button type="button" class="order-item" data-id="musique">Album 10 chansons (40 Mo)</button>
+          </div>
+          <div class="order-slots" id="orderSlots">
+            <span style="color:#64748b; font-size:0.86rem;">Clique sur les 4 fichiers ci-dessus du plus léger au plus lourd...</span>
+          </div>
+
+          <div class="cadenas-actions">
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="checkOrderBtn" disabled>Déverrouiller le Cadenas 1</button>
+              <button type="button" class="btn btn-outline" id="resetOrderBtn">Effacer</button>
+            </div>
+            <button type="button" class="btn btn-force" id="forceLock1Btn">Je suis bloqué : forcer le Cadenas 1</button>
+          </div>
+          <div class="feedback-msg" id="orderFeedback"></div>
+
+          <div class="next-mission-bar" id="nextBar1">
+            <button type="button" class="btn btn-green" onclick="goStep(2)">Passer à la Mission 2 : Labo Clé USB 32 Go →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MISSION 2 : SIMULATEUR QUALITE & CLE USB 32 GO + CADENAS 2                -->
+    <!-- ========================================================================= -->
+    <section class="mission-section" id="mission-2">
+      <div class="card mission-head-card">
+        <span class="mission-kicker">Mission 2 / 4 • Laboratoire interactif</span>
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Qualité (SD → 4K), Durée &amp; Clé USB 32 Go
+        </h2>
+        <p class="lead" style="margin-bottom:0;">
+          Fais varier la définition d'une photo (SD à 4K), puis passe en mode Vidéo pour mesurer combien de fichiers tiennent sur une clé USB de 32 Go.
+        </p>
+        <div class="checklist-bar" id="checklist-2">
+          <span class="check-chip" id="m2-chk-photo">○ Tester la définition ou le format en Mode Photo</span>
+          <span class="check-chip" id="m2-chk-video">○ Passer en Mode Vidéo et régler 4K + durée</span>
+          <span class="check-chip" id="m2-chk-lock">○ Ouvrir le Cadenas 2</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" id="modePhotoBtn">Mode Photo</button>
+          <button type="button" class="mode-btn" id="modeVideoBtn">Mode Vidéo</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-preview-card">
+            <div class="canvas-wrap">
+              <canvas id="simCanvas" width="480" height="300"></canvas>
+              <span class="canvas-badge" id="canvasDefBadge">HD • 1280 × 720 px</span>
+              <span class="canvas-badge right" id="canvasExtraBadge">0,9 million de pixels</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; font-size:0.83rem; color:#cbd5e1;">
+              <span>Aperçu simulé : plus la définition augmente, plus les détails sont fins.</span>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer; color:#7dd3fc; font-weight:700;">
+                <input type="checkbox" id="zoomToggle"> Loupe pixels (×4)
+              </label>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div id="photoControls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Définition de la photo</span>
+                  <span class="control-val" id="photoDefLabel">HD (1280 × 720)</span>
+                </div>
+                <input type="range" id="photoDefSlider" min="0" max="3" step="1" value="1">
+                <div class="slider-ticks"><span>SD</span><span>HD</span><span>Full HD</span><span>4K</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Format / Compression</span>
+                  <span class="control-val" id="photoCompLabel">JPEG (Compressée)</span>
+                </div>
+                <div class="toggle-row">
+                  <button type="button" class="toggle-opt active" id="compJpegBtn">Compressée (JPEG)</button>
+                  <button type="button" class="toggle-opt" id="compRawBtn">Brute (sans compression)</button>
+                </div>
+                <p style="font-size:0.8rem; color:var(--muted); margin:0.45rem 0 0;">
+                  Astuce : compare le format <strong>Brut</strong> (chaque pixel est gardé tel quel) et le format <strong>JPEG</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div id="videoControls" style="display:none;">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Définition de la vidéo (30 images/s)</span>
+                  <span class="control-val" id="videoDefLabel">HD (720p)</span>
+                </div>
+                <input type="range" id="videoDefSlider" min="0" max="3" step="1" value="1">
+                <div class="slider-ticks"><span>SD (480p)</span><span>HD (720p)</span><span>Full HD</span><span>4K</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Durée de la vidéo</span>
+                  <span class="control-val" id="videoDurLabel">5 min</span>
+                </div>
+                <input type="range" id="videoDurSlider" min="1" max="120" step="1" value="5">
+                <div class="slider-ticks"><span>1 min</span><span>30 min</span><span>1 h</span><span>2 h</span></div>
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-dur="1">1 min (Short)</button>
+                  <button type="button" class="preset-btn" data-dur="5">5 min (Exposé)</button>
+                  <button type="button" class="preset-btn" data-dur="30">30 min (Épisode)</button>
+                  <button type="button" class="preset-btn" data-dur="90">1 h 30 (Film)</button>
+                  <button type="button" class="preset-btn" data-dur="100">100 min</button>
+                </div>
+              </div>
+              <div style="background:var(--violet-light); color:#4c1d95; padding:0.62rem 0.85rem; border-radius:9px; font-size:0.83rem; font-weight:700;" id="videoFramesInfo">
+                Nombre total d'images stockées : 9 000 images (+ piste audio)
+              </div>
+            </div>
+
+            <div style="margin-top:0.8rem; padding-top:0.75rem; border-top:1px solid #cbd5e1; font-size:0.85rem; color:#334155;" id="equivTextInfo">
+              Équivalent texte : 1 photo HD ≈ <strong>300 pages</strong> de texte !
+            </div>
+          </div>
+        </div>
+
+        <div class="usb-dashboard">
+          <div class="metric-box">
+            <div class="metric-title">Poids estimé d'un fichier</div>
+            <div class="metric-big" id="fileSizeBig">0,60 Mo</div>
+            <div class="metric-sub" id="fileSizeDetail">Soit environ 600 Ko • 0,002 % de la clé USB</div>
+          </div>
+
+          <div class="usb-box" id="usbBox">
+            <div class="usb-header">
+              <strong style="font-size:0.94rem; color:#0f172a;">Capacité d'une clé USB de 32 Go (32 000 Mo)</strong>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--muted);" id="usbPercentLabel">1 fichier = 0,002 %</span>
+            </div>
+            <div class="usb-count" id="usbCopiesBig">≈ 53 333 photos</div>
+            <div style="font-size:0.85rem; color:var(--muted);" id="usbCopiesSub">tiennent sur une seule clé USB de 32 Go.</div>
+
+            <div class="usb-visual" aria-label="Jauge visuelle clé USB 32 Go">
+              <div class="usb-body">
+                <div class="usb-fill" id="usbFill" style="width: 2%;"></div>
+                <div class="usb-body-label" id="usbBarText">Espace utilisé par 1 fichier : &lt; 1 %</div>
+              </div>
+              <div class="usb-plug" aria-hidden="true"><span></span><span></span></div>
+            </div>
+            <div class="usb-icons-grid" id="usbDots"></div>
+          </div>
+        </div>
+
+        <!-- DEFI CADENAS 2 -->
+        <div class="cadenas-box" id="cadenasBox2">
+          <div class="cadenas-header">
+            <span class="cadenas-tag" id="cadenasTag2">🔒 Défi Cadenas 2 • En attente des manipulations</span>
+            <span style="font-size:0.85rem; color:#78350f; font-weight:700;">Enquête au laboratoire 4K</span>
+          </div>
+
+          <div class="cadenas-gate-notice" id="cadenasNotice2">
+            Manipule d'abord le simulateur en Mode Photo (définition ou format), puis passe en Mode Vidéo en réglant sur 4K et en testant la durée pour activer le Cadenas 2.
+          </div>
+
+          <p style="margin:0 0 0.7rem;">
+            <strong>Défi :</strong> En <strong>Mode Vidéo</strong>, règle la définition sur <strong>4K</strong> et compare une durée de <strong>1 h 30 (90 min)</strong> puis de <strong>100 min</strong>. Quelle observation est exacte ?
+          </p>
+          <div style="display:grid; gap:0.45rem; margin-bottom:0.8rem;">
+            <label style="display:flex; align-items:center; gap:0.55rem; background:#fff; padding:0.65rem 0.85rem; border-radius:9px; border:1px solid #cbd5e1; cursor:pointer; font-weight:600;">
+              <input type="radio" name="labChallenge" value="a">
+              <span>On peut stocker plus de 50 films 4K de 1 h 30 sur la clé USB de 32 Go.</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.55rem; background:#fff; padding:0.65rem 0.85rem; border-radius:9px; border:1px solid #cbd5e1; cursor:pointer; font-weight:600;">
+              <input type="radio" name="labChallenge" value="b">
+              <span>La vidéo 4K de 90 min (≈ 31,5 Go) remplit presque toute la clé, et à 100 min (≈ 35 Go) elle dépasse les 32 Go !</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.55rem; background:#fff; padding:0.65rem 0.85rem; border-radius:9px; border:1px solid #cbd5e1; cursor:pointer; font-weight:600;">
+              <input type="radio" name="labChallenge" value="c">
+              <span>La durée ne change pas le poids d'une vidéo, seule la définition compte.</span>
+            </label>
+          </div>
+
+          <div class="cadenas-actions">
+            <button type="button" class="btn btn-primary" id="checkLabBtn" disabled>Déverrouiller le Cadenas 2</button>
+            <button type="button" class="btn btn-force" id="forceLock2Btn">Je suis bloqué : forcer le Cadenas 2</button>
+          </div>
+          <div class="feedback-msg" id="labFeedback"></div>
+
+          <div class="next-mission-bar" id="nextBar2">
+            <button type="button" class="btn btn-green" onclick="goStep(3)">Passer à la Mission 3 : La Compression →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MISSION 3 : LA COMPRESSION + CADENAS 3                                    -->
+    <!-- ========================================================================= -->
+    <section class="mission-section" id="mission-3">
+      <div class="card mission-head-card">
+        <span class="mission-kicker">Mission 3 / 4 • Expérimentation</span>
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          Comment réduire le poids ? Le secret de la compression
+        </h2>
+        <p class="lead" style="margin-bottom:0;">
+          Expérimente la compression <strong>sans perte</strong> et la compression <strong>avec perte</strong>, puis résous le Défi Cadenas 3 pour accéder au Quiz final.
+        </p>
+        <div class="checklist-bar" id="checklist-3">
+          <span class="check-chip" id="m3-chk-rle">○ Tester la compression SANS perte (RLE)</span>
+          <span class="check-chip" id="m3-chk-jpeg">○ Faire varier le curseur JPEG (AVEC perte)</span>
+          <span class="check-chip" id="m3-chk-lock">○ Ouvrir le Cadenas 3</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="lead">
+          Une photo 4K non compressée pèse environ <strong>25 Mo</strong> ! Si l'on envoyait toutes nos photos et vidéos « brutes » sur Internet, les réseaux seraient vite saturés et nos téléphones remplis en quelques jours. La <strong>compression</strong> réduit la taille du fichier.
+        </p>
+
+        <div class="comp-grid">
+          <div class="comp-card lossless">
+            <h3 style="margin-top:0; color:#115e59;">1. Compression SANS perte (ZIP, PNG...)</h3>
+            <p style="font-size:0.92rem; margin:0.4rem 0;">
+              On range mieux les informations répétitives sans rien jeter. À la décompression, on retrouve <strong>exactement l'original</strong> au pixel ou au caractère près !
+            </p>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0.35rem 0;">
+              <em>Idéal pour :</em> documents texte, programmes, archives ZIP, schémas nets (PNG).
+            </p>
+
+            <div class="rle-demo">
+              <strong style="font-size:0.86rem;">Mini-expérience : une ligne de 12 pixels</strong>
+              <div class="pixel-strip" aria-label="Ligne de 12 pixels colorés">
+                <span class="px-cell px-B">B</span><span class="px-cell px-B">B</span><span class="px-cell px-B">B</span><span class="px-cell px-B">B</span><span class="px-cell px-B">B</span><span class="px-cell px-B">B</span>
+                <span class="px-cell px-V">V</span><span class="px-cell px-V">V</span><span class="px-cell px-V">V</span><span class="px-cell px-V">V</span>
+                <span class="px-cell px-R">R</span><span class="px-cell px-R">R</span>
+              </div>
+              <button type="button" class="btn btn-green" id="toggleRleBtn" style="padding:0.48rem 0.9rem; font-size:0.84rem;">Compresser sans perte</button>
+              <div class="rle-result" id="rleOutput">Non compressé (12 infos) : B B B B B B V V V V R R</div>
+            </div>
+          </div>
+
+          <div class="comp-card lossy">
+            <h3 style="margin-top:0; color:#92400e;">2. Compression AVEC perte (JPEG, MP3, MP4)</h3>
+            <p style="font-size:0.92rem; margin:0.4rem 0;">
+              On supprime des détails très fins que l'œil ou l'oreille humaine remarque à peine. Le fichier devient <strong>beaucoup plus léger</strong>, mais on ne peut plus revenir à l'original exact.
+            </p>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0.35rem 0;">
+              <em>Attention :</em> si on compresse trop fort, l'image devient floue et des blocs carrés apparaissent !
+            </p>
+
+            <div class="rle-demo">
+              <div class="control-label" style="font-size:0.85rem; margin-bottom:0.3rem;">
+                <span>Curseur de qualité JPEG</span>
+                <span class="control-val" id="jpegQualityVal">Qualité 85 % • 420 Ko</span>
+              </div>
+              <input type="range" id="jpegSlider" min="1" max="5" step="1" value="4">
+              <div class="slider-ticks"><span>Très compressé</span><span>Moyen</span><span>Haute qualité</span></div>
+              <div class="jpeg-canvas-row">
+                <canvas id="compCanvas" width="220" height="130"></canvas>
+                <div style="font-size:0.83rem; color:#334155;" id="jpegExplain">
+                  <strong>Bon équilibre :</strong> l'image reste nette à l'œil nu tout en pesant 6 fois moins lourd qu'une image brute.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-title">Et pour la planète ? (Sobriété numérique)</div>
+          Envoyer une photo de <strong>500 Ko</strong> au lieu de <strong>5 Mo</strong> demande <strong>10 fois moins de données</strong> à transporter et à stocker dans les serveurs (datacenters) ! Choisir une qualité adaptée, c'est aussi économiser de l'énergie.
+        </div>
+
+        <!-- DEFI CADENAS 3 -->
+        <div class="cadenas-box" id="cadenasBox3">
+          <div class="cadenas-header">
+            <span class="cadenas-tag" id="cadenasTag3">🔒 Défi Cadenas 3 • En attente des manipulations</span>
+            <span style="font-size:0.85rem; color:#78350f; font-weight:700;">Choisir la bonne compression</span>
+          </div>
+
+          <div class="cadenas-gate-notice" id="cadenasNotice3">
+            Clique d'abord sur « Compresser sans perte » et fais bouger le curseur de qualité JPEG ci-dessus pour activer la validation du Cadenas 3.
+          </div>
+
+          <div style="display:grid; gap:0.75rem; margin:0.7rem 0;">
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+              <span style="font-weight:600; font-size:0.92rem;">A) Envoyer un dossier contenant 10 fichiers texte importants (aucune lettre ne doit disparaître) :</span>
+              <select id="compMatchA" style="padding:0.45rem 0.7rem; border-radius:8px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="">-- Choisir --</option>
+                <option value="sans">Compression SANS perte (ex : ZIP)</option>
+                <option value="avec">Compression AVEC perte (ex : JPEG)</option>
+              </select>
+            </div>
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+              <span style="font-weight:600; font-size:0.92rem;">B) Publier 20 photos de voyage sur un blog pour qu'elles s'affichent rapidement :</span>
+              <select id="compMatchB" style="padding:0.45rem 0.7rem; border-radius:8px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="">-- Choisir --</option>
+                <option value="sans">Compression SANS perte (ex : ZIP)</option>
+                <option value="avec">Compression AVEC perte (ex : JPEG)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cadenas-actions">
+            <button type="button" class="btn btn-primary" id="checkCompMissionBtn" disabled>Déverrouiller le Cadenas 3</button>
+            <button type="button" class="btn btn-force" id="forceLock3Btn">Je suis bloqué : forcer le Cadenas 3</button>
+          </div>
+          <div class="feedback-msg" id="compFeedback"></div>
+
+          <div class="next-mission-bar" id="nextBar3">
+            <button type="button" class="btn btn-green" onclick="goStep(4)">Passer à la Mission 4 : Quiz Final &amp; Code Bilan →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MISSION 4 : QUIZ FINAL MELANGE & CODE BILAN UNIVERSEL 41 CARACTERES       -->
+    <!-- ========================================================================= -->
+    <section class="mission-section" id="mission-4">
+      <div class="card mission-head-card">
+        <span class="mission-kicker">Mission 4 / 4 • Validation finale</span>
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Quiz Final (8 questions mélangées) &amp; Code Bilan
+        </h2>
+        <p class="lead" style="margin-bottom:0;">
+          Réponds aux 8 questions ci-dessous. L'ordre des questions et des propositions est mélangé à chaque tentative. Termine le quiz pour générer ton <strong>Code Bilan à 41 caractères</strong> !
+        </p>
+      </div>
+
+      <div class="card" id="quiz-card-wrap">
+        <div class="quiz-progress">
+          <span id="quizAnsweredCount">Questions répondues : 0 / 8</span>
+          <span id="quizLiveScore">Score actuel : 0 / 8</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <!-- BILAN FINAL + CODE BILAN -->
+      <div class="report-card" id="reportCard">
+        <div class="report-top">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--blue); font-weight:800;">
+              Bilan de fin de mission • Technologie 5ème • Mission 5C
+            </div>
+            <h2 style="margin:0.2rem 0 0.3rem; font-size:1.4rem; color:var(--text);">
+              Pourquoi une photo pèse plus lourd qu'un texte ?
+            </h2>
+            <div style="font-size:0.92rem; color:var(--muted); font-weight:700;" id="reportStudentLine">
+              Identifiant élève : ----
+            </div>
+            <span class="mastery-pill" id="masteryPill">MS — Maîtrise satisfaisante</span>
+          </div>
+
+          <div class="score-circle" id="scoreCircle">
+            <span class="big" id="finalScoreNum">0 / 8</span>
+            <span class="pct" id="finalScorePct">0 %</span>
+          </div>
+        </div>
+
+        <p id="masteryComment" style="margin:0 0 1rem; font-size:0.96rem; font-weight:600; color:#1e293b;"></p>
+
+        <div class="report-columns">
+          <div class="report-list-box">
+            <h4 style="color:var(--green);">Notions réussies</h4>
+            <ul id="strengthsList"></ul>
+          </div>
+          <div class="report-list-box">
+            <h4 style="color:var(--orange);">Notions à revoir</h4>
+            <ul id="reviewList"></ul>
+          </div>
+        </div>
+
+        <!-- Choix si score < 100 % -->
+        <div class="code-choice-box" id="codeChoiceBox" style="display:none;">
+          <p style="margin:0 0 0.75rem; font-weight:700; color:#92400e;">
+            Tu n'as pas encore atteint 100 %. Tu peux réessayer le quiz pour améliorer ton score, ou générer ton Code Bilan dès maintenant.<br>
+            <span style="font-size:0.85rem; font-weight:600;">Attention : générer le Code Bilan verrouille définitivement le quiz.</span>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn btn-primary" id="retryQuizBtn">Recommencer le quiz</button>
+            <button type="button" class="btn btn-green" id="confirmGenerateCodeBtn">Terminer et générer mon Code Bilan</button>
+          </div>
+        </div>
+
+        <!-- Zone Code Bilan 41 caracteres -->
+        <div class="code-bilan-box" id="codeBilanBox">
+          <div style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#7dd3fc; font-weight:800;">
+            Ton Code Bilan universel (41 caractères) — À transmettre à ton professeur
+          </div>
+          <div class="code-display" id="codeBilanText">----</div>
+          <div style="font-size:0.82rem; color:#cbd5e1; margin-bottom:0.9rem;" id="codeMetaLine"></div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem;">
+            <button type="button" class="btn btn-primary" id="copyCodeBtn">Copier mon Code Bilan</button>
+            <button type="button" class="btn btn-outline" id="restartFullMissionBtn" style="background:rgba(255,255,255,0.12); color:#ffffff; border-color:rgba(255,255,255,0.35);">
+              Recommencer toute la mission
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Mission 5C • Technologie Cycle 4 • Application 100 % autonome hors-ligne</span>
+      <button type="button" id="btn-mpf" disabled aria-label="Mode Professeur">Mpf</button>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MODALE OBJECTIFS ==================== -->
+  <div class="modal-backdrop" id="modal-objectives" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
+    <div class="modal-card">
+      <span class="mission-kicker">Mission 5C • Feuille de route</span>
+      <h2 id="obj-modal-title">Ce que je vais apprendre</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.94rem;">
+        Bienvenue dans la mission <strong>Pourquoi une photo pèse plus lourd qu'un texte ?</strong> À la fin des 4 étapes, tu sauras :
+      </p>
+      <ul class="modal-obj-list">
+        <li>Relier la quantité d'informations stockées (caractères, pixels, durée d'une vidéo) au poids en <strong>Ko, Mo et Go</strong>.</li>
+        <li>Expliquer pourquoi augmenter la définition (<strong>SD → HD → Full HD → 4K</strong>) fait gonfler la taille d'un fichier.</li>
+        <li>Comparer concrètement combien de photos ou de vidéos tiennent sur une <strong>clé USB de 32 Go</strong>.</li>
+        <li>Expliquer simplement le rôle de la <strong>compression</strong> (sans perte ou avec perte) et adopter un réglage sobre.</li>
+      </ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn btn-primary" id="close-obj-btn">C'est parti !</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE MOT DE PASSE MODE PROF ==================== -->
+  <div class="modal-backdrop" id="modal-prof-pwd" role="dialog" aria-modal="true" aria-labelledby="prof-pwd-title">
+    <div class="modal-card" style="max-width:420px; border-top-color:var(--violet);">
+      <h2 id="prof-pwd-title" style="color:var(--violet);">Accès Mode Professeur</h2>
+      <p style="margin:0 0 0.8rem; font-size:0.9rem; color:var(--muted);">
+        Saisissez le mot de passe enseignant pour ouvrir le panneau de pilotage et le décodeur de classe.
+      </p>
+      <input type="password" id="prof-pwd-input" placeholder="Mot de passe..." style="width:100%; padding:0.65rem 0.85rem; border-radius:10px; border:2px solid var(--border); font-size:0.95rem; margin-bottom:0.5rem;">
+      <div class="feedback-msg ko" id="prof-pwd-err" style="margin-top:0; margin-bottom:0.75rem;">Mot de passe incorrect.</div>
+      <div style="display:flex; justify-content:flex-end; gap:0.55rem;">
+        <button type="button" class="btn btn-outline" id="prof-pwd-cancel">Annuler</button>
+        <button type="button" class="btn btn-violet" id="prof-pwd-submit">Valider</button>
+      </div>
+    </div>
+  </div>
+
+<script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

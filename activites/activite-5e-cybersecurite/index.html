@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5E — Mission Cybersécurité • Technologie 5ème</title>
+<link rel="stylesheet" href="../../shared/css/theme.css" />
+  <link rel="stylesheet" href="../../shared/css/mission.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mission-page">
+  <div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+  <p id="activity-load-error" class="activity-load-error" role="alert" hidden></p>
+
+<div class="container">
+  <!-- EN-TETE HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <span id="badge-classe" class="badge-classe" title="Niveau et cycle">🛡️ Technologie • 5ème • Cycle 4</span>
+      <div class="hero-meta">
+        <span class="student-pill">MISSION 5E</span>
+        <span id="student-id-pill" class="student-pill hidden">ID : ----</span>
+      </div>
+    </div>
+    <h1>Mission Cybersécurité : Protéger ses Données et son Réseau</h1>
+    <p class="hero-sub">Déverrouille les 6 cadenas de défense numérique, puis réussis le quiz final pour obtenir ton Code Bilan.</p>
+
+    <div id="global-progress-wrap" class="progress-wrap hidden">
+      <div class="progress-head">
+        <span>Progression globale du parcours</span>
+        <span id="global-progress-text">0 % (0 / 7 missions)</span>
+      </div>
+      <div class="progress-track">
+        <div id="global-progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRE D'ETAPES -->
+  <nav id="stepper-bar" class="stepper-bar hidden" aria-label="Étapes de la mission"></nav>
+
+  <!-- PANNEAU MODE PROF (MASQUE PAR DEFAUT) -->
+  <section id="prof-panel" class="card prof-panel hidden">
+    <div class="mission-header" style="border-bottom-color:#e9d5ff;">
+      <div>
+        <span class="mission-tag" style="background:#ede9fe;color:#6d28d9;">Mode Enseignant Actif</span>
+        <h2 class="mission-title">Pilotage & Décodeur de classe (Mission 5E)</h2>
+      </div>
+      <span style="font-size:0.82rem;color:#6d28d9;font-weight:700;">⚠️ Logs Sheets suspendus en Mode Prof</span>
+    </div>
+
+    <div class="prof-bar">
+      <button class="btn btn-violet btn-sm" id="prof-unlock-all">🔓 Tout débloquer (les 7 missions)</button>
+      <button class="btn btn-outline btn-sm" id="prof-reset-all">🔄 Réinitialiser le parcours</button>
+      <button class="btn btn-orange btn-sm" id="prof-test-sheets">📡 Tester les logs Sheets</button>
+      <button class="btn btn-red btn-sm" id="prof-exit">🚪 Quitter le Mode Prof</button>
+    </div>
+
+    <h3 style="margin:6px 0 6px;font-size:1rem;">Décodeur universel de Codes Bilan (41 caractères)</h3>
+    <p style="margin:0 0 8px;font-size:0.85rem;color:var(--muted);">
+      Colle un code par ligne (formats acceptés : <code>Nom Prénom : 5E-...</code> ou <code>5E-...</code> seul).
+    </p>
+    <textarea id="prof-decoder-input" class="decoder-area" placeholder="Ex : DUPONT Léo : 5E-DUPL-11-12-09-FFE0-00-181015-K7M2-R4P9"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary btn-sm" id="prof-decode-btn">🔍 Décoder la classe</button>
+      <button class="btn btn-outline btn-sm" id="prof-sample-btn">🧪 Tester avec 4 exemples</button>
+      <button class="btn btn-green btn-sm hidden" id="prof-export-csv">📥 Exporter en CSV</button>
+    </div>
+
+    <div id="prof-decode-output" class="hidden">
+      <div class="table-wrap">
+        <table class="prof-table">
+          <thead>
+            <tr>
+              <th>Élève / Ligne</th>
+              <th>Mission</th>
+              <th>ID</th>
+              <th>Score</th>
+              <th>Niveau</th>
+              <th>Durée</th>
+              <th>Cadenas forcés</th>
+              <th>Notions à revoir</th>
+              <th>Contrôle intégrité</th>
+            </tr>
+          </thead>
+          <tbody id="prof-table-body"></tbody>
+        </table>
+      </div>
+      <div id="prof-chart-box" style="margin-top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
+        <h4 style="margin:0 0 10px;font-size:0.95rem;">📊 Taux de réussite de la classe par notion (codes valides)</h4>
+        <div id="prof-chart-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRAN D'IDENTIFICATION OBLIGATOIRE -->
+  <section id="start-gate" class="card start-gate">
+    <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+      <defs>
+        <linearGradient id="gShield" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <path d="M34 5 L58 14 V33 C58 48 47.5 59 34 64 C20.5 59 10 48 10 33 V14 Z" fill="url(#gShield)"/>
+      <rect x="24" y="31" width="20" height="15" rx="3" fill="#fff"/>
+      <path d="M28 31 V26 A6 6 0 0 1 40 26 V31" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="34" cy="38" r="2.3" fill="#2563eb"/>
+    </svg>
+    <h2>Identification de l'agent cyber</h2>
+    <p style="color:var(--muted);margin:0;">
+      Saisis ton <strong>identifiant élève de 4 caractères exacts</strong> (lettres A-Z et chiffres 0-9, ex. 3 premières lettres de ton nom + 1ère lettre de ton prénom).
+    </p>
+    <div class="id-input-wrap">
+      <input id="student-id-input" class="id-input" type="text" maxlength="4" autocomplete="off" placeholder="EX: DUPL" aria-label="Identifiant élève 4 caractères">
+      <div id="id-counter" class="id-hint">0 / 4 caractères saisis</div>
+    </div>
+    <button id="btn-start-mission" class="btn btn-primary" disabled>🚀 Commencer la mission</button>
+  </section>
+
+  <!-- ==================== MISSION 1 : MOT DE PASSE FORT ==================== -->
+  <section id="mission-1" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 1 / 7 • Authentification</span>
+        <h2 class="mission-title">🔑 Mission 1 : Forger un mot de passe fort</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m1">
+      <span class="chk-item" id="chk-m1-1">⬜ 1. Observer un mot de passe faible</span>
+      <span class="chk-item" id="chk-m1-2">⬜ 2. Créer un mot de passe Très fort (≥ 12 car. & 4 types)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box blue">
+        <h3>⚡ Pourquoi un mot de passe court est risqué ?</h3>
+        <p>Un pirate utilise des logiciels capables de tester <strong>plusieurs milliards de combinaisons par seconde</strong> (attaque par force brute ou par dictionnaire). Un mot simple comme <code>soleil2013</code> est cassé presque instantanément.</p>
+      </div>
+      <div class="course-box green">
+        <h3>✅ Les 4 règles d'or (CNIL / ANSSI)</h3>
+        <ul>
+          <li>Au moins <strong>12 caractères</strong> (plus c'est long, mieux c'est).</li>
+          <li>Mélanger <strong>4 types</strong> : minuscules, MAJUSCULES, chiffres et symboles (<code>!@#?</code>).</li>
+          <li>Aucune info personnelle (prénom, date de naissance, <code>azerty</code>).</li>
+          <li><strong>1 mot de passe unique</strong> par compte (ou une phrase secrète codée).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Simulateur : Testeur de robustesse & temps de craquage</h3>
+      <div class="pw-grid">
+        <div>
+          <div class="pw-input-row">
+            <input id="pw-test-input" class="pw-input" type="text" placeholder="Tape un mot de passe à tester..." autocomplete="off">
+            <button class="btn btn-outline btn-sm" id="pw-weak-btn" type="button">Tester un faible</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+            <span>Niveau : <span id="pw-level-label" style="color:var(--muted);">En attente</span></span>
+            <span>Craquage estimé : <span id="pw-crack-time">—</span></span>
+          </div>
+          <div class="meter-track"><div id="pw-meter-bar" class="meter-bar"></div></div>
+          <div class="criteria-list">
+            <div class="crit" id="crit-len">✗ Au moins 12 caractères</div>
+            <div class="crit" id="crit-low">✗ Minuscule (a-z)</div>
+            <div class="crit" id="crit-up">✗ Majuscule (A-Z)</div>
+            <div class="crit" id="crit-num">✗ Chiffre (0-9)</div>
+            <div class="crit" id="crit-sym">✗ Symbole (!@#$...)</div>
+            <div class="crit" id="crit-com">✗ Pas de suite évidente</div>
+          </div>
+        </div>
+        <div style="text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
+          <svg id="svg-vault" width="130" height="120" viewBox="0 0 130 120" aria-label="Coffre-fort">
+            <rect x="20" y="18" width="90" height="84" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+            <rect x="29" y="27" width="72" height="66" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <circle id="vault-ring" cx="65" cy="60" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
+            <line id="vault-spokes1" x1="65" y1="43" x2="65" y2="77" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <line id="vault-spokes2" x1="48" y1="60" x2="82" y2="60" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="60" r="6" fill="#475569"/>
+            <rect x="108" y="34" width="6" height="16" rx="2" fill="#64748b"/>
+            <rect x="108" y="70" width="6" height="16" rx="2" fill="#64748b"/>
+          </svg>
+          <div id="vault-caption" style="font-size:0.84rem;font-weight:700;color:var(--muted);">Coffre vulnérable</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-1">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 1 : Choisir le mot de passe robuste</h3>
+        <span class="lock-status" id="lock-status-1">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-1" class="hidden">
+        <p style="margin:0 0 8px;font-size:0.92rem;">Parmi ces 4 mots de passe, lequel respecte <strong>toutes</strong> les recommandations de sécurité pour protéger un compte ?</p>
+        <div class="opt-list" id="lock1-opts">
+          <button class="opt-btn" data-val="a">A) Lucas2013!</button>
+          <button class="opt-btn" data-val="b">B) azertyuiop123</button>
+          <button class="opt-btn" data-val="c">C) T!gre-Bl3u#79kP</button>
+          <button class="opt-btn" data-val="d">D) MotDePasse</button>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-1">Valider le Cadenas 1</button>
+        <div id="fb-lock-1"></div>
+      </div>
+      <div id="lock-wait-1" style="font-size:0.88rem;color:var(--muted);">
+        Complète les 2 actions du simulateur ci-dessus pour débloquer le Défi Cadenas 1.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(1)">⚠️ Je suis bloqué : forcer le Cadenas 1</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m1" onclick="goToMission(2)">Passer à la Mission 2 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 2 : DOUBLE AUTHENTIFICATION (2FA) ==================== -->
+  <section id="mission-2" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 2 / 7 • Double Authentification (2FA)</span>
+        <h2 class="mission-title">📱 Mission 2 : Activer la double authentification</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m2">
+      <span class="chk-item" id="chk-m2-1">⬜ 1. Observer l'intrusion sans 2FA</span>
+      <span class="chk-item" id="chk-m2-2">⬜ 2. Activer la 2FA et bloquer le pirate</span>
+      <span class="chk-item" id="chk-m2-3">⬜ 3. Se connecter avec le code temporaire</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box violet">
+        <h3>🛡️ Pourquoi la 2FA ?</h3>
+        <p>Si un site subit une fuite de données, ton mot de passe peut être volé. Avec la <strong>double authentification (2FA ou A2F)</strong>, le mot de passe ne suffit plus : il faut une <strong>2ème preuve</strong> pour entrer.</p>
+      </div>
+      <div class="course-box blue">
+        <h3>🧩 Les 3 facteurs d'authentification</h3>
+        <ul>
+          <li><strong>Ce que je sais</strong> : mot de passe, code PIN.</li>
+          <li><strong>Ce que je possède</strong> : smartphone (code temporaire / SMS), clé de sécurité.</li>
+          <li><strong>Ce que je suis</strong> : biométrie (empreinte digitale, visage).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Simulateur : Connexion à CollègeCloud + Application d'authentification</h3>
+      <div class="tfa-grid">
+        <div class="mock-window">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>🌐 Portail CollègeCloud</strong>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:700;cursor:pointer;background:#f1f5f9;padding:5px 10px;border-radius:999px;">
+              <input type="checkbox" id="tfa-toggle"> Double authentification (2FA)
+            </label>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);margin:0 0 12px;">
+            Scénario : un pirate a récupéré le mot de passe d'un élève sur un vieux site piraté. Teste ce qui se passe !
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <button class="btn btn-red btn-sm" id="tfa-attack-btn">👾 Simuler l'attaque du pirate</button>
+            <button class="btn btn-primary btn-sm" id="tfa-user-login-btn" disabled>👤 Me connecter moi-même</button>
+          </div>
+
+          <div id="tfa-code-prompt" class="hidden" style="background:var(--blue-soft);border:1px solid #93c5fd;border-radius:10px;padding:12px;margin-top:8px;">
+            <div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">🔐 Étape 2/2 : Saisis le code à 6 chiffres affiché sur ton smartphone :</div>
+            <div style="display:flex;gap:8px;">
+              <input id="tfa-code-input" type="text" maxlength="6" placeholder="6 chiffres" style="padding:8px 10px;border:1.5px solid #93c5fd;border-radius:8px;font-family:monospace;font-size:1.05rem;width:140px;font-weight:800;">
+              <button class="btn btn-green btn-sm" id="tfa-verify-code-btn">Valider le code</button>
+            </div>
+          </div>
+
+          <div id="tfa-screen-log" class="feedback info">État actuel : 2FA désactivée. Lance d'abord une simulation d'attaque pour observer le risque.</div>
+        </div>
+
+        <div class="mock-phone">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;opacity:0.75;margin-bottom:8px;">
+              <span>📱 Smartphone de l'élève</span>
+              <span>🔒 AuthGuard</span>
+            </div>
+            <div style="font-size:0.82rem;opacity:0.85;">Code temporaire CollègeCloud :</div>
+            <div class="totp-code" id="totp-display">482910</div>
+            <div style="height:6px;background:rgba(255,255,255,0.16);border-radius:999px;overflow:hidden;">
+              <div id="totp-timer-bar" style="height:100%;width:100%;background:#38bdf8;transition:width 0.9s linear;"></div>
+            </div>
+            <div style="font-size:0.75rem;opacity:0.75;margin-top:5px;text-align:right;">Renouvellement dans <span id="totp-sec">20</span>s</div>
+          </div>
+
+          <div id="phone-pirate-alert" class="phone-alert hidden">
+            <strong>🚨 ALERTE DE CONNEXION !</strong><br>
+            Un appareil inconnu (Russie / PC inconnu) tente d'ouvrir ton compte avec ton mot de passe.<br>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-green btn-sm" id="btn-refuse-pirate" style="flex:1;">✋ Refuser & Bloquer</button>
+              <button class="btn btn-outline btn-sm" id="btn-accept-pirate" style="background:#fff;color:#991b1b;">Accepter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-2">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 2 : Associer les 3 facteurs d'authentification</h3>
+        <span class="lock-status" id="lock-status-2">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-2" class="hidden">
+        <p style="margin:0 0 10px;font-size:0.9rem;">Associe chaque exemple à sa famille de facteur d'authentification :</p>
+        <div class="match-row">
+          <span>1. Un mot de passe secret ou un code PIN</span>
+          <select class="select-ctrl" id="m2-sel-1">
+            <option value="">-- Choisir --</option>
+            <option value="sais">Ce que je sais</option>
+            <option value="possede">Ce que je possède</option>
+            <option value="suis">Ce que je suis</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>2. Un code temporaire reçu sur mon téléphone</span>
+          <select class="select-ctrl" id="m2-sel-2">
+            <option value="">-- Choisir --</option>
+            <option value="sais">Ce que je sais</option>
+            <option value="possede">Ce que je possède</option>
+            <option value="suis">Ce que je suis</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>3. Mon empreinte digitale (biométrie)</span>
+          <select class="select-ctrl" id="m2-sel-3">
+            <option value="">-- Choisir --</option>
+            <option value="sais">Ce que je sais</option>
+            <option value="possede">Ce que je possède</option>
+            <option value="suis">Ce que je suis</option>
+          </select>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-2">Valider le Cadenas 2</button>
+        <div id="fb-lock-2"></div>
+      </div>
+      <div id="lock-wait-2" style="font-size:0.88rem;color:var(--muted);">
+        Termine les 3 manipulations du simulateur 2FA pour ouvrir le Défi Cadenas 2.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(2)">⚠️ Je suis bloqué : forcer le Cadenas 2</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m2" onclick="goToMission(3)">Passer à la Mission 3 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 3 : HAMEÇONNAGE (PHISHING) ==================== -->
+  <section id="mission-3" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 3 / 7 • Prévention Hameçonnage</span>
+        <h2 class="mission-title">🎣 Mission 3 : Déjouer l'hameçonnage (Phishing)</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m3">
+      <span class="chk-item" id="chk-m3-1">⬜ 1. Analyser l'e-mail #1</span>
+      <span class="chk-item" id="chk-m3-2">⬜ 2. Analyser l'e-mail #2</span>
+      <span class="chk-item" id="chk-m3-3">⬜ 3. Analyser l'e-mail #3</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box orange">
+        <h3>🎣 Qu'est-ce que l'hameçonnage ?</h3>
+        <p>Un escroc se fait passer pour un organisme de confiance (collège, ENT, banque, plateforme de jeu) par e-mail ou SMS pour te pousser à cliquer sur un <strong>faux lien</strong> et voler tes mots de passe.</p>
+      </div>
+      <div class="course-box red">
+        <h3>🔎 Les 5 indices qui doivent alerter</h3>
+        <ul>
+          <li>Adresse d'expéditeur bizarre (ex. <code>@pr0note-secu.xyz</code>).</li>
+          <li>Ton paniqué ou urgent (« Compte supprimé dans 1h ! »).</li>
+          <li>Offre trop belle pour être vraie (cadeau ou crédits gratuits).</li>
+          <li>Lien caché qui mène vers un site inconnu.</li>
+          <li>Fautes d'orthographe ou demande de mot de passe.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Simulateur : Inspecteur de boîte de réception</h3>
+      <div class="mail-tabs" id="mail-tabs">
+        <button class="mail-tab active" data-mail="0">📩 E-mail #1</button>
+        <button class="mail-tab" data-mail="1">📩 E-mail #2</button>
+        <button class="mail-tab" data-mail="2">📩 E-mail #3</button>
+      </div>
+
+      <div class="mail-view">
+        <div class="mail-meta">
+          <div><strong>De :</strong> <span id="mail-from" style="font-family:monospace;"></span></div>
+          <div><strong>Objet :</strong> <span id="mail-subject"></span></div>
+        </div>
+        <div class="mail-body">
+          <div id="mail-content"></div>
+          <div id="mail-link-area" style="margin-top:10px;">
+            <button class="btn btn-outline btn-sm" id="btn-inspect-url">🔎 Inspecter la vraie adresse du lien (sans cliquer)</button>
+            <div id="mail-url-box" class="url-preview hidden"></div>
+          </div>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <strong style="font-size:0.88rem;">Ton verdict :</strong>
+            <button class="btn btn-red btn-sm" id="btn-mark-phish">🚨 Hameçonnage (Piège)</button>
+            <button class="btn btn-green btn-sm" id="btn-mark-legit">✅ Message légitime</button>
+          </div>
+          <div id="mail-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-3">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 3 : Le bon réflexe face à un message suspect</h3>
+        <span class="lock-status" id="lock-status-3">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-3" class="hidden">
+        <p style="margin:0 0 8px;font-size:0.92rem;">Tu reçois un SMS affirmant que ton compte ENT va être bloqué ce soir avec un lien pour te reconnecter. Quelle est la <strong>meilleure réaction</strong> ?</p>
+        <div class="opt-list" id="lock3-opts">
+          <button class="opt-btn" data-val="a">A) Cliquer vite sur le lien et taper mon mot de passe avant le blocage.</button>
+          <button class="opt-btn" data-val="b">B) Répondre au SMS pour demander si c'est vraiment le collège.</button>
+          <button class="opt-btn" data-val="c">C) Ne pas cliquer, fermer le message et vérifier directement sur le site officiel (ou prévenir un adulte).</button>
+          <button class="opt-btn" data-val="d">D) Transférer le SMS à toute la classe pour les prévenir.</button>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-3">Valider le Cadenas 3</button>
+        <div id="fb-lock-3"></div>
+      </div>
+      <div id="lock-wait-3" style="font-size:0.88rem;color:var(--muted);">
+        Classe correctement les 3 e-mails de la boîte de réception pour débloquer le Défi Cadenas 3.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(3)">⚠️ Je suis bloqué : forcer le Cadenas 3</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m3" onclick="goToMission(4)">Passer à la Mission 4 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 4 : LES TYPES DE VIRUS / MALWARES ==================== -->
+  <section id="mission-4" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 4 / 7 • Logiciels Malveillants</span>
+        <h2 class="mission-title">🦠 Mission 4 : Reconnaître les différents types de virus</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m4">
+      <span class="chk-item" id="chk-m4-1">⬜ 1. Identifier les 5 familles de malwares au laboratoire (0 / 5)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box red">
+        <h3>🦠 Virus & Ver (Worm)</h3>
+        <ul>
+          <li><strong>Virus</strong> : s'attache à un fichier sain et s'active quand l'utilisateur ouvre ce fichier.</li>
+          <li><strong>Ver</strong> : se recopie tout seul à travers le réseau, sans action humaine.</li>
+        </ul>
+      </div>
+      <div class="course-box orange">
+        <h3>🐴 Cheval de Troie (Trojan)</h3>
+        <p>Se déguise en logiciel utile ou jeu « gratuit » (piraté). Une fois installé, il ouvre en secret un accès au pirate.</p>
+      </div>
+      <div class="course-box violet">
+        <h3>💸 Rançongiciel & 👁️ Espion</h3>
+        <ul>
+          <li><strong>Rançongiciel (Ransomware)</strong> : chiffre (bloque) tous les fichiers pour exiger une rançon.</li>
+          <li><strong>Logiciel espion (Spyware)</strong> : observe discrètement les touches tapées, l'écran ou les données personnelles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Laboratoire d'analyse : Observe chaque échantillon et identifie sa famille</h3>
+      <div class="malware-grid">
+        <div class="sample-list" id="malware-samples">
+          <button class="sample-btn active" data-idx="0"><span>🔬 Échantillon #1</span><span id="ms-st-0">⬜</span></button>
+          <button class="sample-btn" data-idx="1"><span>🔬 Échantillon #2</span><span id="ms-st-1">⬜</span></button>
+          <button class="sample-btn" data-idx="2"><span>🔬 Échantillon #3</span><span id="ms-st-2">⬜</span></button>
+          <button class="sample-btn" data-idx="3"><span>🔬 Échantillon #4</span><span id="ms-st-3">⬜</span></button>
+          <button class="sample-btn" data-idx="4"><span>🔬 Échantillon #5</span><span id="ms-st-4">⬜</span></button>
+        </div>
+        <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:15px;">
+          <div id="malware-svg-stage" style="background:#0f172a;color:#f8fafc;border-radius:10px;padding:14px;margin-bottom:12px;min-height:112px;display:flex;align-items:center;gap:14px;"></div>
+          <div style="font-size:0.9rem;font-weight:700;">De quelle famille de logiciel malveillant s'agit-il ?</div>
+          <div class="choice-pills" id="malware-choices">
+            <button class="btn btn-outline btn-sm" data-type="virus">🦠 Virus</button>
+            <button class="btn btn-outline btn-sm" data-type="ver">🪱 Ver (Worm)</button>
+            <button class="btn btn-outline btn-sm" data-type="trojan">🐴 Cheval de Troie</button>
+            <button class="btn btn-outline btn-sm" data-type="ransom">💸 Rançongiciel</button>
+            <button class="btn btn-outline btn-sm" data-type="spyware">👁️ Logiciel espion</button>
+          </div>
+          <div id="malware-fb"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-4">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 4 : Diagnostic d'une attaque</h3>
+        <span class="lock-status" id="lock-status-4">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-4" class="hidden">
+        <p style="margin:0 0 8px;font-size:0.92rem;">Un hôpital retrouve tous ses dossiers patients verrouillés et illisibles, avec un message exigeant 50 000 € pour obtenir la clé de déchiffrement. Quel type de malware a frappé ?</p>
+        <div class="opt-list" id="lock4-opts">
+          <button class="opt-btn" data-val="a">A) Un logiciel espion (Spyware)</button>
+          <button class="opt-btn" data-val="b">B) Un rançongiciel (Ransomware)</button>
+          <button class="opt-btn" data-val="c">C) Un pare-feu</button>
+          <button class="opt-btn" data-val="d">D) Un cheval de Troie publicitaire</button>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-4">Valider le Cadenas 4</button>
+        <div id="fb-lock-4"></div>
+      </div>
+      <div id="lock-wait-4" style="font-size:0.88rem;color:var(--muted);">
+        Identifie les 5 échantillons dans le laboratoire pour débloquer le Défi Cadenas 4.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(4)">⚠️ Je suis bloqué : forcer le Cadenas 4</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m4" onclick="goToMission(5)">Passer à la Mission 5 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 5 : VULNÉRABILITÉ DES LOGICIELS ==================== -->
+  <section id="mission-5" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 5 / 7 • Failles & Mises à jour</span>
+        <h2 class="mission-title">🧩 Mission 5 : Combler les vulnérabilités logicielles</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m5">
+      <span class="chk-item" id="chk-m5-1">⬜ 1. Lancer l'audit initial des failles</span>
+      <span class="chk-item" id="chk-m5-2">⬜ 2. Mettre à jour les 4 logiciels (sources officielles)</span>
+      <span class="chk-item" id="chk-m5-3">⬜ 3. Valider l'audit final (0 faille)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box orange">
+        <h3>🕳️ Qu'est-ce qu'une vulnérabilité ?</h3>
+        <p>Un logiciel comporte des millions de lignes de code : il peut contenir des erreurs appelées <strong>vulnérabilités (ou failles de sécurité)</strong>. Comme une serrure cassée, une faille permet à un pirate d'entrer sans connaître le mot de passe.</p>
+      </div>
+      <div class="course-box green">
+        <h3>🔧 La solution : les mises à jour !</h3>
+        <p>Dès qu'une faille est découverte, l'éditeur publie un <strong>correctif (mise à jour de sécurité)</strong>. Il faut installer les mises à jour rapidement — et <strong>uniquement depuis le site ou magasin officiel</strong>, jamais via une publicité douteuse.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Simulateur : Centre de gestion des vulnérabilités d'un PC</h3>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
+        <div>
+          <strong>Niveau d'exposition du poste :</strong>
+          <span id="vuln-risk-badge" style="font-weight:800;color:var(--red);">🔴 CRITIQUE (4 failles ouvertes)</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-run-audit">🔍 Lancer un test d'intrusion (Audit)</button>
+      </div>
+
+      <div id="vuln-audit-msg"></div>
+
+      <div class="vuln-grid" id="vuln-cards-grid"></div>
+
+      <div id="fake-update-trap" style="margin-top:14px;background:#fff7ed;border:1.5px dashed #f97316;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div style="font-size:0.86rem;">
+          <strong>⚠️ Pop-up publicitaire apparue sur un site inconnu :</strong> « Téléchargez <em>Super-Flash-Update-Gratuit.exe</em> sur <code>download-fast-free.biz</code> pour accélérer votre PC ! »
+        </div>
+        <button class="btn btn-orange btn-sm" id="btn-fake-update">Télécharger cette pub</button>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-5">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 5 : Pourquoi mettre à jour ses logiciels ?</h3>
+        <span class="lock-status" id="lock-status-5">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-5" class="hidden">
+        <p style="margin:0 0 8px;font-size:0.92rem;">Quel est le rôle principal d'une <strong>mise à jour de sécurité</strong> publiée par l'éditeur d'un système ou d'un navigateur ?</p>
+        <div class="opt-list" id="lock5-opts">
+          <button class="opt-btn" data-val="a">A) Changer uniquement le fond d'écran de l'ordinateur.</button>
+          <button class="opt-btn" data-val="b">B) Corriger des failles de sécurité (vulnérabilités) avant que des pirates ne les exploitent.</button>
+          <button class="opt-btn" data-val="c">C) Effacer tous les documents personnels pour libérer de la place.</button>
+          <button class="opt-btn" data-val="d">D) Remplacer définitivement le besoin d'avoir un mot de passe.</button>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-5">Valider le Cadenas 5</button>
+        <div id="fb-lock-5"></div>
+      </div>
+      <div id="lock-wait-5" style="font-size:0.88rem;color:var(--muted);">
+        Fais l'audit initial, corrige les 4 logiciels officiellement puis valide l'audit final pour débloquer le Défi Cadenas 5.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(5)">⚠️ Je suis bloqué : forcer le Cadenas 5</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m5" onclick="goToMission(6)">Passer à la Mission 6 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 6 : ANTIVIRUS ET PARE-FEU ==================== -->
+  <section id="mission-6" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Étape 6 / 7 • Défense du Poste & du Réseau</span>
+        <h2 class="mission-title">🧱 Mission 6 : Configurer l'antivirus et le pare-feu</h2>
+      </div>
+    </div>
+
+    <div class="checklist-bar" id="chk-m6">
+      <span class="chk-item" id="chk-m6-1">⬜ 1. Configurer les règles du Pare-feu</span>
+      <span class="chk-item" id="chk-m6-2">⬜ 2. Activer et mettre à jour l'Antivirus</span>
+      <span class="chk-item" id="chk-m6-3">⬜ 3. Réussir le test de défense (4 / 4 événements)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box blue">
+        <h3>🧱 Le Pare-feu (Firewall)</h3>
+        <p>C'est le <strong>gardien à la porte du réseau</strong>. Il filtre les connexions entrantes et sortantes entre l'ordinateur et Internet : il bloque les intrusions et les ports non autorisés, tout en laissant passer le trafic légitime (ex. sites HTTPS).</p>
+      </div>
+      <div class="course-box green">
+        <h3>🩺 L'Antivirus</h3>
+        <p>C'est le <strong>vigile à l'intérieur de l'ordinateur</strong>. Il analyse les fichiers (téléchargements, clés USB, programmes), repère les malwares grâce à sa base de signatures à jour et les place en <strong>quarantaine</strong> ou les supprime.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🧪 Tour de contrôle défensive : Pare-feu + Antivirus</h3>
+      <!-- SCHEMA SVG RESEAU -->
+      <div style="background:#0f172a;border-radius:12px;padding:12px;margin-bottom:14px;overflow-x:auto;">
+        <svg width="100%" viewBox="0 0 760 120" style="min-width:520px;display:block;">
+          <!-- Internet -->
+          <rect x="14" y="26" width="110" height="68" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <text x="69" y="56" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">🌐 Internet</text>
+          <text x="69" y="74" fill="#94a3b8" font-size="10" text-anchor="middle">Trafic réseau</text>
+          <!-- Arrow 1 -->
+          <line x1="126" y1="60" x2="188" y2="60" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
+          <!-- Firewall -->
+          <rect id="svg-fw-box" x="190" y="18" width="142" height="84" rx="12" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5"/>
+          <text x="261" y="48" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">🧱 PARE-FEU</text>
+          <text id="svg-fw-txt" x="261" y="68" fill="#fecaca" font-size="11" text-anchor="middle">Non configuré</text>
+          <text x="261" y="86" fill="#cbd5e1" font-size="10" text-anchor="middle">Filtre connexions</text>
+          <!-- Arrow 2 -->
+          <line x1="334" y1="60" x2="396" y2="60" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
+          <!-- Antivirus -->
+          <rect id="svg-av-box" x="398" y="18" width="146" height="84" rx="12" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5"/>
+          <text x="471" y="48" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">🩺 ANTIVIRUS</text>
+          <text id="svg-av-txt" x="471" y="68" fill="#fecaca" font-size="11" text-anchor="middle">Désactivé / Obsolète</text>
+          <text x="471" y="86" fill="#cbd5e1" font-size="10" text-anchor="middle">Analyse fichiers</text>
+          <!-- Arrow 3 -->
+          <line x1="546" y1="60" x2="604" y2="60" stroke="#4ade80" stroke-width="3"/>
+          <!-- Protected PC -->
+          <rect x="606" y="26" width="138" height="68" rx="12" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+          <text x="675" y="56" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">💻 Poste Élève</text>
+          <text id="svg-pc-txt" x="675" y="74" fill="#fbbf24" font-size="10" text-anchor="middle">Protection incomplète</text>
+        </svg>
+      </div>
+
+      <div class="def-cols">
+        <div class="def-box">
+          <h4 style="margin:0 0 8px;color:var(--blue-dark);">🧱 Règles du Pare-feu</h4>
+          <div class="toggle-row">
+            <span>Navigation Web sécurisée (HTTPS)</span>
+            <select id="fw-rule-https" class="select-ctrl">
+              <option value="block">Bloquer</option>
+              <option value="allow">Autoriser</option>
+            </select>
+          </div>
+          <div class="toggle-row">
+            <span>Connexion entrante inconnue (Port 4444)</span>
+            <select id="fw-rule-port" class="select-ctrl">
+              <option value="allow">Autoriser</option>
+              <option value="block">Bloquer</option>
+            </select>
+          </div>
+          <div class="toggle-row">
+            <span>Envoi suspect vers serveur pirate</span>
+            <select id="fw-rule-out" class="select-ctrl">
+              <option value="allow">Autoriser</option>
+              <option value="block">Bloquer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="def-box">
+          <h4 style="margin:0 0 8px;color:#15803d;">🩺 Paramètres de l'Antivirus</h4>
+          <div class="toggle-row">
+            <span>Analyse en temps réel (fichiers & USB)</span>
+            <input type="checkbox" id="av-realtime">
+          </div>
+          <div class="toggle-row">
+            <span>Base de signatures de virus à jour</span>
+            <button class="btn btn-outline btn-sm" id="av-update-btn">Mettre à jour</button>
+          </div>
+          <div class="toggle-row">
+            <span>Action si malware détecté</span>
+            <select id="av-action" class="select-ctrl">
+              <option value="ignore">Ignorer</option>
+              <option value="quarantine">Mettre en quarantaine</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn btn-primary" id="btn-run-defense-sim">▶️ Lancer la vague de test (4 événements)</button>
+      </div>
+      <div id="defense-sim-log"></div>
+    </div>
+
+    <div class="lock-box" id="lock-box-6">
+      <div class="lock-header">
+        <h3>🔒 Défi Cadenas 6 : Pare-feu ou Antivirus ?</h3>
+        <span class="lock-status" id="lock-status-6">En attente de la checklist</span>
+      </div>
+      <div id="lock-content-6" class="hidden">
+        <p style="margin:0 0 10px;font-size:0.9rem;">Indique quel outil agit en priorité dans chacune de ces 3 situations :</p>
+        <div class="match-row">
+          <span>1. Bloquer un pirate qui tente d'entrer sur ton PC via un port réseau</span>
+          <select class="select-ctrl" id="m6-sel-1">
+            <option value="">-- Choisir --</option>
+            <option value="fw">Pare-feu</option>
+            <option value="av">Antivirus</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>2. Analyser une clé USB et placer un fichier infecté en quarantaine</span>
+          <select class="select-ctrl" id="m6-sel-2">
+            <option value="">-- Choisir --</option>
+            <option value="fw">Pare-feu</option>
+            <option value="av">Antivirus</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <span>3. Filtrer les connexions entrantes et sortantes entre Internet et le réseau local</span>
+          <select class="select-ctrl" id="m6-sel-3">
+            <option value="">-- Choisir --</option>
+            <option value="fw">Pare-feu</option>
+            <option value="av">Antivirus</option>
+          </select>
+        </div>
+        <button class="btn btn-violet btn-sm" id="btn-check-lock-6">Valider le Cadenas 6</button>
+        <div id="fb-lock-6"></div>
+      </div>
+      <div id="lock-wait-6" style="font-size:0.88rem;color:var(--muted);">
+        Configure correctement le pare-feu et l'antivirus puis réussis la vague de test pour débloquer le Défi Cadenas 6.
+      </div>
+      <div class="lock-footer">
+        <button class="force-link" onclick="forceUnlock(6)">⚠️ Je suis bloqué : forcer le Cadenas 6</button>
+        <button class="btn btn-green btn-sm hidden" id="next-m6" onclick="goToMission(7)">Accéder au Quiz Final 🏆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 7 : QUIZ FINAL & BILAN ==================== -->
+  <section id="mission-7" class="card mission-section hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:var(--violet-soft);color:#6d28d9;">Étape 7 / 7 • Évaluation Finale</span>
+        <h2 class="mission-title">🏆 Mission 7 : Quiz Final & Code Bilan</h2>
+      </div>
+    </div>
+
+    <div id="quiz-intro">
+      <p style="margin-top:0;">Bravo, tu as franchi les 6 étapes de cybersécurité ! Réponds maintenant aux <strong>12 questions</strong> (mélangées à chaque tentative) pour obtenir ton <strong>Code Bilan officiel</strong>.</p>
+      <button class="btn btn-violet" id="btn-start-quiz">🎯 Démarrer le Quiz Final (12 questions)</button>
+    </div>
+
+    <div id="quiz-stage" class="hidden">
+      <div class="quiz-progress">
+        <span id="quiz-q-counter">Question 1 / 12</span>
+        <span id="quiz-theme-tag" style="color:var(--blue-dark);">Thème</span>
+      </div>
+      <div class="progress-track" style="background:#e2e8f0;margin-bottom:14px;">
+        <div id="quiz-bar" class="progress-fill" style="background:linear-gradient(90deg,var(--blue),var(--violet));"></div>
+      </div>
+      <div class="quiz-q" id="quiz-question-text"></div>
+      <div class="opt-list" id="quiz-options"></div>
+      <div id="quiz-explanation"></div>
+      <div style="margin-top:14px;text-align:right;">
+        <button class="btn btn-primary hidden" id="btn-quiz-next">Question suivante ➡️</button>
+      </div>
+    </div>
+
+    <div id="quiz-summary" class="hidden">
+      <div class="bilan-score-box">
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;color:var(--muted);">RÉSULTAT DU QUIZ FINAL</div>
+          <div style="font-size:1.7rem;font-weight:900;color:#0f172a;" id="bilan-score-text">0 / 12 (0 %)</div>
+          <div style="font-size:0.86rem;color:var(--muted);" id="bilan-forced-info"></div>
+        </div>
+        <div id="bilan-level-badge" class="level-badge lvl-MS">MS</div>
+      </div>
+
+      <div class="notions-cols">
+        <div class="notion-list" style="border-top:3px solid var(--green);">
+          <h4 style="color:#15803d;">✅ Notions maîtrisées</h4>
+          <ul id="list-ok-notions"></ul>
+        </div>
+        <div class="notion-list" style="border-top:3px solid var(--orange);">
+          <h4 style="color:#c2410c;">📌 Notions à revoir</h4>
+          <ul id="list-ko-notions"></ul>
+        </div>
+      </div>
+
+      <!-- CHOIX SI SCORE < 100% -->
+      <div id="bilan-choice-box" class="hidden" style="margin-top:18px;background:var(--orange-soft);border:1.5px solid #fdba74;border-radius:14px;padding:16px;">
+        <p style="margin:0 0 12px;font-size:0.92rem;color:#9a3412;">
+          <strong>Tu n'as pas encore 100 %.</strong> Tu peux réessayer le quiz pour améliorer ton score, ou terminer maintenant.
+          <br>⚠️ Attention : générer ton Code Bilan <strong>verrouille définitivement le quiz</strong>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" id="btn-retry-quiz">🔄 Recommencer le quiz</button>
+          <button class="btn btn-orange" id="btn-confirm-bilan">🔐 Terminer et générer mon Code Bilan</button>
+        </div>
+      </div>
+
+      <!-- CODE BILAN GENERE -->
+      <div id="code-bilan-panel" class="code-bilan-box hidden">
+        <div style="font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;opacity:0.85;">Code Bilan Universel (41 caractères)</div>
+        <div id="code-bilan-value" class="code-bilan-str">----</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button class="btn btn-green" id="btn-copy-code">📋 Copier mon Code Bilan</button>
+          <button class="btn btn-outline" id="btn-restart-all" style="background:#1e293b;color:#f8fafc;border-color:#475569;">🔁 Recommencer toute la mission</button>
+        </div>
+        <div style="font-size:0.78rem;color:#94a3b8;margin-top:10px;">Copie ce code et remets-le à ton professeur (ou dans l'ENT) comme preuve de travail.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mission 5E • Cybersécurité • Technologie 5ème (Cycle 4) — Application 100 % autonome</span>
+    <button id="btn-mpf" type="button" disabled title="Accès enseignant">Mpf</button>
+  </footer>
+</div>
+
+<!-- MODALE OBJECTIFS -->
+<div id="modal-objectifs" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h2>🎯 Ce que je vais apprendre</h2>
+    <p style="color:var(--muted);margin-top:0;">Bienvenue agent <strong id="modal-agent-id">----</strong> ! Dans cette mission de cybersécurité, tu vas apprendre à :</p>
+    <ul style="padding-left:20px;line-height:1.7;">
+      <li><strong>Créer un mot de passe fort</strong> et activer la <strong>double authentification (2FA)</strong>.</li>
+      <li><strong>Démasquer l'hameçonnage (phishing)</strong> en vérifiant l'expéditeur, le ton et les liens cachés.</li>
+      <li><strong>Différencier les malwares</strong> (virus, ver, cheval de Troie, rançongiciel, espion) et combler les <strong>vulnérabilités logicielles</strong> par les mises à jour.</li>
+      <li><strong>Combiner antivirus et pare-feu</strong> pour protéger un ordinateur et son réseau.</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px;">
+      <button class="btn btn-primary" id="btn-close-obj">C'est parti ! 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE MOT DE PASSE PROF -->
+<div id="modal-prof-pw" class="modal-backdrop hidden">
+  <div class="modal-card" style="max-width:400px;">
+    <h2>🔐 Accès Mode Professeur</h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Saisissez le mot de passe enseignant pour déverrouiller le panneau de pilotage et le décodeur de classe.</p>
+    <input id="prof-pw-input" type="password" placeholder="Mot de passe" style="width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem;margin-bottom:10px;">
+    <div id="prof-pw-err" style="color:var(--red);font-size:0.84rem;font-weight:700;margin-bottom:8px;" class="hidden">Mot de passe incorrect.</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-outline btn-sm" id="btn-prof-cancel">Annuler</button>
+      <button class="btn btn-violet btn-sm" id="btn-prof-login">Valider</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
