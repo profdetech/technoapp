@@ -7,7 +7,7 @@
     const SAFE_ALPHA = '23456789ACDEFHJKMNPRTVWXY'; // 25 caractères sans ambiguïté
     const CODE_REGEX = /(([3456][A-Z])-([A-Z0-9]{4})-(\d{2})-(\d{2})-(\d{2})-([0-9A-F]{4})-([0-9A-F]{2})-(\d{6})-([A-Z0-9]{4})-([A-Z0-9]{4}))/i;
 
-    const LOG_WEBAPP_URL = '';
+    const LOG_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec';
     const LOG_SKIP_PROF_MODE = true;
 
     const stepLabels = [

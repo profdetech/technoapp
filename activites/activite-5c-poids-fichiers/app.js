@@ -7,7 +7,7 @@ const TOTAL_STEPS = 4; // 3 missions à cadenas + 1 mission finale Quiz & Bilan
 const TOTAL_QUESTIONS = 8;
 const SAFE_ALPHA = '23456789ACDEFHJKMNPRTVWXY';
 const PROF_PWD = 'profdetech';
-const LOG_WEBAPP_URL = '';
+const LOG_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec';
 const LOG_SKIP_PROF_MODE = true;
 
 /* ============================================================================

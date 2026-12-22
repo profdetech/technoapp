@@ -27,7 +27,7 @@
   "codeSelector": "#code-bilan-display",
   "exampleId": "5F12",
   "logging": {
-    "webappUrl": "",
+    "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
     "skipProfMode": true
   }
 }
