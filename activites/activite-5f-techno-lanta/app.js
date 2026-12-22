@@ -118,7 +118,7 @@ function buildBilanCode(opts) {
    JOURNALISATION GOOGLE SHEETS (APPS SCRIPT)
    ========================================================================== */
 function sendSheetLog(payload) {
-  if (ProfMode.isDemo()) return;
+  if (ProfMode.isDemo() || ProfMode.isLocalDebugSession()) return;
   if (!LOG_WEBAPP_URL) return;
   if (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest) return;
   try {
@@ -974,7 +974,9 @@ function exitProfMode() {
   profMode = false;
   document.getElementById('prof-panel').classList.add('hidden');
   updateProgressUI();
-  showToast('Mode Prof quitté. Les logs élèves sont de nouveau actifs.');
+  showToast(ProfMode.isDemo() || ProfMode.isLocalDebugSession()
+    ? 'Mode Prof quitté. Les journaux restent désactivés pour cette session.'
+    : 'Mode Prof quitté. Les logs élèves sont de nouveau actifs.');
 }
 
 function profUnlockAll() {
@@ -1001,6 +1003,7 @@ function profResetCourse() {
 }
 
 function testSheetsLogs() {
+  if (!ProfMode.canTestSheets(document.querySelector('button[onclick="testSheetsLogs()"]'))) return;
   const testCode = buildBilanCode({
     missionId: MISSION_ID,
     studentId: 'TEST',

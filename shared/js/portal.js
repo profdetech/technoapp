@@ -244,6 +244,38 @@ function applyFilters() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (ProfMode.isLocalHost()) {
+    const container = document.querySelector(".portal-header .container");
+    const button = document.createElement("button");
+    const status = document.createElement("p");
+    button.type = "button";
+    button.id = "local-prof-toggle";
+    button.className = "local-prof-toggle";
+    status.className = "local-prof-status";
+    status.setAttribute("role", "status");
+    const renderMode = () => {
+      const active = ProfMode.isLocalDebug();
+      button.textContent = `Mode professeur local : ${active ? "activé" : "désactivé"}`;
+      button.setAttribute("aria-pressed", String(active));
+      status.textContent = active
+        ? "Mode professeur automatique et journaux Sheets bloqués. Rechargez les missions déjà ouvertes."
+        : "Mode élève normal. Rechargez les missions déjà ouvertes ; les journaux Sheets peuvent être envoyés.";
+    };
+    button.addEventListener("click", () => {
+      try {
+        ProfMode.setLocalDebug(!ProfMode.isLocalDebug());
+        renderMode();
+      } catch (error) {
+        console.error("Impossible de modifier le mode professeur local :", error);
+        status.textContent = "Impossible d'enregistrer ce choix dans le navigateur.";
+      }
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === "antigravity_prof_local" || event.key === null) renderMode();
+    });
+    container.append(button, status);
+    renderMode();
+  }
   document.getElementById("activities-grid")?.addEventListener("click", (event) => {
     const button = event.target.closest(".description-toggle");
     if (!button) return;

@@ -150,7 +150,7 @@ function getPageFileName() {
 }
 
 function sendSheetLog(payload) {
-  if (ProfMode.isDemo()) return;
+  if (ProfMode.isDemo() || ProfMode.isLocalDebugSession()) return;
   if (!LOG_WEBAPP_URL) return;
   if (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest) return;
   try {
@@ -1337,7 +1337,8 @@ document.getElementById('prof-reset-btn').addEventListener('click', () => {
   if (window.confirm('Réinitialiser entièrement la page ?')) location.reload();
 });
 
-document.getElementById('prof-test-logs-btn').addEventListener('click', () => {
+document.getElementById('prof-test-logs-btn').addEventListener('click', (event) => {
+  if (!ProfMode.canTestSheets(event.currentTarget)) return;
   const testCode = buildBilanCode({
     missionId: MISSION_ID,
     idEleve: 'TEST',

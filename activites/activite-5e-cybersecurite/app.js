@@ -311,7 +311,7 @@
 
   /* ==================== JOURNALISATION GOOGLE SHEETS ==================== */
   function sendSheetLog(payload) {
-    if (ProfMode.isDemo()) return;
+    if (ProfMode.isDemo() || ProfMode.isLocalDebugSession()) return;
     if (!LOG_WEBAPP_URL || (LOG_SKIP_PROF_MODE && profMode && !payload._forceTest)) return;
     const clean = Object.assign({}, payload);
     delete clean._forceTest;
@@ -1349,10 +1349,13 @@
     btnMpf.disabled = true;
     btnMpf.classList.remove('armed');
     renderStepper();
-    showToast('🚪 Mode Prof quitté. Les logs Sheets sont de nouveau actifs.');
+    showToast(ProfMode.isDemo() || ProfMode.isLocalDebugSession()
+      ? '🚪 Mode Prof quitté. Les journaux restent désactivés pour cette session.'
+      : '🚪 Mode Prof quitté. Les logs Sheets sont de nouveau actifs.');
   });
 
-  $('prof-test-sheets').addEventListener('click', () => {
+  $('prof-test-sheets').addEventListener('click', (event) => {
+    if (!ProfMode.canTestSheets(event.currentTarget)) return;
     const testCode = buildBilanCode({
       missionId: MISSION_ID,
       idEleve: 'TEST',

@@ -998,7 +998,8 @@ document.getElementById("btn-prof-unlock-all").addEventListener("click", () => {
 });
 document.getElementById("btn-prof-reset-all").addEventListener("click", () => window.location.reload());
 document.getElementById("btn-reset-prof").addEventListener("click", () => window.location.reload());
-document.getElementById("btn-prof-test-logs").addEventListener("click", () => {
+document.getElementById("btn-prof-test-logs").addEventListener("click", (event) => {
+  if (!ProfMode.canTestSheets(event.currentTarget)) return;
   if (!isLogConfigured()) {
     alert("⚠️ Configurez d'abord LOG_WEBAPP_URL avec l'URL de votre déploiement Google Apps Script.");
     return;

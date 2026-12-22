@@ -38,7 +38,7 @@
        JOURNALISATION GOOGLE SHEETS (APPS SCRIPT)
        ===================================================================== */
     function sendSheetLog(payload) {
-      if (ProfMode.isDemo()) return false;
+      if (ProfMode.isDemo() || ProfMode.isLocalDebugSession()) return false;
       if (!LOG_WEBAPP_URL) return false;
       const forceTest = Boolean(payload && payload._forceTest);
       if (LOG_SKIP_PROF_MODE && profMode && !forceTest) return false;
@@ -1543,7 +1543,8 @@
     });
 
     // Pilotage Mode Prof : Tester les logs Google Sheets
-    document.getElementById('btn-prof-test-sheets').addEventListener('click', () => {
+    document.getElementById('btn-prof-test-sheets').addEventListener('click', (event) => {
+      if (!ProfMode.canTestSheets(event.currentTarget)) return;
       const testBits = '1'.repeat(TOTAL_QUESTIONS);
       const testCode = buildBilanCode(MISSION_ID, 'TEST', TOTAL_QUESTIONS, TOTAL_QUESTIONS, 10, testBits, new Set());
 

@@ -114,7 +114,7 @@ const MissionCore = (() => {
   }
 
   function sendSheetLog({ url, type, missionId, title, payload = {}, skipProfMode, profMode, stripForceTest = false }) {
-    if (typeof ProfMode !== "undefined" && ProfMode.isDemo()) return Promise.resolve(false);
+    if (typeof ProfMode !== "undefined" && (ProfMode.isDemo() || ProfMode.isLocalDebugSession())) return Promise.resolve(false);
     if (!isLogConfigured(url) || (skipProfMode && profMode && !payload._forceTest)) {
       return Promise.resolve(false);
     }

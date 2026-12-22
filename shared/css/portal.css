@@ -49,6 +49,28 @@ body.portal-page .container {
   font-size: 0.98rem;
 }
 
+.local-prof-toggle {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e3a8a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.local-prof-toggle:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.portal-header .local-prof-status {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+}
+
 /* Navigation rapide entre index.html / index5 / index4 / index3 */
 .level-nav {
   display: flex;

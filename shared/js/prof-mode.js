@@ -1,7 +1,34 @@
 const ProfMode = (() => {
   const demo = new URLSearchParams(window.location.search).get("prof-demo") === "1";
+  const localDebugKey = "antigravity_prof_local";
+  const localDebugSession = isLocalDebug();
   let adapter = null;
   let dialog = null;
+
+  function isLocalHost() {
+    return ["http:", "https:"].includes(window.location.protocol) &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  }
+
+  function isLocalDebug() {
+    if (!isLocalHost()) return false;
+    try {
+      return localStorage.getItem(localDebugKey) === "1";
+    } catch (error) {
+      console.error("Impossible de lire le mode professeur local :", error);
+      return false;
+    }
+  }
+
+  function setLocalDebug(enabled) {
+    if (!isLocalHost()) throw new Error("Le mode professeur local nécessite un serveur local.");
+    if (enabled) localStorage.setItem(localDebugKey, "1");
+    else localStorage.removeItem(localDebugKey);
+  }
+
+  function isLocalDebugSession() {
+    return localDebugSession;
+  }
 
   function isDemo() {
     return demo;
@@ -9,6 +36,19 @@ const ProfMode = (() => {
 
   function isDemoOpen() {
     return Boolean(dialog?.open);
+  }
+
+  function canTestSheets(button) {
+    if (!demo && !localDebugSession) return true;
+    let message = button.parentElement.querySelector("[data-prof-sheet-status]");
+    if (!message) {
+      message = document.createElement("p");
+      message.dataset.profSheetStatus = "";
+      message.setAttribute("role", "status");
+      button.after(message);
+    }
+    message.textContent = "Les tests Google Sheets sont désactivés pendant cette démonstration ou ce débogage local.";
+    return false;
   }
 
   function bindAccess({
@@ -71,6 +111,12 @@ const ProfMode = (() => {
         return;
       }
       if (!armed || (triggerArmedClass && !trigger.classList.contains(triggerArmedClass))) return;
+      if (localDebugSession && !demo) {
+        clearTimeout(timer);
+        if (!keepArmedWhenActive) setArmed(false);
+        onActivate();
+        return;
+      }
       input.value = "";
       setError(false);
       setModal(true);
@@ -85,6 +131,13 @@ const ProfMode = (() => {
     modal.addEventListener("click", (event) => {
       if (event.target === modal) close();
     });
+    if (localDebugSession && !demo) {
+      setTimeout(() => {
+        if (isActive()) return;
+        if (keepArmedWhenActive) setArmed(true);
+        onActivate();
+      }, 0);
+    }
   }
 
   function bind(options) {
@@ -199,7 +252,10 @@ const ProfMode = (() => {
     else throw new Error("Action professeur inconnue.");
   }
 
-  return { bind, bindAccess, isDemo, isDemoOpen, runDemo };
+  return {
+    bind, bindAccess, canTestSheets, isDemo, isDemoOpen, isLocalHost,
+    isLocalDebug, isLocalDebugSession, setLocalDebug, runDemo
+  };
 })();
 
 window.ProfMode = ProfMode;

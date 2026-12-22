@@ -23,3 +23,8 @@ Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans 
 Après activation du mode professeur, les actions « Débloquer tous les cadenas » et « Quiz tout faux » ouvrent une démonstration isolée. Les cadenas ouverts par cette démonstration sont indiqués comme forcés dans son Code Bilan. Le quiz peut être recommencé depuis la barre de démonstration avant ou après la génération du code.
 
 Aucune progression ni journal Google Sheets n'est enregistré depuis cette fenêtre. En la fermant, la tentative élève en cours reste dans la page d'origine. Le code de démonstration est destiné à la présentation, pas au suivi d'un élève. Pour activer le mode professeur d'une activité issue du modèle, renseignez `profCode` dans son fichier `data.json`.
+
+## Débogage en mode professeur local
+Sur le portail ouvert depuis `localhost` ou `127.0.0.1`, le bouton « Mode professeur local » active ou désactive l'accès professeur automatique pour les missions ouvertes ensuite. Rechargez les missions déjà ouvertes pour appliquer le nouveau choix. Le bouton n'apparaît pas sur GitHub Pages et ne déverrouille pas automatiquement les cadenas.
+
+Le choix reste enregistré dans le navigateur pour l'adresse utilisée : `localhost` et `127.0.0.1` sont distincts, comme les profils de navigateur. Lorsque ce mode est actif, aucun journal Google Sheets n'est envoyé, même avec les boutons de test. Désactivez-le et rechargez la mission pour tester les journaux réels : le mode élève peut envoyer des données vers Google Sheets.

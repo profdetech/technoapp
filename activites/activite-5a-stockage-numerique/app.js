@@ -965,7 +965,8 @@ function initProfMode() {
   document.getElementById("btn-prof-reset-all").addEventListener("click", () => window.location.reload());
   document.getElementById("btn-reset-prof").addEventListener("click", () => window.location.reload());
 
-  document.getElementById("btn-prof-test-logs").addEventListener("click", () => {
+  document.getElementById("btn-prof-test-logs").addEventListener("click", (event) => {
+    if (!ProfMode.canTestSheets(event.currentTarget)) return;
     const testBits = "1".repeat(TOTAL_QUESTIONS);
     const testCode = buildBilanCode(MISSION_ID, "TEST", TOTAL_QUESTIONS, TOTAL_QUESTIONS, 12, testBits, new Set());
     sendSheetLog({
