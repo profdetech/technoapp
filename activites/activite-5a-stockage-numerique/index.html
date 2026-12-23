@@ -109,26 +109,7 @@
           </div>
         </div>
 
-        <div id="lock-box-1" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
-          <p class="lock-waiting-msg">Explore les 5 cartes unités et teste 2 supports (dont K7 ou Disquette) dans le simulateur pour débloquer le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Combien faut-il de Mégaoctets (Mo) pour obtenir 1 Gigaoctet (Go), et une photo de 3 Mo tient-elle sur une Cassette K7 de 500 Ko ?</div>
-            <div class="lock-options" id="lock-opts-1"></div>
-            <div class="lock-feedback" id="lock-fb-1"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission suivante →</button>
-          </div>
-          <div class="force-lock-wrap" id="force-zone-1">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
-            <div class="force-confirm-bar" id="force-confirm-1">
-              <span>⚠️ Attention : le forçage du Cadenas 1 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Confirmer le forçage</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-1"></div>
       </div>
     </section>
 
@@ -173,26 +154,7 @@
         <div id="m2-timeline-grid" class="timeline-grid"></div>
         <div id="m2-support-detail" class="support-detail"></div>
 
-        <div id="lock-box-2" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
-          <p class="lock-waiting-msg">Explore au moins 5 supports (dont la Cassette K7 ⭐ et le Disque Dur HDD ⭐) pour débloquer le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Sur les premiers ordinateurs familiaux (Amstrad CPC, Thomson MO5), quel était le défaut principal de la Cassette magnétique (K7) ?</div>
-            <div class="lock-options" id="lock-opts-2"></div>
-            <div class="lock-feedback" id="lock-fb-2"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission suivante →</button>
-          </div>
-          <div class="force-lock-wrap" id="force-zone-2">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
-            <div class="force-confirm-bar" id="force-confirm-2">
-              <span>⚠️ Attention : le forçage du Cadenas 2 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Confirmer le forçage</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-2"></div>
       </div>
     </section>
 
@@ -277,26 +239,7 @@
           </div>
         </div>
 
-        <div id="lock-box-3" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 3</div>
-          <p class="lock-waiting-msg">Explore les 3 supports avec le curseur temporel et fais une comparaison dans la Tour des Supports pour débloquer le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Au cours du temps, comment ont évolué les disques durs, clés USB et cartes mémoire ?</div>
-            <div class="lock-options" id="lock-opts-3"></div>
-            <div class="lock-feedback" id="lock-fb-3"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission suivante →</button>
-          </div>
-          <div class="force-lock-wrap" id="force-zone-3">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
-            <div class="force-confirm-bar" id="force-confirm-3">
-              <span>⚠️ Attention : le forçage du Cadenas 3 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(3)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(3)">Confirmer le forçage</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-3"></div>
       </div>
     </section>
 
@@ -388,31 +331,12 @@
         </div>
 
         <div class="duel-actions">
-          <button type="button" class="duel-action-btn" id="btn-test-speed" onclick="runSpeedTest()">⚡ Lancer le Test de vitesse</button>
-          <button type="button" class="duel-action-btn" id="btn-test-shock" onclick="runShockTest()">💥 Lancer le Test de choc (chute du PC)</button>
+          <button type="button" class="duel-action-btn" id="btn-test-speed">⚡ Lancer le Test de vitesse</button>
+          <button type="button" class="duel-action-btn" id="btn-test-shock">💥 Lancer le Test de choc (chute du PC)</button>
         </div>
         <div class="duel-log" id="duel-log">👆 Clique sur les deux boutons ci-dessus pour observer la réaction du HDD et du SSD !</div>
 
-        <div id="lock-box-4" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 4</div>
-          <p class="lock-waiting-msg">Lance les deux tests (vitesse et choc) pour débloquer le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Pourquoi un SSD est-il plus rapide, silencieux et résistant aux chocs qu'un disque dur HDD ?</div>
-            <div class="lock-options" id="lock-opts-4"></div>
-            <div class="lock-feedback" id="lock-fb-4"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-4" onclick="goToMission(5)">Passer à la Mission suivante →</button>
-          </div>
-          <div class="force-lock-wrap" id="force-zone-4">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
-            <div class="force-confirm-bar" id="force-confirm-4">
-              <span>⚠️ Attention : le forçage du Cadenas 4 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(4)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(4)">Confirmer le forçage</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-4"></div>
       </div>
     </section>
 
@@ -456,26 +380,7 @@
 
         <div id="m5-cases-list" class="m5-cases-list"></div>
 
-        <div id="lock-box-5" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 5</div>
-          <p class="lock-waiting-msg">Résous les 5 situations de l'atelier « Conseiller technique » pour débloquer le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Un photographe part en randonnée en montagne avec un appareil photo compact et veut ensuite trier ses 40 Go de photos sur un PC portable rapide et résistant aux chocs. Quel duo est le plus adapté ?</div>
-            <div class="lock-options" id="lock-opts-5"></div>
-            <div class="lock-feedback" id="lock-fb-5"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-5" onclick="goToMission(6)">Passer au Quiz Final →</button>
-          </div>
-          <div class="force-lock-wrap" id="force-zone-5">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(5)">🆘 Je suis bloqué : forcer le Cadenas 5</button>
-            <div class="force-confirm-bar" id="force-confirm-5">
-              <span>⚠️ Attention : le forçage du Cadenas 5 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(5)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(5)">Confirmer le forçage</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-5"></div>
       </div>
     </section>
 
@@ -607,6 +512,12 @@
   <script src="../../shared/js/mission-core.js"></script>
   <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/mission-engine.js"></script>
+  <script src="./etape-1-volumes-labo.js"></script>
+  <script src="./etape-2-frise.js"></script>
+  <script src="./etape-3-evolution.js"></script>
+  <script src="./etape-4-duel.js"></script>
+  <script src="./etape-5-conseiller.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

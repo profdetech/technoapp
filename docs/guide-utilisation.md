@@ -9,13 +9,13 @@
 Pour le processus complet et les vérifications, suivez le [workflow de création](../.agent/workflows/nouvelle-activite.md).
 
 ## Moteur commun de mission
-Le modèle et la mission 5B utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
+Le modèle et les missions 5A et 5B utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
 
-Dans la mission 5B, les simulateurs sont répartis dans les fichiers `etape-1-local-cloud.js` à `etape-4-choix-stockage.js`. `app.js` initialise ces quatre étapes ; les scripts sont chargés avant lui dans `index.html`.
+Dans les missions 5A et 5B, les simulateurs sont répartis dans des fichiers `etape-*.js`, un par étape. `app.js` les initialise ; les scripts sont chargés avant lui dans `index.html`.
 
 Dans `data.json`, renseignez les métadonnées et objectifs, puis `etapes` : une entrée par cadenas, suivie d'une entrée pour le quiz final. `cadenas` contient les clés consécutives `"1"` à `"8"` au maximum. Chaque cadenas QCM définit `question`, `attente`, `suivant`, `opts`, `ans` (indice commençant à zéro), `hint` et `ok`. Le quiz contient de 1 à 16 questions ; leurs champs sont `id` (entiers consécutifs de 0 à N−1), `topic`, `q`, `opts`, `ans` et `why`. Le moteur refuse une configuration incohérente et affiche une erreur de chargement.
 
-Dans le HTML, chaque étape possède un panneau `mission-N` et chaque cadenas un emplacement `lock-box-N`. Le moteur construit l'interface du cadenas. Quand les conditions du simulateur sont remplies, appelez `MissionEngine.unlockLock(N)` pour rendre son QCM accessible. Pour un cadenas validé directement par un simulateur, définissez `"type": "validation"` avec `attente`, `suivant` et `ok`, puis appelez `MissionEngine.completeLock(N)` ; `MissionEngine.isLockSolved(N)` permet de consulter son état. Initialisez les simulateurs avec `MissionEngine.start({ initActivity: ... })`, comme dans le modèle.
+Dans le HTML, chaque étape possède un panneau `mission-N` et chaque cadenas un emplacement `lock-box-N`. Le moteur construit l'interface du cadenas. Quand les conditions du simulateur sont remplies, appelez `MissionEngine.unlockLock(N)` pour rendre son QCM accessible. Pour un cadenas validé directement par un simulateur, définissez `"type": "validation"` avec `attente`, `suivant` et `ok`, puis appelez `MissionEngine.completeLock(N)` ; `MissionEngine.isLockSolved(N)` permet de consulter son état. Initialisez les simulateurs avec `MissionEngine.start({ initActivity: ... })` ; la configuration JSON chargée est transmise à cette fonction.
 
 Chargez d'abord `theme.css` puis `mission.css` ; une feuille de thème optionnelle peut suivre, avant le `style.css` propre aux simulateurs. Les chemins doivent rester relatifs. Le chargement de `data.json` nécessite un serveur web local, comme indiqué dans le README.
 
@@ -28,9 +28,11 @@ Dans le modèle et les missions qui utilisent `shared/js/student-id.js`, l'exemp
 
 L'identifiant `PROF` est réservé aux démonstrations et ne peut pas être utilisé pour démarrer une mission élève, quelle que soit la casse. Les anciennes progressions locales et lignes Google Sheets associées à cet identifiant ne sont pas modifiées, mais il n'est plus possible de reprendre une mission élève avec `PROF`.
 
-Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails dépend de la mission. Avec le moteur commun, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé ; un quiz interrompu avant la génération du code doit être recommencé. Les progressions 5B existantes restent compatibles.
+Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails dépend de la mission. Avec le moteur commun, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé ; un quiz interrompu avant la génération du code doit être recommencé. Les anciens scores 5A restent visibles jusqu'au nouveau bilan, mais ne permettent pas de reprendre le parcours, faute d'identifiant et de détail des cadenas.
 
 Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans le modèle. Le mode enseignant du modèle nécessite une configuration spécifique.
+
+Pour conserver le format des journaux préexistants de 5A, `logging.format: "historique"` transmet le taux sous forme numérique et les cadenas forcés sans leur nombre. Sans cette option, le moteur conserve son format habituel.
 
 ## Démonstration en mode professeur
 Après activation du mode professeur, une démonstration isolée s'ouvre directement et débloque les cadenas. Sa barre permet de les débloquer à nouveau et de passer le quiz avec toutes les réponses fausses. Les cadenas ouverts par cette démonstration sont indiqués comme forcés dans son Code Bilan. Le quiz peut être recommencé avant ou après la génération du code.

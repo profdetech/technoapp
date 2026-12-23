@@ -11,8 +11,8 @@ vm.runInContext(`${source}\nthis.engine = MissionEngine;`, context);
 const { validateConfig } = context.engine;
 const loadConfig = (activity) => JSON.parse(fs.readFileSync(path.join(root, "activites", activity, "data.json"), "utf8"));
 
-test("les configurations de 5B et du modèle respectent le contrat commun", () => {
-  for (const activity of ["activite-5b-local-cloud-sobriete", "_template-mission"]) {
+test("les configurations de 5A, 5B et du modèle respectent le contrat commun", () => {
+  for (const activity of ["activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "_template-mission"]) {
     assert.doesNotThrow(() => validateConfig(loadConfig(activity)));
   }
 });
@@ -56,4 +56,70 @@ test("un cadenas invalide est rejeté au lieu de démarrer partiellement", () =>
   assert.doesNotThrow(() => validateConfig(config));
   delete config.cadenas["2"];
   assert.throws(() => validateConfig(config), /cadenas doivent être numérotés/);
+});
+
+test("la configuration chargée est transmise à l'initialisation des simulateurs", async () => {
+  const config = loadConfig("activite-5a-stockage-numerique");
+  let received;
+  const elements = new Map();
+  const scope = vm.createContext({
+    window: {},
+    document: {
+      getElementById(id) {
+        if (!elements.has(id)) elements.set(id, { style: {}, addEventListener() {} });
+        return elements.get(id);
+      }
+    },
+    fetch: async () => ({ ok: true, json: async () => config }),
+    StudentId: { sanitize: (value) => value, bind() {} },
+    MissionCore: { renderStepper() {} },
+    UI: { escapeHtml: (value) => value },
+    capture: (value) => { received = value; }
+  });
+  const instrumented = source.replace("return { start, unlockLock, isLockSolved, completeLock, validateConfig };", `
+    window.testInit = () => {
+      activityOptions = { initActivity: capture };
+      initLocks = () => {};
+      prepareShuffledQuiz = () => {};
+      renderQuizQ = () => {};
+      initProfMode = () => {};
+      return initMission();
+    };
+    return { start, unlockLock, isLockSolved, completeLock, validateConfig };
+  `);
+  vm.runInContext(instrumented, scope);
+  await scope.window.testInit();
+  assert.equal(received, config);
+});
+
+test("un ancien score reste visible jusqu'au prochain bilan", () => {
+  let saved = { completed: true, score: 7, total: 10, percent: 70 };
+  const scope = vm.createContext({
+    window: {},
+    StudentId: { sanitize: (value) => value },
+    StorageManager: {
+      getProgress: () => saved,
+      saveProgress: (_, result) => { saved = result; }
+    }
+  });
+  const instrumented = source.replace("return { start, unlockLock, isLockSolved, completeLock, validateConfig };", `
+    window.testSave = (student, result) => {
+      config = { id: "mission" };
+      missionStarted = true;
+      currentStudentId = student;
+      lockSolved[1] = true;
+      saveMissionProgress(result);
+    };
+    return { start, unlockLock, isLockSolved, completeLock, validateConfig };
+  `);
+  vm.runInContext(instrumented, scope);
+  scope.window.testSave("T5A1");
+  assert.equal(saved.completed, true);
+  assert.equal(saved.score, 7);
+  assert.equal(saved.completedLocks[0], 1);
+  scope.window.testSave("T5A2");
+  assert.equal(saved.score, 7);
+  scope.window.testSave("T5A2", { completed: true, score: 9, total: 10, percent: 90 });
+  assert.equal(saved.score, 9);
+  assert.equal(saved.legacyResult, undefined);
 });

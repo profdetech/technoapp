@@ -1,6 +1,7 @@
 {
   "id": "activite-5a-stockage-numerique",
   "missionId": "5A",
+  "logging": {"webappUrl":"https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec","skipProfMode":true,"format":"historique"},
   "badgeClasse": "🔌 Technologie • 5ème • Cycle 4",
   "badgeModal": "🔌 Technologie • 5ème • Cycle 4 • Mission 5A",
   "titre": "Mission 5A : Le Stockage Numérique",
@@ -27,54 +28,69 @@
   ],
   "cadenas": {
     "1": {
-      "options": [
+      "attente": "Explore les 5 cartes unités et teste 2 supports (dont K7 ou Disquette) dans le simulateur pour débloquer le cadenas !",
+      "question": "Combien faut-il de Mégaoctets (Mo) pour obtenir 1 Gigaoctet (Go), et une photo de 3 Mo tient-elle sur une Cassette K7 de 500 Ko ?",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
         "100 Mo, et oui la photo de 3 Mo tient largement dans 500 Ko",
         "1 000 Mo, et non : 3 Mo = 3 000 Ko, soit 6 fois trop gros pour une K7 de 500 Ko !",
         "10 000 Mo, et uniquement si le fichier est renommé"
       ],
-      "answer": 1,
+      "ans": 1,
       "hint": "Indice : On multiplie par 1 000 à chaque marche (1 Go = 1 000 Mo) et 3 Mo = 3 000 Ko.",
-      "okMsg": "Bravo ! 1 Go = 1 000 Mo, et une photo de 3 Mo (3 000 Ko) déborde d'une K7 de 500 Ko. Cadenas 1 ouvert !"
+      "ok": "Bravo ! 1 Go = 1 000 Mo, et une photo de 3 Mo (3 000 Ko) déborde d'une K7 de 500 Ko. Cadenas 1 ouvert !"
     },
     "2": {
-      "options": [
+      "attente": "Explore au moins 5 supports (dont la Cassette K7 ⭐ et le Disque Dur HDD ⭐) pour débloquer le cadenas !",
+      "question": "Sur les premiers ordinateurs familiaux (Amstrad CPC, Thomson MO5), quel était le défaut principal de la Cassette magnétique (K7) ?",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
         "Elle pesait plus d'une tonne et nécessitait un chariot élévateur",
         "Sa lecture était lente et séquentielle : il fallait rembobiner la bande magnétique !",
         "Elle utilisait un rayon laser bleu très fragile"
       ],
-      "answer": 1,
+      "ans": 1,
       "hint": "Indice : Relis la fiche de la Cassette magnétique (K7) ⭐ dans la frise chronologique !",
-      "okMsg": "Exact ! Il fallait rembobiner la bande magnétique pour lire les programmes. Cadenas 2 ouvert !"
+      "ok": "Exact ! Il fallait rembobiner la bande magnétique pour lire les programmes. Cadenas 2 ouvert !"
     },
     "3": {
-      "options": [
+      "attente": "Explore les 3 supports avec le curseur temporel et fais une comparaison dans la Tour des Supports pour débloquer le cadenas !",
+      "question": "Au cours du temps, comment ont évolué les disques durs, clés USB et cartes mémoire ?",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
         "Leur capacité a diminué au fil des années pour économiser de la place",
         "Leur capacité a été multipliée par des milliers tout en devenant plus compacts (miniaturisation)",
         "Leur capacité est restée bloquée à 8 Mo depuis l'an 2000"
       ],
-      "answer": 1,
+      "ans": 1,
       "hint": "Indice : Observe le badge multiplicateur (× 125 000 !) quand tu déplaces le curseur temporel.",
-      "okMsg": "Parfait ! C'est la miniaturisation : toujours plus de stockage dans moins d'espace. Cadenas 3 ouvert !"
+      "ok": "Parfait ! C'est la miniaturisation : toujours plus de stockage dans moins d'espace. Cadenas 3 ouvert !"
     },
     "4": {
-      "options": [
+      "attente": "Lance les deux tests (vitesse et choc) pour débloquer le cadenas !",
+      "question": "Pourquoi un SSD est-il plus rapide, silencieux et résistant aux chocs qu'un disque dur HDD ?",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
         "Parce qu'il contient un gros plateau en métal qui tourne très vite",
         "Parce qu'il utilise des puces de mémoire flash sans aucune pièce mécanique en mouvement",
         "Parce qu'il fonctionne avec une bande magnétique rembobinable"
       ],
-      "answer": 1,
+      "ans": 1,
       "hint": "Indice : Compare les deux schémas animés : aucune pièce ne bouge dans le SSD !",
-      "okMsg": "Bravo ! Sans aucune pièce mobile, le SSD est rapide, silencieux et résiste aux chocs. Cadenas 4 ouvert !"
+      "ok": "Bravo ! Sans aucune pièce mobile, le SSD est rapide, silencieux et résiste aux chocs. Cadenas 4 ouvert !"
     },
     "5": {
-      "options": [
+      "attente": "Résous les 5 situations de l'atelier « Conseiller technique » pour débloquer le cadenas !",
+      "question": "Un photographe part en randonnée en montagne avec un appareil photo compact et veut ensuite trier ses 40 Go de photos sur un PC portable rapide et résistant aux chocs. Quel duo est le plus adapté ?",
+      "suivant": "Passer au Quiz Final →",
+      "opts": [
         "Une disquette 3,5\" dans l'appareil photo et une cassette K7 dans le PC portable",
         "Une carte mémoire SD/microSD dans l'appareil photo et un SSD dans le PC portable",
         "Un disque dur HDD de 1 tonne dans l'appareil photo et un CD-ROM dans le PC portable"
       ],
-      "answer": 1,
+      "ans": 1,
       "hint": "Indice : Il faut un support minuscule pour l'appareil photo et un disque rapide sans pièce mobile pour le PC portable !",
-      "okMsg": "Parfait ! Carte SD/microSD pour l'appareil photo compact et SSD rapide résistant aux chocs pour le PC portable. Cadenas 5 ouvert !"
+      "ok": "Parfait ! Carte SD/microSD pour l'appareil photo compact et SSD rapide résistant aux chocs pour le PC portable. Cadenas 5 ouvert !"
     }
   },
   "units": [

@@ -99,11 +99,18 @@ function validateDocument(data) {
 
 function saveMissionProgress(result = {}) {
   if (!missionStarted || profMode || !currentStudentId || restoringProgress) return;
+  const saved = StorageManager.getProgress(config.id);
+  const previous = saved?.legacyResult || (!saved?.studentId && saved?.completed ? saved : null);
+  const legacyResult = previous && Number.isFinite(previous.score) && Number.isFinite(previous.total) &&
+    Number.isFinite(previous.percent) && !result.completed
+    ? { score: previous.score, total: previous.total, percent: previous.percent }
+    : null;
   StorageManager.saveProgress(config.id, {
     completed: false,
     studentId: currentStudentId,
     completedLocks: Object.keys(lockSolved).filter((n) => lockSolved[n]).map(Number),
     forcedLocks: [...forcedLocks],
+    ...(legacyResult ? { ...legacyResult, completed: true, legacyResult } : {}),
     ...result
   });
 }
@@ -117,7 +124,8 @@ function sendSheetLog(type, payload) {
     title: config.titre,
     payload,
     skipProfMode: config?.logging?.skipProfMode,
-    profMode
+    profMode,
+    stripForceTest: config?.logging?.format === "historique"
   });
 }
 
@@ -239,7 +247,7 @@ window.confirmForceLock = (n) => {
 
   const box = document.getElementById(`lock-box-${n}`);
   box?.classList.remove("unlocked");
-  box?.classList.add("solved");
+  box?.classList.add("solved", "forced-state");
   document.getElementById(`force-zone-${n}`).style.display = "none";
 
   document.querySelectorAll(`#lock-opts-${n} .lock-opt-btn`).forEach((b) => (b.disabled = true));
@@ -250,7 +258,7 @@ window.confirmForceLock = (n) => {
   }
   const chk = document.getElementById(`m${n}-chk-lock`);
   if (chk) {
-    chk.classList.add("ok");
+    chk.classList.add("ok", "forced");
     chk.textContent = `⚠️ Cadenas ${n} forcé`;
   }
   document.getElementById(`btn-next-${n}`)?.classList.add("show");
@@ -448,7 +456,11 @@ function generateAndDisplayBilanCode() {
   lastGeneratedCode = fullCode;
 
   const forcedList = hex2ToForcedList(forcedHex2);
-  const forcedFmt = forcedList.length ? `${forcedList.length} (C${forcedList.join(", C")})` : "Aucun";
+  const legacyLog = config?.logging?.format === "historique";
+  const forcedNames = `C${forcedList.join(", C")}`;
+  const forcedFmt = forcedList.length
+    ? (legacyLog ? forcedNames : `${forcedList.length} (${forcedNames})`)
+    : "Aucun";
   const missedList = [];
   for (let q = 0; q < totalQuestions; q++) {
     if (fixedResults[q] === 0) missedList.push(`Q${q + 1}`);
@@ -459,7 +471,7 @@ function generateAndDisplayBilanCode() {
     codeBilan: fullCode,
     score: qScore,
     nbQ: totalQuestions,
-    taux: `${Math.round((qScore / totalQuestions) * 100)}%`,
+    taux: legacyLog ? Math.round((qScore / totalQuestions) * 100) : `${Math.round((qScore / totalQuestions) * 100)}%`,
     niveau: getLevelCode(qScore, totalQuestions),
     dureeMin,
     cadenasForces: forcedFmt,
@@ -645,7 +657,7 @@ async function initMission() {
 
   renderStepper();
   initLocks();
-  activityOptions.initActivity();
+  activityOptions.initActivity(config);
   prepareShuffledQuiz();
   renderQuizQ();
   initProfMode();
