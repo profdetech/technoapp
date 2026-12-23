@@ -24,6 +24,9 @@
   ],
   "cadenas": {
     "1": {
+      "question": "Quelle est la principale différence entre un fichier enregistré en local (clé USB / disque interne) et un fichier enregistré dans le Cloud ?",
+      "attente": "Teste les deux modes (Local et Cloud), coupe Internet et essaie le partage à distance pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
       "opts": [
         "Le stockage local reste sur ton support physique (accessible sans Internet), tandis que le Cloud enregistre sur des serveurs distants via Internet",
         "Le stockage Cloud ne nécessite aucune connexion Internet et ne permet pas le partage",
@@ -34,6 +37,9 @@
       "ok": "Bravo ! Le stockage local est accessible hors ligne, alors que le Cloud passe par Internet et facilite le partage. Cadenas 1 ouvert !"
     },
     "2": {
+      "question": "Pourquoi stocker des fichiers dans le Cloud consomme-t-il des ressources naturelles même quand tu n'es pas connecté ?",
+      "attente": "Inspecte les 5 zones du Datacenter ci-dessus pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
       "opts": [
         "Parce que les fichiers flottent dans les nuages et bloquent le soleil",
         "Parce que des milliers de serveurs dans les datacenters tournent 24h/24 et doivent être alimentés en électricité et refroidis (climatisation/eau)",
@@ -44,6 +50,9 @@
       "ok": "Exact ! Les serveurs des datacenters restent allumés jour et nuit et demandent beaucoup d'énergie et de refroidissement. Cadenas 2 ouvert !"
     },
     "3": {
+      "question": "Quel geste permet de libérer le plus d'espace et d'énergie dans ton espace Cloud sans perdre tes fichiers importants ?",
+      "attente": "Trie correctement les 7 éléments de ton sac numérique pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
       "opts": [
         "Supprimer son exposé de Technologie en cours et garder 450 photos floues",
         "Supprimer les doublons, vieux mails avec pièces jointes et corbeille, et archiver/alléger les grosses vidéos 4K inutiles dans le Cloud",
@@ -54,6 +63,9 @@
       "ok": "Super ! Trier les doublons, vider la corbeille et éviter les vidéos 4K inutiles dans le Cloud libère énormément d'espace et d'énergie. Cadenas 3 ouvert !"
     },
     "4": {
+      "question": "Deux élèves doivent rédiger un exposé ensemble depuis chez eux ce week-end, puis le projeter lundi dans une salle de classe sans connexion Internet. Quelle organisation est la meilleure ?",
+      "attente": "Arbitre correctement les 4 situations ci-dessus pour débloquer le cadenas !",
+      "suivant": "Passer au Quiz Final →",
       "opts": [
         "Tout laisser uniquement sur une clé USB sans jamais se l'échanger",
         "Collaborer sur le Cloud / ENT pendant le week-end, puis copier la version finale en local (clé USB / PC) pour la projection sans Internet",

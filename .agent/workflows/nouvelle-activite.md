@@ -13,16 +13,16 @@
    - Conserver les quatre fichiers du modèle : `index.html`, `style.css`, `app.js` et `data.json`.
 3. **Remplir `data.json`** :
    - Renseigner les métadonnées (`id`, `missionId`, `titre`, `niveau`, `theme`, `duree`, `objectifs`).
-   - Configurer les libellés d'étapes, les défis cadenas et le quiz selon le format du modèle.
+   - Configurer les libellés d'étapes, les défis cadenas et le quiz selon le format du modèle : jusqu'à 8 cadenas suivis du quiz final, qui contient de 1 à 16 questions.
    - Utiliser un identifiant unique pour `id` et le format attendu par `missionId`.
    - Laisser `logging.webappUrl` vide si aucun journal Google Sheets n'est configuré.
 4. **Adapter l'activité** :
    - Remplacer le contenu pédagogique d'exemple dans `index.html`.
    - Ajouter les simulateurs et styles propres à l'activité dans `app.js` et `style.css`.
-   - Garder les fonctions communes dans `shared/js/mission-core.js` et charger les scripts partagés déjà référencés dans le modèle.
-   - Conserver l'écran d'identification fourni par `shared/js/student-id.js`. Modifier `data-example` sur `#start-gate` pour l'exemple d'identifiant; le traitement de l'identifiant validé se fait dans le callback `StudentId.bind`.
-   - Sauvegarder la progression avec `StorageManager` (`shared/js/storage.js`) sous l'identifiant de l'activité. Les données sont stockées dans le navigateur et le portail peut afficher le bilan enregistré.
-   - Si une reprise après rechargement est nécessaire, définir explicitement les données à restaurer (par exemple, la mission 5B conserve les cadenas validés et le Code Bilan, mais pas un quiz interrompu).
+   - Conserver le moteur `shared/js/mission-engine.js` et les autres scripts partagés référencés dans le modèle. Utiliser `MissionEngine.unlockLock(n)` lorsque le simulateur rend le QCM accessible, ou un cadenas de type `validation` et `MissionEngine.completeLock(n)` pour une validation directe.
+   - Conserver l'écran d'identification fourni par `shared/js/student-id.js`. Modifier `data-example` sur `#start-gate` pour l'exemple d'identifiant ; le moteur traite l'identifiant validé.
+   - Le moteur sauvegarde les cadenas et le Code Bilan via `StorageManager` sous l'identifiant de l'activité. Un quiz interrompu avant génération du code doit être recommencé.
+   - Charger éventuellement une feuille de thème après les CSS partagés et avant `style.css`, réservé aux styles propres de l'activité.
    - Ne pas ajouter de dépendance CDN obligatoire ni de clé ou secret dans le code client. Le journal Google Sheets est optionnel; le mode enseignant du modèle n'est pas configuré par défaut.
 5. **Mettre à jour `catalog.json`** :
    - Ajouter une entrée pointant vers `./activites/activite-XX-<slug>/index.html`.

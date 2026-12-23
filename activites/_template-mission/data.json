@@ -23,6 +23,8 @@
   "cadenas": {
     "1": {
       "question": "Question du cadenas 1 ?",
+      "attente": "Réalise la manipulation ci-dessus pour débloquer la question !",
+      "suivant": "Passer à la Mission 2 →",
       "opts": ["Bonne réponse", "Mauvaise réponse A", "Mauvaise réponse B"],
       "ans": 0,
       "hint": "Indice affiché en cas d'erreur.",
@@ -30,6 +32,8 @@
     },
     "2": {
       "question": "Question du cadenas 2 ?",
+      "attente": "Valide l'atelier ci-dessus pour débloquer la question !",
+      "suivant": "Accéder à l'Épreuve Finale →",
       "opts": ["Mauvaise réponse A", "Bonne réponse", "Mauvaise réponse B"],
       "ans": 1,
       "hint": "Indice affiché en cas d'erreur.",

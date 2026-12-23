@@ -75,26 +75,7 @@
           <button type="button" class="btn-primary" id="btn-m1-demo">✅ Simuler la réussite de la manipulation</button>
         </div>
 
-        <div id="lock-box-1" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
-          <p class="lock-waiting-msg">Réalise la manipulation ci-dessus pour débloquer la question !</p>
-          <div class="lock-q-area">
-            <div class="lock-question" id="lock-q-1"></div>
-            <div class="lock-options" id="lock-opts-1"></div>
-            <div class="lock-feedback" id="lock-fb-1"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission 2 →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
-            <div class="force-confirm-bar" id="force-confirm-1">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-1"></div>
       </div>
     </section>
 
@@ -117,26 +98,7 @@
           <button type="button" class="btn-primary" id="btn-m2-demo">✅ Simuler la validation de l'atelier</button>
         </div>
 
-        <div id="lock-box-2" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
-          <p class="lock-waiting-msg">Valide l'atelier ci-dessus pour débloquer la question !</p>
-          <div class="lock-q-area">
-            <div class="lock-question" id="lock-q-2"></div>
-            <div class="lock-options" id="lock-opts-2"></div>
-            <div class="lock-feedback" id="lock-fb-2"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Accéder à l'Épreuve Finale →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
-            <div class="force-confirm-bar" id="force-confirm-2">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-2"></div>
       </div>
     </section>
 
@@ -265,6 +227,7 @@
   <script src="../../shared/js/mission-core.js"></script>
   <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/mission-engine.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
