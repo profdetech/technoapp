@@ -22,7 +22,7 @@
             <button type="button" class="btn-secondary" id="btn-open-objectives">Objectifs</button>
           </div>
           <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
-            <span id="global-prog-text">0 % (0 / 6 missions)</span>
+            <span id="global-prog-text">0 % (0 / 7 missions)</span>
             <div class="global-progress-track"><div id="global-prog-fill" class="global-progress-fill"></div></div>
           </div>
         </div>
@@ -41,7 +41,7 @@
 
     <section id="mission-1" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 1 / 6</span><h2 class="mission-title">👥 Cartographier l'expérience utilisateur</h2></div>
+        <div class="mission-header"><span class="mission-badge">Mission 1 / 7</span><h2 class="mission-title">👥 Cartographier l'expérience utilisateur</h2></div>
         <div class="checklist-bar">
           <span id="m1-chk-action" class="check-item">☐ 3 acteurs placés</span>
           <span id="m1-chk-lock" class="check-item">☐ Cadenas 1 réussi</span>
@@ -49,114 +49,58 @@
         <div class="lesson-box">
           <strong>À retenir :</strong> un acteur est extérieur à la serre. Une ellipse représente un cas d'utilisation : un service rendu par la serre.
         </div>
-        <div class="actor-grid">
-          <div><h3>Acteurs externes</h3><button class="actor-choice" data-actor="eleve">Élève du club</button><button class="actor-choice" data-actor="prof">Professeur référent</button><button class="actor-choice" data-actor="agent">Agent d'entretien</button></div>
-          <div><h3>Éléments internes</h3><button class="actor-choice" data-actor="sonde">Sonde de température</button></div>
-          <div><h3>Cas d'utilisation</h3><button class="actor-choice" data-use="mesures">Consulter les mesures</button><button class="actor-choice" data-use="seuils">Régler les seuils</button><button class="actor-choice" data-use="ouvrir">Ouvrir manuellement</button><button class="actor-choice" data-use="eau">Remplir le réservoir</button></div>
-        </div>
-        <div class="ux-audit">
-          <label>ERR_04 sans explication : <select id="ux-error"><option value="">Choisir</option><option value="ok">Afficher « Réservoir vide — pompe arrêtée »</option><option value="bad">Réduire la taille du texte</option></select></label>
-          <label>Trappe inaccessible : <select id="ux-access"><option value="">Choisir</option><option value="ok">Abaisser la trappe à 1,10 m</option><option value="bad">Ajouter une notice plus longue</option></select></label>
-        </div>
-        <button type="button" class="btn-primary" id="btn-step1">Valider l'audit utilisateur</button>
-        <div id="step1-feedback" class="activity-feedback"></div>
+        <div id="step-1-cas-utilisation"></div>
         <div id="lock-box-1"></div>
       </div>
     </section>
 
     <section id="mission-2" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 2 / 6</span><h2 class="mission-title">📊 Comparer trois modèles</h2></div>
-        <div class="checklist-bar"><span id="m2-chk-action" class="check-item">☐ 15 critères évalués</span><span id="m2-chk-lock" class="check-item">☐ Cadenas 2 réussi</span></div>
-        <table class="model-table">
-          <thead><tr><th>Exigence</th><th>EcoSerre</th><th>SmartGrow</th><th>JardinKit</th></tr></thead>
-          <tbody>
-            <tr><td>Prix ≤ 950 €</td><td>890 €</td><td>1 190 €</td><td>640 €</td></tr>
-            <tr><td>Surface ≥ 4 m²</td><td>4,2 m²</td><td>6 m²</td><td>4,5 m²</td></tr>
-            <tr><td>Aération + arrosage</td><td>Oui</td><td>Oui</td><td>Non</td></tr>
-            <tr><td>Solaire + batterie</td><td>Oui</td><td>Oui</td><td>Oui</td></tr>
-            <tr><td>Réparabilité ≥ 7</td><td>À calculer</td><td>5,8</td><td>7,6</td></tr>
-          </tbody>
-        </table>
-        <div class="formula-box">
-          EcoSerre : 16 + 18 + 16 + 16 + 16 = <strong>82</strong> / 100<br />
-          <label>Indice sur 10 : <input id="repair-index" type="text" inputmode="decimal" placeholder="Ex. 8,2" /></label>
-        </div>
-        <fieldset class="choice-fieldset"><legend>Modèle retenu</legend>
-          <label><input type="radio" name="model-choice" value="eco" /> EcoSerre Compact S4</label>
-          <label><input type="radio" name="model-choice" value="smart" /> SmartGrow Pro X6</label>
-          <label><input type="radio" name="model-choice" value="jardin" /> JardinKit Essentiel 35</label>
-        </fieldset>
-        <button type="button" class="btn-primary" id="btn-step2">Valider mon choix</button>
-        <div id="step2-feedback" class="activity-feedback"></div>
+        <div class="checklist-bar"><span id="m2-chk-action" class="check-item">☐ Atelier comparatif validé</span><span id="m2-chk-lock" class="check-item">☐ Cadenas 2 réussi</span></div>
+        <div id="step-2-comparaison-modeles"></div>
         <div id="lock-box-2"></div>
       </div>
     </section>
 
     <section id="mission-3" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 3 / 6</span><h2 class="mission-title">⚡ Reconstituer la chaîne d'énergie</h2></div>
+        <div class="mission-header"><span class="mission-badge">Mission 3 / 7</span><h2 class="mission-title">⚡ Reconstituer la chaîne d'énergie</h2></div>
         <div class="checklist-bar"><span id="m3-chk-action" class="check-item">☐ 4 blocs ordonnés</span><span id="m3-chk-lock" class="check-item">☐ Cadenas 3 réussi</span></div>
-        <div class="chain-grid" id="energy-chain">
-          <div class="chain-card" data-step="alim"><b>ALIMENTER</b><select><option value="">Constituant ?</option><option value="ok">Panneau solaire + batterie</option><option value="bad">Sonde de température</option></select></div>
-          <div class="chain-arrow">→</div>
-          <div class="chain-card" data-step="dist"><b>DISTRIBUER</b><select><option value="">Constituant ?</option><option value="bad">Moteur</option><option value="ok">Double relais</option></select></div>
-          <div class="chain-arrow">→</div>
-          <div class="chain-card" data-step="conv"><b>CONVERTIR</b><select><option value="">Constituant ?</option><option value="bad">Afficheur LCD</option><option value="ok">Moteur CC</option></select></div>
-          <div class="chain-arrow">→</div>
-          <div class="chain-card" data-step="trans"><b>TRANSMETTRE</b><select><option value="">Constituant ?</option><option value="ok">Réducteur + vis sans fin</option><option value="bad">Microcontrôleur</option></select></div>
-        </div>
-        <button type="button" class="btn-primary" id="btn-step3">Tester la chaîne d'énergie</button>
-        <div id="step3-feedback" class="activity-feedback"></div>
+        <div id="step-3-chaine-energie"></div>
         <div id="lock-box-3"></div>
       </div>
     </section>
 
     <section id="mission-4" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 4 / 6</span><h2 class="mission-title">🧠 Caractériser la chaîne d'information</h2></div>
+        <div class="mission-header"><span class="mission-badge">Mission 4 / 7</span><h2 class="mission-title">🧠 Caractériser la chaîne d'information</h2></div>
         <div class="checklist-bar"><span id="m4-chk-action" class="check-item">☐ 3 scénarios testés</span><span id="m4-chk-lock" class="check-item">☐ Cadenas 4 réussi</span></div>
-        <div class="info-chain"><span>ACQUÉRIR</span><b>→</b><span>TRAITER</span><b>→</b><span>COMMUNIQUER</span></div>
-        <div class="sensor-controls">
-          <label>Température : <input id="greenhouse-temp" type="range" min="10" max="38" value="22" /><b id="temp-value">22 °C</b></label>
-          <label><input id="fdc-high" type="checkbox" /> Fin de course haute atteinte</label>
-          <label><input id="fdc-low" type="checkbox" checked /> Fin de course basse atteinte</label>
-        </div>
-        <div id="greenhouse-display" class="greenhouse-display">Maintien de l'état — zone neutre</div>
-        <div class="scenario-actions">
-          <button type="button" id="sc-open">Déclencher l'ouverture</button>
-          <button type="button" id="sc-stop">Atteindre la butée haute</button>
-          <button type="button" id="sc-alert">Déclencher l'alerte chaleur</button>
-        </div>
-        <button type="button" class="btn-primary" id="btn-step4">Valider les trois scénarios</button>
-        <div id="step4-feedback" class="activity-feedback"></div>
+        <div id="step-4-chaine-information"></div>
         <div id="lock-box-4"></div>
       </div>
     </section>
 
     <section id="mission-5" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 5 / 6</span><h2 class="mission-title">0 / 1 : Signaux et binaire</h2></div>
+        <div class="mission-header"><span class="mission-badge">Mission 5 / 7</span><h2 class="mission-title">0 / 1 : Signaux numériques</h2></div>
         <div class="checklist-bar"><span id="m5-chk-action" class="check-item">☐ Signaux classés</span><span id="m5-chk-lock" class="check-item">☐ Cadenas 5 réussi</span></div>
-        <div class="signal-grid">
-          <label>Fin de course : <select class="signal-choice"><option value="">Choisir</option><option value="logique">Logique</option><option value="analogique">Analogique</option><option value="numerique">Numérique</option></select></label>
-          <label>Tension CTN 0–5 V : <select class="signal-choice"><option value="">Choisir</option><option value="logique">Logique</option><option value="analogique">Analogique</option><option value="numerique">Numérique</option></select></label>
-          <label>Mesure CAN sur 8 bits : <select class="signal-choice"><option value="">Choisir</option><option value="logique">Logique</option><option value="analogique">Analogique</option><option value="numerique">Numérique</option></select></label>
-        </div>
-        <button type="button" class="btn-secondary" id="btn-256">Consulter la résolution 8 bits (256 paliers)</button>
-        <div class="byte-workshop">
-          <p><strong>Binaire → décimal :</strong> 00011011 = <input id="byte-decimal" type="number" min="0" max="255" /> °C</p>
-          <p><strong>Décimal → binaire :</strong> 74 % → <input id="byte-binary" maxlength="8" placeholder="8 bits" /></p>
-        </div>
-        <button type="button" class="btn-primary" id="btn-step5">Valider les signaux et l'octet</button>
-        <div id="step5-feedback" class="activity-feedback"></div>
+        <div id="step-5-signaux"></div>
         <div id="lock-box-5"></div>
       </div>
     </section>
 
     <section id="mission-6" class="mission-panel">
       <div class="card">
-        <div class="mission-header"><span class="mission-badge">Mission 6 / 6 — Épreuve finale</span><h2 class="mission-title">🏆 Quiz Final &amp; Bilan</h2></div>
+        <div class="mission-header"><span class="mission-badge">Mission 6 / 7</span><h2 class="mission-title">01011010 : Encoder et décoder un octet</h2></div>
+        <div class="checklist-bar"><span id="m6-chk-action" class="check-item">☐ 4 ateliers validés</span><span id="m6-chk-lock" class="check-item">☐ Cadenas 6 réussi</span></div>
+        <div id="step-6-binaire-8bits"></div>
+        <div id="lock-box-6"></div>
+      </div>
+    </section>
+
+    <section id="mission-7" class="mission-panel">
+      <div class="card">
+        <div class="mission-header"><span class="mission-badge">Mission 7 / 7 — Épreuve finale</span><h2 class="mission-title">🏆 Quiz Final &amp; Bilan</h2></div>
         <div id="quiz-active-area">
           <div style="display:flex;justify-content:space-between;font-weight:800;"><span id="q-prog-label">Question 1 / 12</span><span id="q-score-live">Score : 0 / 12</span></div>
           <div class="quiz-progress-track"><div id="q-prog-fill" class="quiz-progress-fill"></div></div>
@@ -197,6 +141,12 @@
   <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
   <script src="../../shared/js/mission-engine.js"></script>
+  <script src="./etape-1-cas-utilisation.js"></script>
+  <script src="./etape-2-comparaison-modeles.js"></script>
+  <script src="./etape-3-chaine-energie.js"></script>
+  <script src="./etape-4-chaine-information.js"></script>
+  <script src="./etape-5-signaux.js"></script>
+  <script src="./etape-6-binaire-8bits.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

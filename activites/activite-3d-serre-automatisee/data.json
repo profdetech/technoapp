@@ -24,19 +24,16 @@
     "3. Chaîne d'énergie",
     "4. Chaîne d'information",
     "5. Signaux & binaire",
-    "6. Quiz & Bilan"
+    "6. Octets 8 bits",
+    "7. Quiz & Bilan"
   ],
   "exampleId": "3D12",
   "logging": { "webappUrl": "", "skipProfMode": true },
   "cadenas": {
     "1": {
-      "type": "qcm",
-      "question": "Pourquoi la sonde de température ne figure-t-elle pas parmi les acteurs ?",
+      "type": "validation",
       "attente": "Place les acteurs, les cas d'utilisation et les associations, puis valide l'audit utilisateur.",
       "suivant": "Passer à la comparaison des modèles →",
-      "opts": ["Elle ne mesure que la température de nuit.", "C'est un composant interne à la serre.", "Elle n'est pas alimentée en électricité."],
-      "ans": 1,
-      "hint": "Un acteur est extérieur au système étudié.",
       "ok": "La sonde est bien un composant interne."
     },
     "2": {
@@ -78,6 +75,12 @@
       "ans": 0,
       "hint": "Additionne les poids 16 + 8 + 2 + 1.",
       "ok": "00011011 vaut 27."
+    },
+    "6": {
+      "type": "validation",
+      "attente": "Valide le registre d'état et les trois défis de conversion sur 8 bits.",
+      "suivant": "Accéder au quiz final →",
+      "ok": "Les ateliers sur 8 bits sont validés."
     }
   },
   "quiz": [
