@@ -58,7 +58,7 @@ const ProfMode = (() => {
     badge, trigger, input, error, modal, submit, cancel, expected, isActive, onActivate, onDeactivate,
     badgeArmedClass, triggerArmedClass, showTrigger = false, useTabIndex = false,
     hiddenModal = false, hiddenError = false, trimPassword = false,
-    keepArmedWhenActive = false
+    keepArmedWhenActive = false, armTimeoutMs = 5000
   }) {
     let armed = false;
     let timer = null;
@@ -120,9 +120,11 @@ const ProfMode = (() => {
       setArmed(true);
       if (showTrigger) trigger.style.display = "inline-block";
       clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (!keepArmedWhenActive || !isActive()) setArmed(false);
-      }, 5000);
+      if (armTimeoutMs !== null) {
+        timer = setTimeout(() => {
+          if (!keepArmedWhenActive || !isActive()) setArmed(false);
+        }, armTimeoutMs);
+      }
     };
     badge.addEventListener("click", arm);
     if (!badge.matches("button, a[href], input")) {

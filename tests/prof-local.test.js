@@ -150,7 +150,7 @@ test("l'ouverture attend l'adaptateur et la fermeture restaure le mode élève",
   assert.equal(children.length, 1);
 });
 
-function createManualAccess({ failToOpen = false } = {}) {
+function createManualAccess({ failToOpen = false, armTimeoutMs = 5000 } = {}) {
   function element() {
     const listeners = {};
     const classes = new Set();
@@ -174,6 +174,8 @@ function createManualAccess({ failToOpen = false } = {}) {
   const cancel = element();
   const error = element();
   const dialogs = [];
+  const timers = new Map();
+  let nextTimer = 0;
   const document = {
     activeElement: null,
     body: { appendChild(dialog) { dialogs.push(dialog); } },
@@ -205,18 +207,30 @@ function createManualAccess({ failToOpen = false } = {}) {
     window, document, URL, URLSearchParams, Event,
     console: { error() {} },
     localStorage: { getItem: () => null },
-    setTimeout: () => 1,
-    clearTimeout() {}
+    setTimeout: (callback, delay) => {
+      const id = ++nextTimer;
+      timers.set(id, { callback, delay });
+      return id;
+    },
+    clearTimeout: (id) => timers.delete(id)
   });
   let active = false;
   window.ProfMode.bind({ resume() {} });
   window.ProfMode.bindAccess({
     badge, trigger, input, modal, submit, cancel, error, expected: "exemple",
-    isActive: () => active, onActivate: () => { active = true; },
+    isActive: () => active, armTimeoutMs, onActivate: () => { active = true; },
     onDeactivate: () => { active = false; }
   });
   return {
-    dialogs, modal, error,
+    dialogs, modal, error, badge, trigger,
+    advanceFiveSeconds() {
+      for (const [id, timer] of timers) {
+        if (timer.delay <= 5000) {
+          timers.delete(id);
+          timer.callback();
+        }
+      }
+    },
     isActive: () => active,
     validate() {
       badge.click();
@@ -226,6 +240,20 @@ function createManualAccess({ failToOpen = false } = {}) {
     }
   };
 }
+
+test("l'accès du moteur commun reste utilisable après cinq secondes", () => {
+  const access = createManualAccess({ armTimeoutMs: null });
+  access.badge.click();
+  access.advanceFiveSeconds();
+  assert.equal(access.trigger.disabled, false);
+  access.trigger.click();
+  assert.equal(access.modal.classList.contains("open"), true);
+
+  const legacy = createManualAccess();
+  legacy.badge.click();
+  legacy.advanceFiveSeconds();
+  assert.equal(legacy.trigger.disabled, true);
+});
 
 test("une validation pendant la fermeture rouvre la démonstration", () => {
   const access = createManualAccess();

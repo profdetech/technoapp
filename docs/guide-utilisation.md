@@ -41,6 +41,8 @@ Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans 
 Pour conserver le format des journaux préexistants de 5A, 5C et 5D, `logging.format: "historique"` transmet le taux sous forme numérique et les cadenas forcés sans leur nombre. Pour 5C, `logging.page: "fichier"` conserve également le nom du fichier plutôt que l'adresse complète ; pour 5D, `logging.titre` conserve le titre historique du journal. Sans ces options, le moteur conserve son format habituel.
 
 ## Démonstration en mode professeur
+Pour les missions utilisant le moteur commun, cliquez sur le badge de classe en haut de la page, puis sur « Mpf » en bas de page et saisissez le mot de passe professeur. Le bouton reste activé jusqu'à l'ouverture du mode professeur, sans délai pour parcourir la page.
+
 Après activation du mode professeur, une démonstration isolée s'ouvre directement et débloque les cadenas. Sa barre permet de les débloquer à nouveau et de passer le quiz avec toutes les réponses fausses. Les cadenas ouverts par cette démonstration sont indiqués comme forcés dans son Code Bilan. Le quiz peut être recommencé avant ou après la génération du code.
 
 Aucune progression ni journal Google Sheets n'est enregistré depuis cette fenêtre. En la fermant, on quitte le mode professeur et retrouve la tentative élève en cours dans la page d'origine. Le code de démonstration est destiné à la présentation, pas au suivi d'un élève. Pour activer le mode professeur d'une activité issue du modèle, renseignez `profCode` dans son fichier `data.json`.

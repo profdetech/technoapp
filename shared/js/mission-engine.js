@@ -547,6 +547,7 @@ function initProfMode() {
     badge: badgeClasse, trigger: btnOpenProf, input: profInput, error: profErr, modal: profModal,
     submit: document.getElementById("btn-prof-ok"), cancel: document.getElementById("btn-prof-cancel"),
     expected: () => activityOptions.profCode ?? config.profCode, isActive: () => profMode, badgeArmedClass: "prof-armed", showTrigger: true,
+    armTimeoutMs: null,
     onActivate: () => { profMode = true; },
     onDeactivate: () => { profMode = false; }
   });
