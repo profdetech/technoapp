@@ -9,7 +9,9 @@
 Pour le processus complet et les vérifications, suivez le [workflow de création](../.agent/workflows/nouvelle-activite.md).
 
 ## Moteur commun de mission
-Le modèle et la mission 5B utilisent `shared/js/mission-engine.js`. Leurs fichiers `app.js` contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
+Le modèle et la mission 5B utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
+
+Dans la mission 5B, les simulateurs sont répartis dans les fichiers `etape-1-local-cloud.js` à `etape-4-choix-stockage.js`. `app.js` initialise ces quatre étapes ; les scripts sont chargés avant lui dans `index.html`.
 
 Dans `data.json`, renseignez les métadonnées et objectifs, puis `etapes` : une entrée par cadenas, suivie d'une entrée pour le quiz final. `cadenas` contient les clés consécutives `"1"` à `"8"` au maximum. Chaque cadenas QCM définit `question`, `attente`, `suivant`, `opts`, `ans` (indice commençant à zéro), `hint` et `ok`. Le quiz contient de 1 à 16 questions ; leurs champs sont `id` (entiers consécutifs de 0 à N−1), `topic`, `q`, `opts`, `ans` et `why`. Le moteur refuse une configuration incohérente et affiche une erreur de chargement.
 

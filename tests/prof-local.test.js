@@ -149,3 +149,104 @@ test("l'ouverture attend l'adaptateur et la fermeture restaure le mode élève",
   assert.equal(active, true);
   assert.equal(children.length, 1);
 });
+
+function createManualAccess({ failToOpen = false } = {}) {
+  function element() {
+    const listeners = {};
+    const classes = new Set();
+    return {
+      listeners, textContent: "", value: "", style: {}, dataset: {},
+      classList: {
+        toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); },
+        contains(name) { return classes.has(name); }
+      },
+      addEventListener(type, handler) { listeners[type] = handler; },
+      click() { listeners.click?.({ target: this }); },
+      matches() { return true; }, hasAttribute() { return false; },
+      setAttribute() {}, removeAttribute() {}, focus() {}, select() {}
+    };
+  }
+  const badge = element();
+  const trigger = element();
+  const input = element();
+  const modal = element();
+  const submit = element();
+  const cancel = element();
+  const error = element();
+  const dialogs = [];
+  const document = {
+    activeElement: null,
+    body: { appendChild(dialog) { dialogs.push(dialog); } },
+    dispatchEvent() {},
+    createElement() {
+      const dialog = element();
+      const parts = {
+        iframe: { contentWindow: {} },
+        ".prof-demo-status": element(),
+        "[data-demo-unlock]": element(),
+        "[data-demo-quiz]": element(),
+        "[data-demo-close]": element()
+      };
+      dialog.querySelector = (selector) => parts[selector];
+      dialog.showModal = () => {
+        if (failToOpen) throw new Error("Ouverture impossible");
+        dialog.open = true;
+      };
+      dialog.close = () => { dialog.open = false; };
+      dialog.remove = () => { dialogs.splice(dialogs.indexOf(dialog), 1); };
+      return dialog;
+    }
+  };
+  const window = {
+    location: { protocol: "https:", hostname: "example.test", search: "", href: "https://example.test/mission", origin: "https://example.test" },
+    addEventListener() {}, removeEventListener() {}
+  };
+  vm.runInNewContext(source, {
+    window, document, URL, URLSearchParams, Event,
+    console: { error() {} },
+    localStorage: { getItem: () => null },
+    setTimeout: () => 1,
+    clearTimeout() {}
+  });
+  let active = false;
+  window.ProfMode.bind({ resume() {} });
+  window.ProfMode.bindAccess({
+    badge, trigger, input, modal, submit, cancel, error, expected: "exemple",
+    isActive: () => active, onActivate: () => { active = true; },
+    onDeactivate: () => { active = false; }
+  });
+  return {
+    dialogs, modal, error,
+    isActive: () => active,
+    validate() {
+      badge.click();
+      trigger.click();
+      input.value = "exemple";
+      submit.click();
+    }
+  };
+}
+
+test("une validation pendant la fermeture rouvre la démonstration", () => {
+  const access = createManualAccess();
+  access.validate();
+  const previous = access.dialogs[0];
+  previous.querySelector("[data-demo-close]").click();
+  access.validate();
+  assert.equal(access.dialogs.length, 1);
+  previous.listeners.close();
+  assert.equal(access.dialogs.length, 1);
+  assert.notEqual(access.dialogs[0], previous);
+  assert.equal(access.dialogs[0].open, true);
+  assert.equal(access.isActive(), true);
+});
+
+test("une erreur d'ouverture est affichée sans activer le mode professeur", () => {
+  const access = createManualAccess({ failToOpen: true });
+  access.validate();
+  assert.equal(access.dialogs.length, 0);
+  assert.equal(access.isActive(), false);
+  assert.equal(access.modal.classList.contains("open"), true);
+  assert.equal(access.error.classList.contains("show"), true);
+  assert.match(access.error.textContent, /Impossible d'ouvrir la démonstration/);
+});

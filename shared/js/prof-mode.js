@@ -6,6 +6,7 @@ const ProfMode = (() => {
   let access = null;
   let pendingDemo = false;
   let dialog = null;
+  let reopenAfterClose = false;
 
   function isLocalHost() {
     return ["http:", "https:"].includes(window.location.protocol) &&
@@ -41,7 +42,11 @@ const ProfMode = (() => {
   }
 
   function requestDemo() {
-    if (demo || dialog) return;
+    if (demo) return;
+    if (dialog) {
+      if (!dialog.open) reopenAfterClose = true;
+      return;
+    }
     if (!adapter) {
       pendingDemo = true;
       return;
@@ -73,9 +78,18 @@ const ProfMode = (() => {
     const close = () => setModal(false);
     const activate = () => {
       onActivate();
-      requestDemo();
+      try {
+        requestDemo();
+      } catch (openError) {
+        onDeactivate();
+        console.error("Impossible d'ouvrir la démonstration professeur :", openError);
+        error.textContent = "Impossible d'ouvrir la démonstration. Recharge la page et réessaie.";
+        setError(true);
+        setModal(true);
+      }
     };
     access = {
+      activate,
       deactivate: () => {
         setArmed(false);
         onDeactivate();
@@ -223,6 +237,8 @@ const ProfMode = (() => {
     quiz.addEventListener("click", () => run("quiz"));
     close.addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
+      const reopen = reopenAfterClose;
+      reopenAfterClose = false;
       window.removeEventListener("message", onMessage);
       clearTimeout(loadingTimeout);
       dialog.remove();
@@ -232,13 +248,22 @@ const ProfMode = (() => {
       document.dispatchEvent(new Event("prof-demo-closed"));
       if (previousFocus?.isConnected && previousFocus.getClientRects().length) previousFocus.focus();
       else access.focus();
+      if (reopen) access.activate();
     }, { once: true });
 
     const url = new URL(window.location.href);
     url.searchParams.set("prof-demo", "1");
     url.hash = "";
     frame.src = url.href;
-    dialog.showModal();
+    try {
+      dialog.showModal();
+    } catch (error) {
+      window.removeEventListener("message", onMessage);
+      clearTimeout(loadingTimeout);
+      dialog.remove();
+      dialog = null;
+      throw error;
+    }
     close.focus();
   }
 
