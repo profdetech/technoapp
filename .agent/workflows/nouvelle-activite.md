@@ -26,6 +26,7 @@
    - Ne pas ajouter de dépendance CDN obligatoire ni de clé ou secret dans le code client. Le journal Google Sheets est optionnel; le mode enseignant du modèle n'est pas configuré par défaut.
 5. **Mettre à jour `catalog.json`** :
    - Ajouter une entrée pointant vers `./activites/activite-XX-<slug>/index.html`.
+   - Renseigner `"statut": "beta"` pour afficher le badge « Bêta », ou `"statut": "stable"` pour le masquer. Un statut absent ou inconnu est traité comme bêta ; une valeur inconnue produit un avertissement dans la console.
 6. **Vérifier** :
    - Vérifier que les chemins relatifs vers `shared/` fonctionnent après le déploiement GitHub Pages.
    - Valider la syntaxe JSON de `data.json` et vérifier la cohérence entre le nombre d'étapes, les cadenas et les questions.

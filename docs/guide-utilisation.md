@@ -6,6 +6,8 @@
 3. Adaptez `index.html`, `style.css` et `app.js` pour le contenu et les simulateurs propres à l'activité. Réutilisez les scripts partagés déjà référencés par le modèle.
 4. Ajoutez l'activité dans `catalog.json` à la racine du projet.
 
+Dans le catalogue, renseignez `"statut": "beta"` pour afficher le badge « Bêta » sur la vignette, ou `"statut": "stable"` pour ne pas l'afficher. Un statut absent ou inconnu est traité comme bêta ; une valeur inconnue produit aussi un avertissement dans la console du navigateur.
+
 Pour le processus complet et les vérifications, suivez le [workflow de création](../.agent/workflows/nouvelle-activite.md).
 
 ## Moteur commun de mission

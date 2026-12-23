@@ -4,6 +4,7 @@
   "activites": [
     {
       "id": "activite-4a-capteurs-logiques",
+      "statut": "beta",
       "code": "4A",
       "type": "🔐 Mission",
       "icone": "⚡",
@@ -16,6 +17,7 @@
     },
     {
       "id": "activite-5a-stockage-numerique",
+      "statut": "beta",
       "code": "5A",
       "type": "🔐 Mission",
       "icone": "💾",
@@ -28,6 +30,7 @@
     },
     {
       "id": "activite-5b-local-cloud-sobriete",
+      "statut": "beta",
       "code": "5B",
       "type": "🔐 Mission",
       "icone": "☁️",
@@ -40,6 +43,7 @@
     },
     {
       "id": "activite-5c-poids-fichiers",
+      "statut": "beta",
       "code": "5C",
       "type": "🔐 Mission",
       "icone": "📷",
@@ -52,6 +56,7 @@
     },
     {
       "id": "activite-5d-sauvegarde-securite",
+      "statut": "beta",
       "code": "5D",
       "type": "🔐 Mission",
       "icone": "🛡️",
@@ -64,6 +69,7 @@
     },
     {
       "id": "activite-5e-cybersecurite",
+      "statut": "beta",
       "code": "5E",
       "type": "🔐 Mission",
       "icone": "🔐",
@@ -76,6 +82,7 @@
     },
     {
       "id": "activite-5f-techno-lanta",
+      "statut": "beta",
       "code": "5F",
       "type": "🔐 Mission",
       "icone": "🏝️",
@@ -88,6 +95,7 @@
     },
     {
       "id": "activite-5g-binaire-reseaux",
+      "statut": "beta",
       "code": "5G",
       "type": "🔐 Mission",
       "icone": "🌐",
@@ -100,6 +108,7 @@
     },
     {
       "id": "activite-3a-impression-3d",
+      "statut": "beta",
       "code": "3A",
       "type": "🔐 Mission",
       "icone": "🖨️",
@@ -112,6 +121,7 @@
     },
     {
       "id": "activite-3b-robot-hockeyeur",
+      "statut": "beta",
       "code": "3B",
       "type": "🔐 Mission",
       "icone": "🏒",
@@ -124,6 +134,7 @@
     },
     {
       "id": "activite-3c-chaines-maqueen",
+      "statut": "beta",
       "code": "3C",
       "type": "🔐 Mission",
       "icone": "🤖",
@@ -136,6 +147,7 @@
     },
     {
       "id": "activite-3d-serre-automatisee",
+      "statut": "beta",
       "code": "3D",
       "type": "🔐 Mission",
       "icone": "🌿",

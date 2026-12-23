@@ -43,6 +43,13 @@ function getTypeInfo(act) {
     : { label: "📘 Activité", isActivity: true };
 }
 
+function isBeta(act) {
+  if (act.statut === undefined || act.statut === "beta") return true;
+  if (act.statut === "stable") return false;
+  console.warn("Statut d'activité inconnu :", act.id, act.statut);
+  return true;
+}
+
 function getBannerUrl(act) {
   if (act.banner) return act.banner;
   return `./activites/${act.id}/banner.gif`;
@@ -172,6 +179,7 @@ function renderActivities(items) {
             <div class="floating-badges">
               <div class="floating-badges-left">
                 <span class="media-badge badge-level">${UI.escapeHtml(levelShort)}</span>
+                ${isBeta(act) ? '<span class="media-badge badge-beta">Bêta</span>' : ""}
               </div>
               <span class="media-badge badge-type ${typeInfo.isActivity ? "is-activity" : ""}">${UI.escapeHtml(typeInfo.label)}</span>
             </div>
