@@ -32,12 +32,6 @@ function getAccentKey(act) {
   return "default";
 }
 
-function getMissionCode(act) {
-  if (act.code) return act.code;
-  const m = String(act.id || "").match(/activite-(\d+[a-z]?)/i);
-  return m ? m[1].toUpperCase() : "";
-}
-
 function getTypeInfo(act) {
   if (act.type) {
     const isAct = /activit|d[eé]couverte/i.test(act.type);
@@ -155,16 +149,11 @@ function renderActivities(items) {
         ? `<span class="card-status-float">✅ Terminé (${progress.score}/${progress.total})</span>`
         : "";
 
-      const code = getMissionCode(act);
       const levelShort = getLevelShort(act);
       const accent = getAccentKey(act);
       const typeInfo = getTypeInfo(act);
       const icon = act.icone || (typeInfo.isActivity ? "📘" : "🚀");
       const bannerUrl = getBannerUrl(act);
-
-      const codeBadge = code && !["4A", "5A", "5B"].includes(code.toUpperCase())
-        ? `<span class="media-badge badge-code">${UI.escapeHtml(code)}</span>`
-        : "";
 
       return `
         <article class="activity-card">
@@ -182,7 +171,6 @@ function renderActivities(items) {
             <div class="media-scrim" aria-hidden="true"></div>
             <div class="floating-badges">
               <div class="floating-badges-left">
-                ${codeBadge}
                 <span class="media-badge badge-level">${UI.escapeHtml(levelShort)}</span>
               </div>
               <span class="media-badge badge-type ${typeInfo.isActivity ? "is-activity" : ""}">${UI.escapeHtml(typeInfo.label)}</span>
