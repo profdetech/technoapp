@@ -11,8 +11,8 @@ vm.runInContext(`${source}\nthis.engine = MissionEngine;`, context);
 const { validateConfig } = context.engine;
 const loadConfig = (activity) => JSON.parse(fs.readFileSync(path.join(root, "activites", activity, "data.json"), "utf8"));
 
-test("les configurations de 5A, 5B et du modèle respectent le contrat commun", () => {
-  for (const activity of ["activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "_template-mission"]) {
+test("les configurations de 4A, 5A, 5B et du modèle respectent le contrat commun", () => {
+  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "_template-mission"]) {
     assert.doesNotThrow(() => validateConfig(loadConfig(activity)));
   }
 });

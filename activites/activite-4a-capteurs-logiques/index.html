@@ -30,8 +30,8 @@
         </div>
       </div>
 
-      <h1 class="hero-title">Mission micro:bit : Les Capteurs Logiques</h1>
-      <p class="hero-subtitle">Manipule les simulateurs et ouvre chaque cadenas pour maîtriser les capteurs Tout ou Rien (TOR).</p>
+      <h1 class="hero-title" id="hero-title">Mission micro:bit : Les Capteurs Logiques</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Manipule les simulateurs et ouvre chaque cadenas pour maîtriser les capteurs Tout ou Rien (TOR).</p>
 
       <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 5 missions" style="display:none;"></nav>
       <div id="lock-toast" class="lock-toast" role="alert">🔒 Valide la mission précédente pour ouvrir ce cadenas !</div>
@@ -100,26 +100,7 @@
           </div>
         </div>
 
-        <div id="lock-box-1" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 1</div>
-          <p class="lock-waiting-msg">Fais basculer le bouton de l'oscilloscope au moins 4 fois pour débloquer la question !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Quels sont les deux seuls états que peut envoyer un capteur logique (TOR) à une carte micro:bit ?</div>
-            <div class="lock-options" id="lock-opts-1"></div>
-            <div class="lock-feedback" id="lock-fb-1"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission 2 →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
-            <div class="force-confirm-bar" id="force-confirm-1">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(1)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(1)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-1"></div>
       </div>
     </section>
 
@@ -142,26 +123,7 @@
 
         <div id="sensors-grid" class="sensors-grid"></div>
 
-        <div id="lock-box-2" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 2</div>
-          <p class="lock-waiting-msg">Teste au moins 4 capteurs différents ci-dessus pour débloquer l'énigme !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Mini-énigme : Pour une alarme de fenêtre qui doit détecter l'ouverture SANS aucun contact mécanique entre le battant et le cadre, quel capteur logique choisir ?</div>
-            <div class="lock-options" id="lock-opts-2"></div>
-            <div class="lock-feedback" id="lock-fb-2"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission 3 →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
-            <div class="force-confirm-bar" id="force-confirm-2">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(2)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(2)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-2"></div>
       </div>
     </section>
 
@@ -257,26 +219,7 @@
           <div id="wiring-feedback" class="wiring-feedback" role="alert"></div>
         </div>
 
-        <div id="lock-box-3" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 3</div>
-          <p class="lock-waiting-msg">Réussis le câblage du capteur PIR sur la carte micro:bit pour débloquer la question !</p>
-          <div class="lock-q-area">
-            <div class="lock-question">Sur quelles broches de la carte micro:bit peut-on brancher le fil Signal (SIG) d'un capteur logique ?</div>
-            <div class="lock-options" id="lock-opts-3"></div>
-            <div class="lock-feedback" id="lock-fb-3"></div>
-            <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission 4 →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
-            <div class="force-confirm-bar" id="force-confirm-3">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(3)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(3)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-3"></div>
       </div>
     </section>
 
@@ -398,24 +341,7 @@
           </div>
         </div>
 
-        <div id="lock-box-4" class="lock-challenge-box">
-          <div class="lock-challenge-header">🔐 Défi Cadenas 4</div>
-          <p class="lock-waiting-msg" id="m4-lock-msg">Configure le programme correctement (P0 = 1 ET P1 = 1 ➔ Alarme) et teste les 4 combinaisons de capteurs (0/0, 0/1, 1/0, 1/1) pour ouvrir le cadenas !</p>
-          <div class="lock-q-area">
-            <div class="lock-feedback show ok" id="lock-fb-4">🔓 Bravo ! Ton programme d'alarme fonctionne parfaitement et tu as vérifié les 4 cas de la table de vérité !</div>
-            <button type="button" class="btn-next-mission show" id="btn-next-4" onclick="goToMission(5)">Accéder à l'Épreuve Finale (Mission 5) →</button>
-          </div>
-          <div class="force-lock-wrap">
-            <button type="button" class="btn-force-lock" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
-            <div class="force-confirm-bar" id="force-confirm-4">
-              <span>⚠️ Tu pourras continuer, mais ce cadenas sera signalé comme forcé dans ton Code Bilan.</span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.82rem;" onclick="cancelForceLock(4)">Annuler</button>
-                <button type="button" class="btn-primary" style="padding:5px 10px; font-size:0.82rem; background:#ea580c;" onclick="confirmForceLock(4)">Forcer et continuer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="lock-box-4"></div>
       </div>
     </section>
 
@@ -446,7 +372,7 @@
 
         <div id="quiz-bilan" class="bilan-box">
           <div class="bilan-header">
-            <h2 style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Capteurs Logiques &amp; micro:bit (4ème)</h2>
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Capteurs Logiques &amp; micro:bit (4ème)</h2>
             <div id="bilan-score" class="bilan-score">0 / 8 (0 %)</div>
             <div id="bilan-level" class="bilan-level"></div>
           </div>
@@ -512,10 +438,10 @@
 
   <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
     <div class="modal-card objectives-modal-card">
-      <span class="mission-badge" style="margin-bottom:8px;">Mission micro:bit • 4ème</span>
+      <span class="mission-badge" id="objectives-modal-badge" style="margin-bottom:8px;">Mission micro:bit • 4ème</span>
       <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
       <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de cette mission, tu sauras :</p>
-      <ul class="objectives-modal-list">
+      <ul class="objectives-modal-list" id="objectives-modal-list">
         <li><span>✅</span><span>Distinguer un signal logique (0/1) d'un signal analogique</span></li>
         <li><span>✅</span><span>Choisir le bon capteur logique pour un besoin</span></li>
         <li><span>✅</span><span>Câbler un capteur (GND, 3V, SIG) sur la micro:bit</span></li>
@@ -547,6 +473,11 @@
   <script src="../../shared/js/mission-core.js"></script>
   <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/mission-engine.js"></script>
+  <script src="./etape-1-signal-tor.js"></script>
+  <script src="./etape-2-capteurs.js"></script>
+  <script src="./etape-3-cablage.js"></script>
+  <script src="./etape-4-programmation.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

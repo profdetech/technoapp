@@ -9,9 +9,9 @@
 Pour le processus complet et les vérifications, suivez le [workflow de création](../.agent/workflows/nouvelle-activite.md).
 
 ## Moteur commun de mission
-Le modèle et les missions 5A et 5B utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
+Le modèle et les missions 4A, 5A et 5B utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
 
-Dans les missions 5A et 5B, les simulateurs sont répartis dans des fichiers `etape-*.js`, un par étape. `app.js` les initialise ; les scripts sont chargés avant lui dans `index.html`.
+Dans les missions 4A, 5A et 5B, les simulateurs sont répartis dans des fichiers `etape-*.js`, un par étape. `app.js` les initialise ; les scripts sont chargés avant lui dans `index.html`.
 
 Dans `data.json`, renseignez les métadonnées et objectifs, puis `etapes` : une entrée par cadenas, suivie d'une entrée pour le quiz final. `cadenas` contient les clés consécutives `"1"` à `"8"` au maximum. Chaque cadenas QCM définit `question`, `attente`, `suivant`, `opts`, `ans` (indice commençant à zéro), `hint` et `ok`. Le quiz contient de 1 à 16 questions ; leurs champs sont `id` (entiers consécutifs de 0 à N−1), `topic`, `q`, `opts`, `ans` et `why`. Le moteur refuse une configuration incohérente et affiche une erreur de chargement.
 
@@ -28,7 +28,7 @@ Dans le modèle et les missions qui utilisent `shared/js/student-id.js`, l'exemp
 
 L'identifiant `PROF` est réservé aux démonstrations et ne peut pas être utilisé pour démarrer une mission élève, quelle que soit la casse. Les anciennes progressions locales et lignes Google Sheets associées à cet identifiant ne sont pas modifiées, mais il n'est plus possible de reprendre une mission élève avec `PROF`.
 
-Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails dépend de la mission. Avec le moteur commun, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé ; un quiz interrompu avant la génération du code doit être recommencé. Les anciens scores 5A restent visibles jusqu'au nouveau bilan, mais ne permettent pas de reprendre le parcours, faute d'identifiant et de détail des cadenas.
+Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails dépend de la mission. Avec le moteur commun, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé ; un quiz interrompu avant la génération du code doit être recommencé. Les anciens scores 4A et 5A restent visibles jusqu'au nouveau bilan, mais ne permettent pas de reprendre le parcours, faute d'identifiant et de détail des cadenas.
 
 Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans le modèle. Le mode enseignant du modèle nécessite une configuration spécifique.
 

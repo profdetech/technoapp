@@ -12,5 +12,163 @@
     "Choisir le bon capteur logique pour un besoin",
     "Câbler un capteur (GND, 3V, SIG) sur la micro:bit",
     "Programmer une condition SI... ALORS avec ET / OU"
-  ]
+  ],
+  "badgeClasse": "🔌 Technologie • 4ème • Cycle 4",
+  "badgeModal": "Mission micro:bit • 4ème",
+  "sousTitre": "Manipule les simulateurs et ouvre chaque cadenas pour maîtriser les capteurs Tout ou Rien (TOR).",
+  "bilanTitre": "🎓 Bilan Final — Capteurs Logiques & micro:bit (4ème)",
+  "etapes": [
+    "1. Signal TOR",
+    "2. 5 Capteurs",
+    "3. Câblage",
+    "4. Programme",
+    "5. Quiz Final"
+  ],
+  "cadenas": {
+    "1": {
+      "question": "Quels sont les deux seuls états que peut envoyer un capteur logique (TOR) à une carte micro:bit ?",
+      "attente": "Fais basculer le bouton de l'oscilloscope au moins 4 fois pour débloquer la question !",
+      "suivant": "Passer à la Mission 2 →",
+      "opts": [
+        "0 V (État 0) ou 3,3 V (État 1)",
+        "De 0 V à 100 V progressivement",
+        "Uniquement 12 V"
+      ],
+      "ans": 0,
+      "hint": "Regarde l'affichage de l'oscilloscope : le signal passe uniquement entre 0 V (0) et 3,3 V (1).",
+      "ok": "Exact ! Un capteur logique (TOR) envoie soit 0 V (0), soit 3,3 V (1)."
+    },
+    "2": {
+      "question": "Mini-énigme : Pour une alarme de fenêtre qui doit détecter l'ouverture SANS aucun contact mécanique entre le battant et le cadre, quel capteur logique choisir ?",
+      "attente": "Teste au moins 4 capteurs différents ci-dessus pour débloquer l'énigme !",
+      "suivant": "Passer à la Mission 3 →",
+      "opts": [
+        "Bouton-poussoir fin de course",
+        "Capteur ILS (magnétique avec aimant)",
+        "Capteur suiveur de ligne"
+      ],
+      "ans": 1,
+      "hint": "Relis la carte du capteur qui fonctionne grâce à un aimant sans contact mécanique !",
+      "ok": "Bravo ! Le capteur ILS détecte la présence d'un aimant à distance, idéal pour une fenêtre."
+    },
+    "3": {
+      "question": "Sur quelles broches de la carte micro:bit peut-on brancher le fil Signal (SIG) d'un capteur logique ?",
+      "attente": "Réussis le câblage du capteur PIR sur la carte micro:bit pour débloquer la question !",
+      "suivant": "Passer à la Mission 4 →",
+      "opts": [
+        "Uniquement sur 3V et GND",
+        "Sur une broche d'entrée/sortie : P0, P1 ou P2",
+        "Sur le bouton A"
+      ],
+      "ans": 1,
+      "hint": "Regarde la légende des 3 fils : 3V et GND servent à alimenter, le signal va sur P0, P1 ou P2.",
+      "ok": "Parfait ! Le fil SIG (signal) se branche toujours sur P0, P1 ou P2."
+    },
+    "4": {
+      "type": "validation",
+      "attente": "Configure le programme correctement (P0 = 1 ET P1 = 1 ➔ Alarme) et teste les 4 combinaisons de capteurs (0/0, 0/1, 1/0, 1/1) pour ouvrir le cadenas !",
+      "suivant": "Accéder à l'Épreuve Finale (Mission 5) →",
+      "ok": "Bravo ! Ton programme d'alarme fonctionne parfaitement et tu as vérifié les 4 cas de la table de vérité !"
+    }
+  },
+  "quiz": [
+    {
+      "id": 0,
+      "topic": "Q1. Les 2 états d'un signal logique (TOR)",
+      "q": "Un capteur logique (Tout ou Rien) branché sur une micro:bit peut envoyer :",
+      "opts": [
+        "Seulement 0 (0 V) ou 1 (3,3 V)",
+        "N'importe quelle valeur entre 0 et 1000",
+        "Uniquement du texte"
+      ],
+      "ans": 0,
+      "why": "Un signal logique (TOR) ne possède que 2 états : BAS (0 / 0 V) ou HAUT (1 / 3,3 V)."
+    },
+    {
+      "id": 1,
+      "topic": "Q2. Différence capteur logique vs analogique",
+      "q": "Vrai ou Faux : Un capteur de température qui mesure 19,4 °C puis 20,8 °C est un capteur logique.",
+      "opts": [
+        "Vrai",
+        "Faux"
+      ],
+      "ans": 1,
+      "why": "Faux ! La température varie progressivement : c'est un capteur analogique."
+    },
+    {
+      "id": 2,
+      "topic": "Q3. Choix du capteur ILS magnétique",
+      "q": "Quel capteur logique utilise un aimant pour détecter l'ouverture d'une fenêtre sans contact ?",
+      "opts": [
+        "Un capteur ILS (Interrupteur à Lame Souple)",
+        "Un capteur suiveur de ligne",
+        "Un bouton-poussoir"
+      ],
+      "ans": 0,
+      "why": "Le capteur ILS se ferme lorsqu'un aimant s'approche, sans aucun contact mécanique."
+    },
+    {
+      "id": 3,
+      "topic": "Q4. Rôle du capteur PIR",
+      "q": "À quoi sert un capteur PIR (infrarouge passif) ?",
+      "opts": [
+        "À suivre une ligne noire au sol",
+        "À détecter un mouvement ou une présence humaine",
+        "À mesurer le poids d'un objet"
+      ],
+      "ans": 1,
+      "why": "Le capteur PIR détecte les variations de chaleur infrarouge liées au passage d'une personne."
+    },
+    {
+      "id": 4,
+      "topic": "Q5. Rôle du capteur suiveur de ligne",
+      "q": "Quel capteur équipe un robot qui doit rester sur une piste noire tracée sur un sol blanc ?",
+      "opts": [
+        "Un capteur ILS",
+        "Un capteur suiveur de ligne IR",
+        "Un capteur PIR"
+      ],
+      "ans": 1,
+      "why": "Le suiveur de ligne infrarouge distingue la réflexion différente entre le blanc (réfléchit) et le noir (absorbe)."
+    },
+    {
+      "id": 5,
+      "topic": "Q6. Câblage d'un capteur sur micro:bit",
+      "q": "Sur la carte micro:bit, à quoi servent les broches 3V et GND ?",
+      "opts": [
+        "À alimenter le capteur en électricité (+3,3 V et 0 V)",
+        "À afficher des images sur les LEDs",
+        "À connecter le Bluetooth"
+      ],
+      "ans": 0,
+      "why": "3V (rouge) et GND (noir) alimentent le capteur. Le fil Signal (SIG) va sur P0, P1 ou P2."
+    },
+    {
+      "id": 6,
+      "topic": "Q7. Opérateur logique ET",
+      "q": "Avec la condition « si (P0 = 1) ET (P1 = 1) », l'action se déclenche si :",
+      "opts": [
+        "P0 vaut 1 et P1 vaut 0",
+        "P0 vaut 1 et P1 vaut 1 en même temps",
+        "Les deux valent 0"
+      ],
+      "ans": 1,
+      "why": "Avec l'opérateur ET, les deux conditions doivent obligatoirement être vraies en même temps."
+    },
+    {
+      "id": 7,
+      "topic": "Q8. Opérateur logique OU",
+      "q": "Avec la condition « si (P0 = 1) OU (P1 = 1) », l'action se déclenche-t-elle si P0 = 0 et P1 = 1 ?",
+      "opts": [
+        "Oui, car au moins une des deux conditions est vraie",
+        "Non, car P0 vaut 0"
+      ],
+      "ans": 0,
+      "why": "Avec l'opérateur OU, il suffit qu'une seule des deux conditions soit vraie pour déclencher l'action."
+    }
+  ],
+  "logging": {
+    "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
+    "skipProfMode": true
+  }
 }
