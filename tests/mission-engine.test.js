@@ -12,7 +12,7 @@ const { validateConfig } = context.engine;
 const loadConfig = (activity) => JSON.parse(fs.readFileSync(path.join(root, "activites", activity, "data.json"), "utf8"));
 
 test("les configurations des missions migrées et du modèle respectent le contrat commun", () => {
-  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "activite-5c-poids-fichiers", "_template-mission"]) {
+  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "activite-5c-poids-fichiers", "activite-5d-sauvegarde-securite", "_template-mission"]) {
     assert.doesNotThrow(() => validateConfig(loadConfig(activity)));
   }
 });
@@ -193,6 +193,9 @@ test("l'option de journalisation par fichier ne modifie pas les autres missions"
   vm.runInContext(instrumented, scope);
   scope.window.testLog({ page: "fichier" });
   assert.equal(sent.payload.page, "index.html");
-  scope.window.testLog({});
+  scope.window.testLog({ titre: "Titre historique" });
+  assert.equal(sent.title, "Titre historique");
   assert.equal(Object.hasOwn(sent.payload, "page"), false);
+  scope.window.testLog({});
+  assert.equal(sent.title, "Mission");
 });

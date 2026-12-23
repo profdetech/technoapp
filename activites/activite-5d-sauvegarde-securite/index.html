@@ -23,9 +23,9 @@
         </button>
 
         <!-- Masqués tant que la mission n'a pas démarré -->
-        <div id="session-status-group" class="session-status-group">
-          <div class="student-id-pill" id="header-id-pill">👤 ID : XXXX</div>
-          <div class="global-progress-pill">
+        <div id="session-status-group" class="session-status-group visible">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">👤 ID : <span id="header-student-id">----</span></div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
             <span id="global-prog-text">0 % (0 / 6 missions)</span>
             <div class="global-progress-track">
               <div id="global-prog-fill" class="global-progress-fill"></div>
@@ -34,11 +34,11 @@
         </div>
       </div>
 
-      <h1 class="hero-title">Mission 5D : Sauvegarde &amp; Sécurité — « Mission Anti-Catastrophe »</h1>
-      <p class="hero-subtitle">Ne perds plus jamais tes exposés ! Distingue PC, clé USB et ENT, maîtrise copier/déplacer/sauvegarder et teste ta stratégie face aux pannes et incidents.</p>
+      <h1 class="hero-title" id="hero-title">Mission 5D : Sauvegarde &amp; Sécurité — « Mission Anti-Catastrophe »</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Ne perds plus jamais tes exposés ! Distingue PC, clé USB et ENT, maîtrise copier/déplacer/sauvegarder et teste ta stratégie face aux pannes et incidents.</p>
 
       <!-- Barre de progression par étapes (Stepper : 6 boutons cliquables) -->
-      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 6 étapes"></nav>
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 6 étapes" style="display:none;"></nav>
       <div id="lock-toast" class="lock-toast" role="alert">🔒 Termine la mission précédente pour débloquer cette étape !</div>
     </div>
   </header>
@@ -48,44 +48,18 @@
     <!-- =====================================================================
          2. ÉCRAN D'IDENTIFICATION OBLIGATOIRE (#start-gate)
          ===================================================================== -->
-    <section id="start-gate" class="login-card" aria-labelledby="login-heading">
-      <span class="login-badge">🔐 Identification obligatoire — Mission 5D</span>
-      <h2 class="login-title" id="login-heading">Saisis ton identifiant élève</h2>
-      <p class="login-desc">
-        Entre ton code élève de <strong>4 caractères exacts</strong> (lettres majuscules <strong>A–Z</strong> sans accent et chiffres <strong>0–9</strong> uniquement, sans espace, par exemple <code>5D12</code> ou <code>L2D8</code>).
-      </p>
-
-      <div class="login-input-wrap">
-        <input
-          type="text"
-          id="login-id-input"
-          class="login-id-input"
-          maxlength="4"
-          placeholder="5D12"
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Identifiant élève de 4 caractères"
-          aria-describedby="login-counter login-error"
-        >
-        <div id="login-counter" class="login-counter">0 / 4 caractères</div>
-      </div>
-
-      <div id="login-error" class="login-error" role="alert"></div>
-
-      <button type="button" id="btn-start-mission" class="btn-start-mission" disabled>
-        🚀 Commencer la mission
-      </button>
+    <section id="start-gate" class="mission-panel active" aria-labelledby="login-heading" data-example="5D12">
+      <noscript>Active JavaScript pour démarrer la mission.</noscript>
     </section>
 
     <!-- =====================================================================
          ESPACE DES 6 ÉTAPES (MISSIONS 1 À 5 + ÉTAPE 6 QUIZ FINAL)
          ===================================================================== -->
-    <div id="missions-workspace">
 
       <!-- ===================================================================
            MISSION 1 / 6 : OÙ EST ENREGISTRÉ MON FICHIER ? (PC, CLÉ USB, ENT)
            =================================================================== -->
-      <section id="mission-1" class="mission-panel active">
+      <section id="mission-1" class="mission-panel">
         <div class="card">
           <div class="mission-header">
             <div>
@@ -128,28 +102,7 @@
           </div>
 
           <!-- Boîte Défi Cadenas 1 -->
-          <div id="lock-box-1" class="lock-challenge-box">
-            <div class="lock-challenge-header">
-              <span>🔐 Défi Cadenas 1</span>
-            </div>
-            <p class="lock-waiting-msg">Explore les 4 emplacements et résous les 3 enquêtes pour débloquer le cadenas !</p>
-            <div class="lock-q-area">
-              <div class="lock-question">En salle de technologie, tu enregistres ton exposé uniquement dans le dossier « Documents » du PC n°8 (disque local). Le soir chez toi, pourras-tu l'ouvrir depuis ton ordinateur personnel ?</div>
-              <div class="lock-options" id="lock-opts-1"></div>
-              <div class="lock-feedback" id="lock-fb-1"></div>
-              <button type="button" class="btn-next-mission" id="btn-next-1" onclick="goToMission(2)">Passer à la Mission suivante →</button>
-            </div>
-            <div class="force-lock-zone" id="force-zone-1">
-              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(1, true)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
-              <div class="force-confirm-bar" id="force-confirm-1">
-                <span>⚠️ Attention : le forçage du Cadenas 1 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-                <div class="force-confirm-actions">
-                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(1)">Confirmer le forçage</button>
-                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(1, false)">Annuler</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="lock-box-1"></div>
         </div>
       </section>
 
@@ -210,28 +163,7 @@
           </div>
 
           <!-- Boîte Défi Cadenas 2 -->
-          <div id="lock-box-2" class="lock-challenge-box">
-            <div class="lock-challenge-header">
-              <span>🔐 Défi Cadenas 2</span>
-            </div>
-            <p class="lock-waiting-msg">Teste les 3 opérations (Déplacer, Copier sur le même PC et Sauvegarder) pour débloquer le cadenas !</p>
-            <div class="lock-q-area">
-              <div class="lock-question">Lucas fait « Couper » sur son exposé rangé sur son PC, puis « Coller » sur sa clé USB. A-t-il fait une sauvegarde de son exposé ?</div>
-              <div class="lock-options" id="lock-opts-2"></div>
-              <div class="lock-feedback" id="lock-fb-2"></div>
-              <button type="button" class="btn-next-mission" id="btn-next-2" onclick="goToMission(3)">Passer à la Mission suivante →</button>
-            </div>
-            <div class="force-lock-zone" id="force-zone-2">
-              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(2, true)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
-              <div class="force-confirm-bar" id="force-confirm-2">
-                <span>⚠️ Attention : le forçage du Cadenas 2 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-                <div class="force-confirm-actions">
-                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(2)">Confirmer le forçage</button>
-                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(2, false)">Annuler</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="lock-box-2"></div>
         </div>
       </section>
 
@@ -283,28 +215,7 @@
           </div>
 
           <!-- Boîte Défi Cadenas 3 -->
-          <div id="lock-box-3" class="lock-challenge-box">
-            <div class="lock-challenge-header">
-              <span>🔐 Défi Cadenas 3</span>
-            </div>
-            <p class="lock-waiting-msg">Explore les 5 risques et identifie les 4 incidents du diagnostic pour débloquer le cadenas !</p>
-            <div class="lock-q-area">
-              <div class="lock-question">Un élève branche sa clé USB sur un ordinateur infecté par un rançongiciel (virus). Que risque-t-il de se passer pour les fichiers de sa clé USB ?</div>
-              <div class="lock-options" id="lock-opts-3"></div>
-              <div class="lock-feedback" id="lock-fb-3"></div>
-              <button type="button" class="btn-next-mission" id="btn-next-3" onclick="goToMission(4)">Passer à la Mission suivante →</button>
-            </div>
-            <div class="force-lock-zone" id="force-zone-3">
-              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(3, true)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
-              <div class="force-confirm-bar" id="force-confirm-3">
-                <span>⚠️ Attention : le forçage du Cadenas 3 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-                <div class="force-confirm-actions">
-                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(3)">Confirmer le forçage</button>
-                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(3, false)">Annuler</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="lock-box-3"></div>
         </div>
       </section>
 
@@ -351,28 +262,7 @@
           <div id="m4-audit-list" style="display:grid; gap:13px; margin-bottom:16px;"></div>
 
           <!-- Boîte Défi Cadenas 4 -->
-          <div id="lock-box-4" class="lock-challenge-box">
-            <div class="lock-challenge-header">
-              <span>🔐 Défi Cadenas 4 — Défi Anti-Panne Matérielle</span>
-            </div>
-            <p class="lock-waiting-msg">Évalue les 5 stratégies ci-dessus pour débloquer le Défi Cadenas 4 !</p>
-            <div class="lock-q-area">
-              <div class="lock-question">Parmi les stratégies suivantes, quelle est la SEULE qui protège vraiment un dossier important contre une panne matérielle de l'ordinateur ?</div>
-              <div class="lock-options" id="lock-opts-4"></div>
-              <div class="lock-feedback" id="lock-fb-4"></div>
-              <button type="button" class="btn-next-mission" id="btn-next-4" onclick="goToMission(5)">Passer au Simulateur d'Incidents →</button>
-            </div>
-            <div class="force-lock-zone" id="force-zone-4">
-              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(4, true)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
-              <div class="force-confirm-bar" id="force-confirm-4">
-                <span>⚠️ Attention : le forçage du Cadenas 4 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-                <div class="force-confirm-actions">
-                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(4)">Confirmer le forçage</button>
-                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(4, false)">Annuler</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="lock-box-4"></div>
         </div>
       </section>
 
@@ -436,28 +326,7 @@
           </div>
 
           <!-- Boîte Défi Cadenas 5 -->
-          <div id="lock-box-5" class="lock-challenge-box">
-            <div class="lock-challenge-header">
-              <span>🔐 Défi Cadenas 5</span>
-            </div>
-            <p class="lock-waiting-msg">Observe au moins 1 catastrophe avec une stratégie fragile, puis réussis à survivre aux 4 incidents avec ta stratégie blindée pour débloquer le cadenas !</p>
-            <div class="lock-q-area">
-              <div class="lock-question">Dans le simulateur, quelle combinaison d'emplacements permet à ton exposé de survivre aux 4 incidents (y compris une panne du PC ET un virus qui attaque le PC + la clé USB branchée) ?</div>
-              <div class="lock-options" id="lock-opts-5"></div>
-              <div class="lock-feedback" id="lock-fb-5"></div>
-              <button type="button" class="btn-next-mission" id="btn-next-5" onclick="goToMission(6)">Passer au Quiz Final →</button>
-            </div>
-            <div class="force-lock-zone" id="force-zone-5">
-              <button type="button" class="btn-force-lock" onclick="toggleForceConfirm(5, true)">🆘 Je suis bloqué : forcer le Cadenas 5</button>
-              <div class="force-confirm-bar" id="force-confirm-5">
-                <span>⚠️ Attention : le forçage du Cadenas 5 sera signalé dans ton Code Bilan envoyé au professeur.</span>
-                <div class="force-confirm-actions">
-                  <button type="button" class="btn-confirm-force" onclick="confirmForceLock(5)">Confirmer le forçage</button>
-                  <button type="button" class="btn-cancel-force" onclick="toggleForceConfirm(5, false)">Annuler</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="lock-box-5"></div>
         </div>
       </section>
 
@@ -474,73 +343,84 @@
             <button type="button" class="btn-reopen-obj" onclick="openObjectivesModal()">🎯 Objectifs</button>
           </div>
 
-          <div id="quiz-active-area">
-            <div style="display:flex; justify-content:space-between; font-weight:800;">
-              <span id="q-prog-label">Question 1 / 10</span>
-              <span id="q-score-live">Score : 0 / 10</span>
-            </div>
-            <div class="quiz-progress-track">
-              <div id="q-prog-fill" class="quiz-progress-fill" style="width: 10%;"></div>
-            </div>
-
-            <div id="q-text" style="font-size:1.16rem; font-weight:800; margin-bottom:14px;"></div>
-            <div id="q-options"></div>
-            <div id="q-feedback" class="quiz-feedback"></div>
-
-            <div style="margin-top:16px; text-align:right;">
-              <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
-            </div>
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 10</span>
+            <span id="q-score-live">Score : 0 / 10</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 10%;"></div>
           </div>
 
-          <div id="quiz-bilan" class="bilan-box">
-            <div class="bilan-header">
-              <h2 style="font-size:1.4rem; margin-bottom:4px;">🎓 Bilan Final — Mission 5D : Sauvegarde &amp; Sécurité (« Mission Anti-Catastrophe »)</h2>
-              <div id="bilan-score" class="bilan-score">0 / 10 (0 %)</div>
-              <div id="bilan-level" class="bilan-level"></div>
-            </div>
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
 
-            <div class="bilan-grid">
-              <div class="bilan-col">
-                <h4 style="color:#047857;">🌟 Notions réussies</h4>
-                <ul id="bilan-ok-list"></ul>
-              </div>
-              <div class="bilan-col">
-                <h4 style="color:#b45309;">📌 Notions à revoir</h4>
-                <ul id="bilan-ko-list"></ul>
-              </div>
-            </div>
-
-            <!-- Choix explicite si score < 100 % avant génération du Code Bilan -->
-            <div id="pre-code-choice-box" class="pre-code-choice-box" style="display:none;">
-              <h3>🤔 Ton score est inférieur à 100 %</h3>
-              <p>Souhaites-tu retenter le quiz (questions et propositions remélangées) pour améliorer ton score, ou valider ce résultat ? <strong>Attention : la génération du Code Bilan verrouille définitivement le quiz.</strong></p>
-              <div class="choice-actions-row">
-                <button type="button" class="btn-secondary" id="btn-retry-quiz">🔄 Recommencer le quiz</button>
-                <button type="button" class="btn-lock-generate" id="btn-lock-generate-code">🔒 Terminer et générer mon Code Bilan</button>
-              </div>
-            </div>
-
-            <!-- Code Bilan Final (41 caractères fixes) -->
-            <div id="code-bilan-card" class="code-bilan-card">
-              <h3>🔐 Ton Code Bilan Final (41 caractères)</h3>
-              <p class="code-bilan-sub">
-                Le quiz est maintenant verrouillé. Copie ce code sécurisé et colle-le dans le devoir Pronote / ENT demandé par ton professeur.
-              </p>
-              <div id="code-display-box" class="code-display-box" aria-live="polite"></div>
-              <div id="code-meta-row" class="code-meta-row"></div>
-              <button type="button" class="btn-copy-code" id="btn-copy-code">📋 Copier mon Code Bilan</button>
-              <div id="copy-confirm" class="copy-confirm">✅ Code copié dans le presse-papiers ! Tu peux le coller dans Pronote / l'ENT.</div>
-            </div>
-
-            <!-- Bouton Recommencer toute la mission -->
-            <div id="restart-full-wrap" class="restart-full-wrap">
-              <button type="button" class="btn-secondary" id="btn-restart-all">🔄 Recommencer toute la mission</button>
-            </div>
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
           </div>
         </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Sauvegarde et sécurité des données</h2>
+            <div id="bilan-score" class="bilan-score">0 / 10 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#166534;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
+            </div>
+            <div class="bilan-col">
+              <h4 style="color:#9a3412;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
+            </div>
+          </div>
+
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
+
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu recommencer le quiz pour améliorer ton score ou terminer maintenant et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, il ne sera plus possible de refaire le quiz.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
+
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
+
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé et ne peut plus être refait.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" data-confirm-portal style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
+          </div>
+        </div>
+      </div>
       </section>
 
-    </div>
   </main>
 
   <!-- =======================================================================
@@ -548,7 +428,7 @@
        ======================================================================= -->
   <footer class="site-footer">
     <span>Technologie • 5ème • Cycle 4 — Mission 5D : Sauvegarde et sécurité des données (« Mission Anti-Catastrophe »)</span>
-    <button type="button" id="btn-mpf" class="mpf-trigger-btn" tabindex="-1" aria-label="Accès enseignant">Mpf</button>
+    <button type="button" id="btn-open-prof" class="prof-unlock-btn" disabled aria-label="Accès enseignant">Mpf</button>
   </footer>
 
   <!-- =======================================================================
@@ -556,15 +436,10 @@
        ======================================================================= -->
   <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
     <div class="modal-card">
-      <span class="login-badge">🛡️ Technologie • 5ème • Cycle 4 • Mission 5D</span>
+      <span class="login-badge" id="objectives-modal-badge">🛡️ Technologie • 5ème • Cycle 4 • Mission 5D</span>
       <h3 class="modal-title" id="obj-modal-title">🎯 Ce que je vais apprendre</h3>
       <p style="font-size:0.9rem; color:#475569;">À la fin de cette Mission Anti-Catastrophe, tu seras capable de :</p>
-      <ul class="obj-list">
-        <li><span>📍</span><span><strong>Distinguer les lieux d'enregistrement</strong> : PC local, Clé USB amovible et ENT / Cloud.</span></li>
-        <li><span>🔀</span><span><strong>Différencier copier, déplacer et sauvegarder</strong> un fichier sans créer de faux sentiment de sécurité.</span></li>
-        <li><span>⚠️</span><span><strong>Identifier les 5 grands risques de perte</strong> : panne matérielle, vol, perte, suppression accidentelle et virus.</span></li>
-        <li><span>🛡️</span><span><strong>Appliquer la règle de la double sauvegarde</strong> et tester ta stratégie dans le simulateur d'incidents.</span></li>
-      </ul>
+      <ul class="obj-list" id="objectives-modal-list"></ul>
       <div style="text-align:center;">
         <button type="button" id="btn-close-objectives" class="btn-start-mission" style="width:100%;">🚀 C'est parti !</button>
       </div>
@@ -572,17 +447,17 @@
   </div>
 
   <!-- =======================================================================
-       MODALE AUTHENTIFICATION ENSEIGNANT (mot de passe : profdetech)
+       MODALE AUTHENTIFICATION ENSEIGNANT
        ======================================================================= -->
-  <div class="modal-backdrop" id="prof-auth-modal" role="dialog" aria-modal="true" aria-labelledby="prof-auth-title">
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-auth-title">
     <div class="modal-card modal-sm">
       <h3 class="modal-title" id="prof-auth-title">🔑 Accès Enseignant</h3>
       <p style="font-size:0.9rem; color:#475569;">Entre le mot de passe enseignant pour ouvrir la démonstration :</p>
-      <input type="password" id="prof-pass-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off">
-      <div id="prof-auth-error" class="modal-error">❌ Mot de passe incorrect</div>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off">
+      <div id="prof-error" class="modal-error">❌ Mot de passe incorrect</div>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btn-prof-auth-cancel" style="padding:9px 16px; font-size:0.92rem;">Annuler</button>
-        <button type="button" class="btn-primary" id="btn-prof-auth-submit" style="padding:9px 16px; font-size:0.92rem;">Valider</button>
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:9px 16px; font-size:0.92rem;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:9px 16px; font-size:0.92rem;">Valider</button>
       </div>
     </div>
   </div>
@@ -594,8 +469,14 @@
   <script src="../../shared/js/storage.js"></script>
   <script src="../../shared/js/ui.js"></script>
   <script src="../../shared/js/mission-core.js"></script>
-  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/mission-engine.js"></script>
+  <script src="./etape-1-emplacements.js"></script>
+  <script src="./etape-2-operations.js"></script>
+  <script src="./etape-3-risques.js"></script>
+  <script src="./etape-4-strategies.js"></script>
+  <script src="./etape-5-incidents.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

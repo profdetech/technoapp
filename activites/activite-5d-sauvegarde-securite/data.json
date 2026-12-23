@@ -8,12 +8,12 @@
   "cycle": "Cycle 4",
   "theme": "Sauvegarde et sécurité des données",
   "duree": "50 min",
-  "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5D",
+  "badgeClasse": "🛡️ Technologie • 5ème • Cycle 4 • Mission 5D",
   "objectifs": [
-    "Différencier stockage local et distant.",
-    "Distinguer copier, déplacer et sauvegarder.",
-    "Identifier les risques de perte de données.",
-    "Construire une stratégie de double sauvegarde."
+    "Distinguer les lieux d'enregistrement : PC local, clé USB amovible et ENT / Cloud.",
+    "Différencier copier, déplacer et sauvegarder un fichier sans créer de faux sentiment de sécurité.",
+    "Identifier les risques de perte : panne matérielle, vol, perte, suppression accidentelle et virus.",
+    "Appliquer la règle de la double sauvegarde et tester sa stratégie dans le simulateur d'incidents."
   ],
   "etapes": [
     "1. PC / USB / ENT",
@@ -23,12 +23,199 @@
     "5. Simulateur d’incidents",
     "6. Quiz final"
   ],
-  "lockCount": 5,
-  "quizCount": 10,
-  "codeSelector": "#code-display-box",
-  "exampleId": "5D12",
   "logging": {
     "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
-    "skipProfMode": true
-  }
+    "skipProfMode": true,
+    "format": "historique",
+    "titre": "Mission 5D : Sauvegarde et sécurité des données (« Mission Anti-Catastrophe »)"
+  },
+  "cadenas": {
+    "1": {
+      "question": "En salle de technologie, tu enregistres ton exposé uniquement dans le dossier « Documents » du PC n°8 (disque local). Le soir chez toi, pourras-tu l'ouvrir depuis ton ordinateur personnel ?",
+      "attente": "Explore les 4 emplacements et résous les 3 enquêtes pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
+        "Oui, automatiquement grâce au Wi-Fi du collège dès que je rentre chez moi",
+        "Non : il est enregistré uniquement sur le disque local du PC n°8, pas sur l'ENT ni sur une clé USB !",
+        "Oui, à condition d'utiliser le même logiciel à la maison"
+      ],
+      "ans": 1,
+      "hint": "Indice : Le dossier « Documents » ou le « Bureau » local reste enfermé dans l'ordinateur sur lequel tu as travaillé.",
+      "ok": "Exact ! Sans copie sur l'ENT ou sur une clé USB, ton travail reste bloqué sur le PC n°8 du collège. Cadenas 1 ouvert !"
+    },
+    "2": {
+      "question": "Lucas fait « Couper » sur son exposé rangé sur son PC, puis « Coller » sur sa clé USB. A-t-il fait une sauvegarde de son exposé ?",
+      "attente": "Teste les 3 opérations (Déplacer, Copier sur le même PC et Sauvegarder) pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
+        "Oui, car le fichier est maintenant sur une clé USB et donc protégé",
+        "Non ! « Couper / Coller » déplace le fichier : il n'existe plus sur le PC, il n'y a donc qu'un seul exemplaire !",
+        "Oui, car Couper/Coller crée toujours 3 copies cachées automatiquement"
+      ],
+      "ans": 1,
+      "hint": "Indice : Relis le résultat du bouton « Déplacer » : que devient l'original sur le PC après un Couper/Coller ?",
+      "ok": "Bravo ! Déplacer ne fait PAS de sauvegarde : il faut COPIER vers un autre support pour obtenir 2 exemplaires. Cadenas 2 ouvert !"
+    },
+    "3": {
+      "question": "Un élève branche sa clé USB sur un ordinateur infecté par un rançongiciel (virus). Que risque-t-il de se passer pour les fichiers de sa clé USB ?",
+      "attente": "Explore les 5 risques et identifie les 4 incidents du diagnostic pour débloquer le cadenas !",
+      "suivant": "Passer à la Mission suivante →",
+      "opts": [
+        "Rien du tout, une clé USB est totalement immunisée contre tous les virus",
+        "Le rançongiciel peut aussi chiffrer ou bloquer les fichiers de la clé USB tant qu'elle est branchée au PC !",
+        "La clé USB répare automatiquement l'ordinateur infecté"
+      ],
+      "ans": 1,
+      "hint": "Indice : Un virus lancé sur un ordinateur peut accéder à tous les supports actuellement branchés dessus !",
+      "ok": "Bien vu ! Un virus peut aussi contaminer une clé USB branchée en permanence. Cadenas 3 ouvert !"
+    },
+    "4": {
+      "question": "Parmi les stratégies suivantes, quelle est la SEULE qui protège vraiment un dossier important contre une panne matérielle de l'ordinateur ?",
+      "attente": "Évalue les 5 stratégies ci-dessus pour débloquer le Défi Cadenas 4 !",
+      "suivant": "Passer au Simulateur d'Incidents →",
+      "opts": [
+        "Créer une copie du dossier dans un second dossier nommé « Sauvegarde » sur le même disque dur de l'ordinateur",
+        "Conserver le dossier sur l'ordinateur ET en copier régulièrement une sauvegarde sur un second support indépendant (ENT/Cloud ou clé USB/disque externe)",
+        "Déplacer (couper-coller) le dossier du Bureau vers le dossier « Documents » puis renommer le fichier"
+      ],
+      "ans": 1,
+      "hint": "Indice : Si le disque dur interne tombe en panne, tout ce qui se trouve sur cet ordinateur est perdu en même temps !",
+      "ok": "Parfait ! Seule la double sauvegarde sur 2 supports indépendants protège vraiment d'une panne matérielle. Cadenas 4 ouvert !"
+    },
+    "5": {
+      "question": "Dans le simulateur, quelle combinaison d'emplacements permet à ton exposé de survivre aux 4 incidents (y compris une panne du PC ET un virus qui attaque le PC + la clé USB branchée) ?",
+      "attente": "Observe au moins 1 catastrophe avec une stratégie fragile, puis réussis à survivre aux 4 incidents avec ta stratégie blindée pour débloquer le cadenas !",
+      "suivant": "Passer au Quiz Final →",
+      "opts": [
+        "PC + Dossier « Copie_Secours » sur le même PC uniquement",
+        "Clé USB uniquement, rangée au fond de la trousse",
+        "PC + ENT / Cloud (et éventuellement Clé USB en plus), car l'ENT reste isolé d'une panne du PC, d'une perte de clé et d'un virus local"
+      ],
+      "ans": 2,
+      "hint": "Indice : Quel support du simulateur reste intact même si le PC tombe en panne ET si un virus chiffre le PC et la clé USB branchée ?",
+      "ok": "Champion Anti-Catastrophe ! Associer un support local et l'ENT/Cloud (support distant indépendant) permet de survivre aux 4 incidents. Cadenas 5 ouvert !"
+    }
+  },
+  "quiz": [
+    {
+      "id": 0,
+      "topic": "PC local vs ENT",
+      "q": "Tu enregistres ton exposé uniquement sur le Bureau d'un ordinateur du collège. Pourras-tu l'ouvrir le soir sur ton ordinateur à la maison ?",
+      "opts": [
+        "Non, car il est enregistré uniquement en local sur le disque dur de cet ordinateur du collège",
+        "Oui, tout ce qui est sur le Bureau du collège apparaît automatiquement à la maison",
+        "Oui, mais seulement si l'ordinateur du collège reste allumé toute la nuit"
+      ],
+      "ans": 0,
+      "why": "Le Bureau et les dossiers locaux appartiennent uniquement à l'ordinateur utilisé. Pour retrouver son travail chez soi, il faut le copier sur l'ENT ou sur une clé USB."
+    },
+    {
+      "id": 1,
+      "topic": "Copier vs Déplacer",
+      "q": "Quelle est la différence entre COPIER et DÉPLACER (Couper-Coller) un fichier vers une clé USB ?",
+      "opts": [
+        "Déplacer crée un double et laisse l'original sur le PC, alors que Copier l'efface",
+        "Copier laisse l'original sur le PC (2 exemplaires), alors que Déplacer enlève l'original du PC (1 seul exemplaire)",
+        "Il n'y a aucune différence entre Copier et Déplacer"
+      ],
+      "ans": 1,
+      "why": "Déplacer (Couper-Coller) retire le fichier de son emplacement d'origine : il ne reste donc qu'un seul exemplaire !"
+    },
+    {
+      "id": 2,
+      "topic": "Définition d'une sauvegarde",
+      "q": "Que signifie réellement « sauvegarder » un dossier important ?",
+      "opts": [
+        "Le renommer en ajoutant le mot « IMPORTANT » à la fin",
+        "En créer une copie de sécurité sur un deuxième support différent et indépendant",
+        "Le placer dans la Corbeille pour le cacher des autres élèves"
+      ],
+      "ans": 1,
+      "why": "Une vraie sauvegarde consiste à dupliquer le fichier sur un autre support indépendant (clé USB, disque externe ou ENT/Cloud)."
+    },
+    {
+      "id": 3,
+      "topic": "Piège du même disque dur",
+      "q": "Copier son exposé dans un deuxième dossier appelé « Sauvegarde » sur le MÊME ordinateur protège-t-il contre une panne du disque dur ?",
+      "opts": [
+        "Oui, car le dossier s'appelle « Sauvegarde »",
+        "Non : si le disque dur tombe en panne, les deux dossiers disparaissent en même temps",
+        "Oui, à condition de changer la couleur de l'icône du dossier"
+      ],
+      "ans": 1,
+      "why": "Deux copies sur le même disque dur physique restent sur un seul support : une panne matérielle détruit tout d'un coup."
+    },
+    {
+      "id": 4,
+      "topic": "Risque : perte d'une clé USB",
+      "q": "Un élève stocke son exposé UNIQUEMENT sur sa clé USB et la perd dans la cour. Peut-il récupérer son travail ?",
+      "opts": [
+        "Oui, en cliquant sur Ctrl+Z sur l'ordinateur de la classe",
+        "Non, car sans deuxième exemplaire sur un autre support, son travail est définitivement perdu",
+        "Oui, l'ENT enregistre automatiquement le contenu de toutes les clés USB"
+      ],
+      "ans": 1,
+      "why": "Une clé USB est facile à perdre ou oublier : elle ne doit jamais être l'unique exemplaire d'un travail important."
+    },
+    {
+      "id": 5,
+      "topic": "Risque : suppression accidentelle",
+      "q": "Si tu supprimes un fichier par erreur sur un PC et que tu vides la Corbeille, qu'est-ce qui te permet de le retrouver facilement ?",
+      "opts": [
+        "Une copie de sauvegarde enregistrée sur un autre support (ENT ou clé USB)",
+        "Éteindre et rallumer l'écran de l'ordinateur",
+        "Augmenter le volume sonore du PC"
+      ],
+      "ans": 0,
+      "why": "Une fois la Corbeille vidée, seule une copie de sauvegarde sur un autre support permet de récupérer sereinement son document."
+    },
+    {
+      "id": 6,
+      "topic": "Risque : virus / rançongiciel",
+      "q": "Pourquoi laisser sa clé USB de sauvegarde branchée en permanence sur son ordinateur est-il risqué en cas de rançongiciel (virus) ?",
+      "opts": [
+        "Parce que le virus peut aussi chiffrer ou détruire les fichiers présents sur la clé USB branchée",
+        "Parce que la clé USB fait ralentir la connexion Wi-Fi du collège",
+        "Ce n'est pas risqué : les virus ne touchent jamais les clés USB"
+      ],
+      "ans": 0,
+      "why": "Un rançongiciel chiffre les fichiers du PC ET de tous les supports externes connectés à ce moment-là."
+    },
+    {
+      "id": 7,
+      "topic": "Règle de la Double Sauvegarde",
+      "q": "Quelle est la règle simple de la « double sauvegarde » à retenir au collège ?",
+      "opts": [
+        "Enregistrer son fichier deux fois en cliquant deux fois sur Enregistrer",
+        "Conserver au moins 2 exemplaires à jour sur 2 supports différents et indépendants",
+        "Imprimer toutes ses diapositives en double exemplaire noir et blanc"
+      ],
+      "ans": 1,
+      "why": "La double sauvegarde repose sur au moins 2 copies à jour sur 2 supports indépendants (ex. PC + ENT, ou PC + Clé USB)."
+    },
+    {
+      "id": 8,
+      "topic": "Protection panne matérielle",
+      "q": "Quelle stratégie protège VRAIMENT un dossier important contre une panne matérielle de ton ordinateur ?",
+      "opts": [
+        "Conserver le dossier sur le PC ET en copier régulièrement une sauvegarde sur l'ENT ou sur un support externe indépendant",
+        "Déplacer le dossier du Bureau vers le dossier Téléchargements",
+        "Créer un raccourci du dossier sur le Bureau"
+      ],
+      "ans": 0,
+      "why": "Un raccourci ou un autre dossier local dépend toujours du même disque dur ; seul un second support indépendant survit à la panne."
+    },
+    {
+      "id": 9,
+      "topic": "Mise à jour & sécurité ENT",
+      "q": "Tu utilises l'ENT comme deuxième support de sauvegarde. Quel duo de bonnes pratiques dois-tu respecter ?",
+      "opts": [
+        "Donner ton mot de passe à toute la classe et ne sauvegarder qu'une fois par trimestre",
+        "Mettre à jour ta copie sur l'ENT après chaque séance et garder un mot de passe solide et secret",
+        "Laisser ta session ENT ouverte sur le PC du collège pour gagner du temps la semaine suivante"
+      ],
+      "ans": 1,
+      "why": "Une sauvegarde doit être tenue à jour régulièrement, et ton compte ENT doit rester protégé par un mot de passe secret (avec déconnexion en fin de cours)."
+    }
+  ]
 }

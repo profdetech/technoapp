@@ -121,7 +121,7 @@ function sendSheetLog(type, payload) {
     url: config?.logging?.webappUrl || "",
     type,
     missionId: config.missionId,
-    title: config.titre,
+    title: config?.logging?.titre || config.titre,
     payload: config?.logging?.page === "fichier"
       ? { page: window.location.pathname.split("/").pop() || "index.html", ...payload }
       : payload,

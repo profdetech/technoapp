@@ -9,9 +9,9 @@
 Pour le processus complet et les vérifications, suivez le [workflow de création](../.agent/workflows/nouvelle-activite.md).
 
 ## Moteur commun de mission
-Le modèle et les missions 4A, 5A, 5B et 5C utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
+Le modèle et les missions 4A, 5A, 5B, 5C et 5D utilisent `shared/js/mission-engine.js`. Leurs scripts locaux contiennent les simulateurs propres à chaque activité, pas une copie du parcours commun.
 
-Dans les missions 4A, 5A, 5B et 5C, les simulateurs sont répartis dans des fichiers `etape-*.js`, un par étape. `app.js` les initialise ; les scripts sont chargés avant lui dans `index.html`.
+Dans les missions 4A, 5A, 5B, 5C et 5D, les simulateurs sont répartis dans des fichiers `etape-*.js`, un par étape. `app.js` les initialise ; les scripts sont chargés avant lui dans `index.html`.
 
 Dans `data.json`, renseignez les métadonnées et objectifs, puis `etapes` : une entrée par cadenas, suivie d'une entrée pour le quiz final. `cadenas` contient les clés consécutives `"1"` à `"8"` au maximum. Chaque cadenas QCM définit `question`, `attente`, `suivant`, `opts`, `ans` (indice commençant à zéro), `hint` et `ok`. Le quiz contient de 1 à 16 questions ; leurs champs sont `id` (entiers consécutifs de 0 à N−1), `topic`, `q`, `opts`, `ans` et `why`. Le moteur refuse une configuration incohérente et affiche une erreur de chargement.
 
@@ -34,9 +34,11 @@ Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/
 
 Pour 5C, un ancien Code Bilan valide est repris avec ses réponses et les cadenas forcés. Les anciennes sauvegardes sans code ne permettent pas toujours de retrouver les cadenas déjà ouverts. Le quiz présente désormais une question à la fois, comme les autres missions du moteur.
 
+L'ancienne version de 5D ne sauvegardait pas automatiquement son parcours : le nouveau moteur ne peut donc pas reprendre les étapes effectuées auparavant.
+
 Le journal Google Sheets est optionnel et n'est pas configuré par défaut dans le modèle. Le mode enseignant du modèle nécessite une configuration spécifique.
 
-Pour conserver le format des journaux préexistants de 5A et 5C, `logging.format: "historique"` transmet le taux sous forme numérique et les cadenas forcés sans leur nombre. Pour 5C, `logging.page: "fichier"` conserve également le nom du fichier plutôt que l'adresse complète. Sans ces options, le moteur conserve son format habituel.
+Pour conserver le format des journaux préexistants de 5A, 5C et 5D, `logging.format: "historique"` transmet le taux sous forme numérique et les cadenas forcés sans leur nombre. Pour 5C, `logging.page: "fichier"` conserve également le nom du fichier plutôt que l'adresse complète ; pour 5D, `logging.titre` conserve le titre historique du journal. Sans ces options, le moteur conserve son format habituel.
 
 ## Démonstration en mode professeur
 Après activation du mode professeur, une démonstration isolée s'ouvre directement et débloque les cadenas. Sa barre permet de les débloquer à nouveau et de passer le quiz avec toutes les réponses fausses. Les cadenas ouverts par cette démonstration sont indiqués comme forcés dans son Code Bilan. Le quiz peut être recommencé avant ou après la génération du code.
