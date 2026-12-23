@@ -221,6 +221,37 @@ function updateProgressUI() {
       btn.classList.add('current');
     }
   }
+  updateHeaderLocks();
+}
+
+function updateHeaderLocks() {
+  for (let lockNum = 1; lockNum <= 4; lockNum++) {
+    const badge = document.getElementById(`header-lock-${lockNum}`);
+    const box = document.getElementById(`lock-box-${lockNum}`);
+    if (!badge || !box) continue;
+
+    badge.classList.remove('locked', 'ready', 'open', 'forced');
+
+    let status;
+    let text;
+    if (state.forcedLocks.has(lockNum)) {
+      status = 'forced';
+      text = `⚠️ Cadenas ${lockNum} forcé`;
+    } else if (box.classList.contains('unlocked') || state.completedSteps.has(lockNum)) {
+      status = 'open';
+      text = `✅ Cadenas ${lockNum} ouvert`;
+    } else if (box.classList.contains('ready')) {
+      status = 'ready';
+      text = `🔓 Cadenas ${lockNum} prêt`;
+    } else {
+      status = 'locked';
+      text = `🔒 Cadenas ${lockNum}`;
+    }
+
+    badge.classList.add(status);
+    badge.textContent = text;
+    badge.setAttribute('aria-label', text);
+  }
 }
 
 function goToStep(n) {
@@ -270,8 +301,8 @@ idInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !startBtn.disabled) launchMissionWithId();
 });
 
-function launchMissionWithId() {
-  const clean = normalizeId(idInput.value);
+function launchMissionWithId(studentId = '') {
+  const clean = normalizeId(studentId || idInput.value);
   if (clean.length !== 4) return;
   state.currentStudentId = clean;
   state.startTime = Date.now();
@@ -397,6 +428,7 @@ function enableLockForm(lockNum) {
   box.classList.add('ready');
   document.getElementById(`lock-hint-${lockNum}`).classList.add('hidden');
   document.getElementById(`lock-form-${lockNum}`).classList.remove('hidden');
+  updateHeaderLocks();
 }
 
 function unlockMissionLock(lockNum, forced = false) {

@@ -132,6 +132,52 @@
     transition: width 0.4s ease;
   }
 
+  .header-locks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .header-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.24);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .header-lock.ready {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1e40af;
+  }
+
+  .header-lock.open {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+  }
+
+  .header-lock.forced {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+
+  @media (max-width: 760px) {
+    .header-locks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   /* STEPPER BAR */
   .stepper-bar {
     display: grid;
