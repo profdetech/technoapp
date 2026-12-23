@@ -967,86 +967,6 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* PROF PANEL */
-  #prof-panel {
-    margin-top: 24px;
-    border: 2px solid var(--purple);
-    background: #fcfaff;
-  }
-
-  .prof-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 12px 0 18px;
-  }
-
-  #decoder-input {
-    width: 100%;
-    min-height: 115px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.86rem;
-    padding: 12px;
-    border: 2px solid #cdbcf5;
-    border-radius: 12px;
-    resize: vertical;
-  }
-
-  .decoder-table-wrap {
-    overflow-x: auto;
-    margin-top: 14px;
-  }
-
-  table.decoder-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.84rem;
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  table.decoder-table th, table.decoder-table td {
-    border: 1px solid #dfe6f0;
-    padding: 8px 9px;
-    text-align: left;
-  }
-  table.decoder-table th {
-    background: #221d42;
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .status-pill {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 800;
-  }
-  .st-ok { background: var(--green-soft); color: var(--green); }
-  .st-warn { background: var(--orange-soft); color: var(--orange); }
-  .st-err { background: var(--red-soft); color: var(--red); }
-
-  .chart-row {
-    display: grid;
-    grid-template-columns: 230px 1fr 56px;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-    font-size: 0.84rem;
-  }
-  .chart-track {
-    height: 14px;
-    background: #e7edf6;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .chart-bar {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.3s ease;
-  }
-
   /* FOOTER & DISCREET MPF */
   footer {
     margin-top: 32px;
@@ -1094,7 +1014,6 @@
     .ost-cards-grid { grid-template-columns: 1fr; }
     .token-bank { grid-template-columns: 1fr; }
     .eco-opts { grid-template-columns: 1fr; }
-    .chart-row { grid-template-columns: 1fr; gap: 4px; }
   }
 
 .imported-portal-wrap { padding: 8px 16px; }

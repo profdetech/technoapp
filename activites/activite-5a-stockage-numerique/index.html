@@ -572,11 +572,6 @@
 
   <footer class="site-footer">
     <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
-    <div class="prof-active-badge" id="prof-badge">
-      <span>🔓 Mode Prof actif</span>
-      <button type="button" class="prof-reset-btn" id="btn-open-prof-panel">📊 Ouvrir le Décodeur</button>
-      <button type="button" class="prof-reset-btn" id="btn-reset-prof">Réinitialiser</button>
-    </div>
   </footer>
 
   <!-- Modale Objectifs -->
@@ -596,45 +591,13 @@
   <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
     <div class="modal-card">
       <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Entre le mot de passe enseignant pour ouvrir le Panneau de pilotage et le Décodeur de classe :</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Entre le mot de passe enseignant pour ouvrir la démonstration :</p>
       <input type="password" id="prof-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off" />
       <div id="prof-error" class="modal-error">❌ Mot de passe incorrect</div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
         <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Panneau Enseignant & Décodeur de Classe -->
-  <div class="prof-panel-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
-    <div class="prof-panel-card">
-      <div class="prof-panel-header">
-        <h2 id="prof-panel-title" style="font-size:1.35rem; color:var(--purple);">👩‍🏫 Espace Enseignant — Pilotage &amp; Décodeur (Mission 5A)</h2>
-        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:7px 14px;">✕ Fermer</button>
-      </div>
-
-      <div class="prof-pilot-bar">
-        <button type="button" class="btn-primary" id="btn-prof-unlock-all" style="padding:8px 14px; font-size:0.88rem;">🔓 Tout débloquer (les 6 missions)</button>
-        <button type="button" class="btn-secondary" id="btn-prof-reset-all" style="padding:8px 14px; font-size:0.88rem;">🔄 Réinitialiser le parcours</button>
-        <button type="button" class="btn-secondary" id="btn-prof-test-logs" style="padding:8px 14px; font-size:0.88rem; border-color:#2563eb; color:#1d4ed8;">📡 Tester les logs Sheets</button>
-        <button type="button" class="btn-secondary" id="btn-prof-quit" style="padding:8px 14px; font-size:0.88rem; border-color:#fca5a5; color:#991b1b;">🚪 Quitter le Mode Prof</button>
-      </div>
-
-      <h3 style="font-size:1.1rem; margin-bottom:4px;">📊 Décodeur de Classe (Codes Bilan Universels — 41 car. fixes)</h3>
-      <p style="font-size:0.88rem; color:var(--text-muted);">
-        Colle les Codes Bilan de toute la classe (un élève par ligne, avec ou sans nom devant, ex. <code>Dupont Lucas : 5A-5B12-09-10-12-FF80-00-141224-X7W9-K4F9</code>) :
-      </p>
-      <textarea id="prof-decoder-input" class="prof-textarea" placeholder="Colle ici les codes bilan de la classe..."></textarea>
-
-      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-        <button type="button" class="btn-primary" id="btn-decode-codes">🔍 Analyser les codes</button>
-        <button type="button" class="btn-secondary" id="btn-decode-samples">🧪 Tester avec 4 exemples</button>
-        <button type="button" class="btn-secondary" id="btn-export-csv" style="display:none; border-color:#16a34a; color:#166534;">📥 Exporter en CSV</button>
-        <button type="button" class="btn-secondary" id="btn-clear-decode">🗑️ Effacer</button>
-      </div>
-
-      <div id="prof-decoder-results"></div>
     </div>
   </div>
 

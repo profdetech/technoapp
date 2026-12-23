@@ -910,64 +910,6 @@
     </div>
   </section>
 
-  <!-- ==================== PROF PANEL ==================== -->
-  <section id="prof-panel" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-      <div>
-        <span class="mission-tag tag-purple">👩‍🏫 Mode Professeur activé</span>
-        <h2 style="margin:4px 0 0;font-size:1.35rem;">Pilotage de classe &amp; Décodeur universel 41 caractères</h2>
-      </div>
-      <span class="mission-tag tag-orange" style="margin:0;">Logs auto suspendus en Mode Prof</span>
-    </div>
-
-    <div class="prof-toolbar">
-      <button type="button" class="btn btn-purple" onclick="profUnlockAll()">🔓 Tout débloquer (les 5 missions)</button>
-      <button type="button" class="btn btn-outline" onclick="profResetCourse()">🔄 Réinitialiser le parcours</button>
-      <button type="button" class="btn btn-orange" onclick="testSheetsLogs()">📡 Tester les logs Sheets</button>
-      <button type="button" class="btn btn-danger" onclick="exitProfMode()">🚪 Quitter le Mode Prof</button>
-    </div>
-
-    <div style="border-top:1px solid #e2d8f9;padding-top:16px;">
-      <h3 style="margin:0 0 6px;font-size:1.06rem;">🔎 Décodeur de classe (coller 1 ou plusieurs codes Bilan)</h3>
-      <p style="margin:0 0 10px;font-size:0.87rem;color:var(--muted);">
-        Accepte les lignes au format <code>Nom Prénom : CODE</code> ou <code>CODE</code> seul. Vérifie la signature anti-falsification, la cohérence des bits, les copies (sel identique) et la durée suspecte (≤ 1 min).
-      </p>
-      <textarea id="decoder-input" placeholder="Exemples :&#10;Camille D. : 5F-CAM1-08-08-12-FF00-00-191015-K7M2-XXXX&#10;5F-LUC4-06-08-09-F500-02-191018-P3R9-YYYY"></textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
-        <button type="button" class="btn btn-primary" onclick="decodeClassCodes()">📊 Décoder les codes</button>
-        <button type="button" class="btn btn-outline" onclick="fillDecoderExamples()">🧪 Tester avec 4 exemples</button>
-        <button type="button" id="btn-export-csv" class="btn btn-success" disabled onclick="exportDecodedCsv()">📥 Exporter en CSV</button>
-      </div>
-
-      <div id="decoder-results" class="hidden" style="margin-top:16px;">
-        <div id="decoder-summary" style="font-weight:700;margin-bottom:8px;"></div>
-        <div class="decoder-table-wrap">
-          <table class="decoder-table">
-            <thead>
-              <tr>
-                <th>Élève / Libellé</th>
-                <th>Mission</th>
-                <th>ID</th>
-                <th>Score</th>
-                <th>Niveau</th>
-                <th>Durée</th>
-                <th>Horodatage</th>
-                <th>Cadenas forcés</th>
-                <th>Questions ratées</th>
-                <th>Contrôle</th>
-              </tr>
-            </thead>
-            <tbody id="decoder-tbody"></tbody>
-          </table>
-        </div>
-
-        <div id="decoder-chart-wrap" style="margin-top:18px;background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:14px;">
-          <h4 style="margin:0 0 10px;">📈 Taux de réussite de la classe par notion (codes valides)</h4>
-          <div id="decoder-chart"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- FOOTER -->
   <footer>
@@ -1000,7 +942,7 @@
   <div class="modal-card" style="max-width:410px;">
     <span class="mission-tag tag-purple">🔐 Accès Enseignant</span>
     <h3 id="pwd-modal-title" style="margin:6px 0 8px;">Ouvrir le Mode Prof</h3>
-    <p style="margin:0 0 12px;font-size:0.89rem;color:var(--muted);">Saisissez le mot de passe professeur pour accéder au décodeur de classe et aux outils de pilotage.</p>
+    <p style="margin:0 0 12px;font-size:0.89rem;color:var(--muted);">Saisissez le mot de passe professeur pour ouvrir la démonstration.</p>
     <input type="password" id="prof-pwd-input" placeholder="Mot de passe" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:1rem;">
     <div id="prof-pwd-err" class="feedback-msg err hidden" style="margin-top:10px;">Mot de passe incorrect.</div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">

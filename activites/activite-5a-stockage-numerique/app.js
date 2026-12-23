@@ -3,9 +3,6 @@
    Utilise le modèle commun ../../shared/css/mission.css + ./data.json
    ========================================================================== */
 
-const CODE_REGEX =
-  /(([3456][A-Z])-([A-Z0-9]{4})-(\d{2})-(\d{2})-(\d{2})-([0-9A-F]{4})-([0-9A-F]{2})-(\d{6})-([A-Z0-9]{4})-([A-Z0-9]{4}))/i;
-
 // === LOGGING GOOGLE SHEETS (web_connexion & web_codes) ===
 const LOG_WEBAPP_URL =
   "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec";
@@ -92,13 +89,8 @@ let qLock = false;
 let fixedResults = [];
 let codeGenerated = false;
 let lastGeneratedCode = "";
-let lastDecodedRows = [];
 
 /* --- Google Sheets logging --- */
-function isLogConfigured() {
-  return MissionCore.isLogConfigured(LOG_WEBAPP_URL);
-}
-
 function sendSheetLog(payload) {
   const { type, ...data } = payload;
   return MissionCore.sendSheetLog({
@@ -892,12 +884,11 @@ function generateAndDisplayBilanCode() {
   document.getElementById("btn-copy-code").textContent = "📋 Copier mon Code Bilan";
 }
 
-/* --- Mode Prof & Décodeur de Classe --- */
+/* --- Mode Prof --- */
 function initProfMode() {
   const profModal = document.getElementById("prof-modal");
   const profInput = document.getElementById("prof-input");
   const profErr = document.getElementById("prof-error");
-  const profPanel = document.getElementById("prof-panel");
   const badgeClasse = document.getElementById("badge-classe");
   const btnOpenProf = document.getElementById("btn-open-prof");
 
@@ -921,8 +912,7 @@ function initProfMode() {
   };
 
   ProfMode.bind({
-    unlockSelector: "#btn-prof-unlock-all",
-    isActive: () => profMode,
+
     unlock: () => {
       profMode = true;
       unlockAllMissions();
@@ -942,252 +932,9 @@ function initProfMode() {
     badge: badgeClasse, trigger: btnOpenProf, input: profInput, error: profErr, modal: profModal,
     submit: document.getElementById("btn-prof-ok"), cancel: document.getElementById("btn-prof-cancel"),
     expected: "profdetech", isActive: () => profMode, badgeArmedClass: "prof-armed", showTrigger: true,
-    onReopen: () => profPanel.classList.add("open"),
-    onActivate: () => {
-      profMode = true;
-      btnOpenProf.style.display = "none";
-      document.getElementById("prof-badge").classList.add("show");
-      profPanel.classList.add("open");
-      renderStepper();
-    }
+    onActivate: () => { profMode = true; },
+    onDeactivate: () => { profMode = false; }
   });
-
-  document.getElementById("btn-open-prof-panel").addEventListener("click", () => profPanel.classList.add("open"));
-  document.getElementById("btn-close-prof-panel").addEventListener("click", () => profPanel.classList.remove("open"));
-  profPanel.addEventListener("click", (e) => {
-    if (e.target === profPanel) profPanel.classList.remove("open");
-  });
-
-  document.getElementById("btn-prof-unlock-all").addEventListener("click", () => {
-    unlockAllMissions();
-    profPanel.classList.remove("open");
-  });
-  document.getElementById("btn-prof-reset-all").addEventListener("click", () => window.location.reload());
-  document.getElementById("btn-reset-prof").addEventListener("click", () => window.location.reload());
-
-  document.getElementById("btn-prof-test-logs").addEventListener("click", (event) => {
-    if (!ProfMode.canTestSheets(event.currentTarget)) return;
-    const testBits = "1".repeat(TOTAL_QUESTIONS);
-    const testCode = buildBilanCode(MISSION_ID, "TEST", TOTAL_QUESTIONS, TOTAL_QUESTIONS, 12, testBits, new Set());
-    sendSheetLog({
-      _forceTest: true,
-      type: "connexion",
-      missionId: MISSION_ID,
-      titre: MISSION_TITLE,
-      page: window.location.href,
-      userAgent: navigator.userAgent || "",
-      idEleve: "TEST",
-      evenement: "TEST"
-    });
-    sendSheetLog({
-      _forceTest: true,
-      type: "code",
-      missionId: MISSION_ID,
-      titre: MISSION_TITLE,
-      page: window.location.href,
-      userAgent: navigator.userAgent || "",
-      idEleve: "TEST",
-      codeBilan: testCode,
-      score: TOTAL_QUESTIONS,
-      nbQ: TOTAL_QUESTIONS,
-      taux: 100,
-      niveau: "TBM",
-      dureeMin: 12,
-      cadenasForces: "Aucun",
-      questionsRatees: "Aucune"
-    });
-    alert(`✅ 2 requêtes de test envoyées vers Google Sheets !\n\n• Code test : ${testCode}`);
-  });
-
-  document.getElementById("btn-prof-quit").addEventListener("click", () => {
-    profMode = false;
-    badgeClasse.classList.remove("prof-armed");
-    profPanel.classList.remove("open");
-    document.getElementById("prof-badge").classList.remove("show");
-    btnOpenProf.style.display = "inline-block";
-    renderStepper();
-  });
-
-  document.getElementById("btn-decode-samples").addEventListener("click", () => {
-    const c1 = buildBilanCode(MISSION_ID, "5A01", 9, TOTAL_QUESTIONS, 16, "1111111101", new Set());
-    const c2 = buildBilanCode(MISSION_ID, "5A07", 7, TOTAL_QUESTIONS, 18, "1101101110", new Set([2, 4]));
-    const c3 = buildBilanCode(MISSION_ID, "5A12", 8, TOTAL_QUESTIONS, 1, "1110110111", new Set());
-    const c4Raw = buildBilanCode(MISSION_ID, "5A19", 6, TOTAL_QUESTIONS, 13, "1011010110", new Set());
-    const c4Falsified = c4Raw.slice(0, -1) + (c4Raw.slice(-1) === "A" ? "C" : "A");
-
-    document.getElementById("prof-decoder-input").value = [
-      `Martin Léa : ${c1}`,
-      `Bernard Hugo : ${c2}`,
-      `Petit Chloé : ${c3}`,
-      `Durand Noah : ${c4Falsified}`
-    ].join("\n");
-    analyzeClassCodes();
-  });
-
-  document.getElementById("btn-decode-codes").addEventListener("click", analyzeClassCodes);
-  document.getElementById("btn-clear-decode").addEventListener("click", () => {
-    document.getElementById("prof-decoder-input").value = "";
-    document.getElementById("prof-decoder-results").innerHTML = "";
-    document.getElementById("btn-export-csv").style.display = "none";
-    lastDecodedRows = [];
-  });
-  document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
-}
-
-function analyzeClassCodes() {
-  const lines = document
-    .getElementById("prof-decoder-input")
-    .value.split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
-  const resultsDiv = document.getElementById("prof-decoder-results");
-  const exportBtn = document.getElementById("btn-export-csv");
-
-  if (!lines.length) {
-    resultsDiv.innerHTML =
-      '<p style="margin-top:12px; color:#b45309; font-weight:700;">⚠️ Colle au moins un Code Bilan ci-dessus.</p>';
-    exportBtn.style.display = "none";
-    lastDecodedRows = [];
-    return;
-  }
-
-  const saltCounts = {};
-  const parsed = lines.map((line, idx) => {
-    const decoded = MissionCore.decodeBilanCode(line, CODE_REGEX);
-    if (!decoded) return { validFormat: false, eleve: line.slice(0, 32), rawCode: line };
-    const eleve =
-      line.slice(0, decoded.index).trim().replace(/[:;\-\|\/]+$/g, "").trim() || `Ligne ${idx + 1}`;
-    saltCounts[decoded.sel4] = (saltCounts[decoded.sel4] || 0) + 1;
-
-    return {
-      validFormat: true,
-      eleve,
-      ...decoded,
-      fullCode: decoded.full,
-      forcedFmt: decoded.forcedList.length ? `C${decoded.forcedList.join(", C")}` : "Aucun",
-      dateHeure: `J${decoded.jjhhmm.slice(0, 2)} • ${decoded.jjhhmm.slice(2, 4)}h${decoded.jjhhmm.slice(4, 6)}`,
-      missedStr: decoded.missed.length ? decoded.missed.join(", ") : "Aucune"
-    };
-  });
-
-  parsed.forEach((r) => {
-    if (!r.validFormat) {
-      r.statusText = "❌ Format invalide";
-      r.statusCls = "st-err";
-    } else if (!r.sigOk) {
-      r.statusText = "❌ Code falsifié";
-      r.statusCls = "st-err";
-    } else if (saltCounts[r.sel4] > 1) {
-      r.statusText = "🚨 COPIE DÉTECTÉE";
-      r.statusCls = "st-err";
-    } else if (r.duree <= 1) {
-      r.statusText = "⏱️ Trop rapide (<= 1 min)";
-      r.statusCls = "st-warn";
-    } else if (r.forcedList.length > 0) {
-      r.statusText = `⚠️ Cadenas forcés (${r.forcedFmt})`;
-      r.statusCls = "st-warn";
-    } else {
-      r.statusText = "✅ Valide";
-      r.statusCls = "st-ok";
-    }
-  });
-
-  lastDecodedRows = parsed;
-  exportBtn.style.display = "inline-block";
-
-  let html = `
-    <div class="decoder-table-wrap">
-      <table class="decoder-table">
-        <thead>
-          <tr>
-            <th>Élève</th><th>Statut</th><th>Mission</th><th>ID</th><th>Score</th>
-            <th>Niveau</th><th>Durée</th><th>Forcés</th><th>Jour/Heure</th><th>Ratées</th>
-          </tr>
-        </thead>
-        <tbody>
-  `;
-
-  parsed.forEach((r) => {
-    if (!r.validFormat) {
-      html += `<tr><td>${UI.escapeHtml(r.eleve)}</td><td colspan="9"><span class="status-pill st-err">${UI.escapeHtml(r.statusText)}</span></td></tr>`;
-    } else {
-      html += `
-        <tr>
-          <td><strong>${UI.escapeHtml(r.eleve)}</strong></td>
-          <td><span class="status-pill ${r.statusCls}">${UI.escapeHtml(r.statusText)}</span></td>
-          <td><code>${UI.escapeHtml(r.missionId)}</code></td>
-          <td><code>${UI.escapeHtml(r.idEleve)}</code></td>
-          <td><strong>${r.score}/${r.nbQ}</strong> (${r.taux}%)</td>
-          <td><strong>${UI.escapeHtml(r.niveau)}</strong></td>
-          <td>${r.duree} min</td>
-          <td style="color:${r.forcedList.length ? "#b45309" : "#166534"}; font-weight:700;">${UI.escapeHtml(r.forcedFmt)}</td>
-          <td>${UI.escapeHtml(r.dateHeure)}</td>
-          <td>${UI.escapeHtml(r.missedStr)}</td>
-        </tr>
-      `;
-    }
-  });
-  html += `</tbody></table></div>`;
-
-  const validCopies = parsed.filter((r) => r.validFormat && r.sigOk && r.nbQ === TOTAL_QUESTIONS);
-  if (validCopies.length > 0) {
-    html += `<div class="class-errors-box">
-      <h4 style="margin-bottom:10px; color:#1e3a8a;">📈 Taux de réussite par notion (${validCopies.length} copie(s) valide(s))</h4>`;
-    questionBank.forEach((q, idx) => {
-      const okCount = validCopies.reduce((acc, r) => acc + (r.bits[idx] === "1" ? 1 : 0), 0);
-      const pct = Math.round((okCount / validCopies.length) * 100);
-      const barColor = pct >= 75 ? "#16a34a" : pct >= 45 ? "#f59e0b" : "#dc2626";
-      html += `
-        <div class="err-bar-row">
-          <span title="${UI.escapeHtml(q.q)}">Q${idx + 1} • ${UI.escapeHtml(q.topic)}</span>
-          <div class="err-bar-track"><div class="err-bar-fill" style="width:${pct}%; background:${barColor};"></div></div>
-          <span style="text-align:right;">${pct} %</span>
-        </div>
-      `;
-    });
-    html += `</div>`;
-  }
-
-  resultsDiv.innerHTML = html;
-}
-
-function exportCsv() {
-  if (!lastDecodedRows.length) return;
-  const headers = [
-    "Eleve",
-    "Statut",
-    "Mission",
-    "ID_Eleve",
-    "Score",
-    "Nb_Questions",
-    "Pourcentage",
-    "Niveau",
-    "Duree_min",
-    "Cadenas_Forces",
-    "Jour_Heure",
-    "Questions_Ratees",
-    "Code_Bilan"
-  ];
-  const rows = lastDecodedRows.map((r) =>
-    r.validFormat
-      ? [
-          r.eleve,
-          r.statusText,
-          r.missionId,
-          r.idEleve,
-          r.score,
-          r.nbQ,
-          `${r.taux}%`,
-          r.niveau,
-          r.duree,
-          r.forcedFmt,
-          r.dateHeure,
-          r.missedStr,
-          r.fullCode
-        ]
-      : [r.eleve, r.statusText, "", "", "", "", "", "", "", "", "", "", r.rawCode]
-  );
-  MissionCore.downloadCsv(`resultats_classe_mission_${MISSION_ID}.csv`, headers, rows);
 }
 
 /* --- Initialisation --- */

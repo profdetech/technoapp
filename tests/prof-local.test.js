@@ -29,14 +29,18 @@ function bindAccess(prof) {
     classList: { toggle() {} },
     addEventListener() {},
     setAttribute() {},
-    removeAttribute() {}
+    removeAttribute() {},
+    matches() { return false; },
+    hasAttribute() { return false; },
+    focus() {}
   };
   let activated = false;
   prof.bindAccess({
     badge: element, trigger: element, input: element, error: element, modal: element,
     submit: element, cancel: element, expected: "",
     isActive: () => activated,
-    onActivate: () => { activated = true; }
+    onActivate: () => { activated = true; },
+    onDeactivate: () => { activated = false; }
   });
   return () => activated;
 }
@@ -69,4 +73,79 @@ test("une démonstration isolée ne lance pas l'accès professeur automatique", 
   const activated = bindAccess(prof);
   callbacks.forEach((callback) => callback());
   assert.equal(activated(), false);
+});
+
+test("l'ouverture attend l'adaptateur et la fermeture restaure le mode élève", () => {
+  function element() {
+    const listeners = {};
+    return {
+      listeners, textContent: "", style: {}, dataset: {},
+      classList: { toggle() {}, contains() { return true; } },
+      addEventListener(type, handler) { listeners[type] = handler; },
+      click() { listeners.click?.({ target: this }); },
+      matches() { return false; }, hasAttribute() { return false; },
+      setAttribute() {}, removeAttribute() {}, focus() { this.focused = true; }
+    };
+  }
+  const badge = element();
+  const trigger = element();
+  const input = element();
+  const modal = element();
+  const submit = element();
+  const cancel = element();
+  const error = element();
+  const callbacks = [];
+  const children = [];
+  const documentEvents = [];
+  const document = {
+    activeElement: null,
+    body: { appendChild(dialog) { children.push(dialog); } },
+    dispatchEvent(event) { documentEvents.push(event.type); },
+    createElement() {
+      const dialog = element();
+      const parts = {
+        iframe: { contentWindow: {} },
+        ".prof-demo-status": element(),
+        "[data-demo-unlock]": element(),
+        "[data-demo-quiz]": element(),
+        "[data-demo-close]": element()
+      };
+      dialog.querySelector = (selector) => parts[selector];
+      dialog.showModal = () => { dialog.open = true; };
+      dialog.close = () => { dialog.open = false; dialog.listeners.close(); };
+      dialog.remove = () => { children.splice(children.indexOf(dialog), 1); };
+      return dialog;
+    }
+  };
+  const window = {
+    location: { protocol: "http:", hostname: "localhost", search: "", href: "http://localhost/mission", origin: "http://localhost" },
+    addEventListener() {}, removeEventListener() {}
+  };
+  vm.runInNewContext(source, {
+    window, document, URL, URLSearchParams, console, Event,
+    localStorage: { getItem: () => "1" },
+    setTimeout: (callback) => { callbacks.push(callback); return callbacks.length; },
+    clearTimeout() {}
+  });
+  let active = false;
+  let resumed = false;
+  window.ProfMode.bindAccess({
+    badge, trigger, input, modal, submit, cancel, error, expected: "prof",
+    isActive: () => active, onActivate: () => { active = true; },
+    onDeactivate: () => { active = false; }
+  });
+  callbacks.shift()();
+  assert.equal(active, true);
+  assert.equal(children.length, 0);
+  window.ProfMode.bind({ resume: () => { resumed = true; } });
+  assert.equal(children.length, 1);
+  children[0].querySelector("[data-demo-close]").click();
+  assert.equal(active, false);
+  assert.equal(resumed, true);
+  assert.deepEqual(documentEvents, ["prof-demo-closed"]);
+  assert.equal(badge.focused, true);
+  badge.click();
+  trigger.click();
+  assert.equal(active, true);
+  assert.equal(children.length, 1);
 });

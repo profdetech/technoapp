@@ -3,6 +3,8 @@ const ProfMode = (() => {
   const localDebugKey = "antigravity_prof_local";
   const localDebugSession = isLocalDebug();
   let adapter = null;
+  let access = null;
+  let pendingDemo = false;
   let dialog = null;
 
   function isLocalHost() {
@@ -38,24 +40,20 @@ const ProfMode = (() => {
     return Boolean(dialog?.open);
   }
 
-  function canTestSheets(button) {
-    if (!demo && !localDebugSession) return true;
-    let message = button.parentElement.querySelector("[data-prof-sheet-status]");
-    if (!message) {
-      message = document.createElement("p");
-      message.dataset.profSheetStatus = "";
-      message.setAttribute("role", "status");
-      button.after(message);
+  function requestDemo() {
+    if (demo || dialog) return;
+    if (!adapter) {
+      pendingDemo = true;
+      return;
     }
-    message.textContent = "Les tests Google Sheets sont désactivés pendant cette démonstration ou ce débogage local.";
-    return false;
+    openDemo();
   }
 
   function bindAccess({
-    badge, trigger, input, error, modal, submit, cancel, expected, isActive, onActivate,
+    badge, trigger, input, error, modal, submit, cancel, expected, isActive, onActivate, onDeactivate,
     badgeArmedClass, triggerArmedClass, showTrigger = false, useTabIndex = false,
     hiddenModal = false, hiddenError = false, trimPassword = false,
-    keepArmedWhenActive = false, onReopen
+    keepArmedWhenActive = false
   }) {
     let armed = false;
     let timer = null;
@@ -73,6 +71,17 @@ const ProfMode = (() => {
     const setModal = (visible) => modal.classList.toggle(hiddenModal ? "hidden" : "open", hiddenModal ? !visible : visible);
     const setError = (visible) => error.classList.toggle(hiddenError ? "hidden" : "show", hiddenError ? !visible : visible);
     const close = () => setModal(false);
+    const activate = () => {
+      onActivate();
+      requestDemo();
+    };
+    access = {
+      deactivate: () => {
+        setArmed(false);
+        onDeactivate();
+      },
+      focus: () => badge.focus()
+    };
     const validate = () => {
       const password = typeof expected === "function" ? expected() : expected;
       if (!password) {
@@ -90,31 +99,34 @@ const ProfMode = (() => {
       clearTimeout(timer);
       if (!keepArmedWhenActive) setArmed(false);
       close();
-      onActivate();
+      activate();
     };
 
-    badge.addEventListener("click", () => {
-      if (isActive() && onReopen) {
-        onReopen();
-        return;
-      }
+    const arm = () => {
       setArmed(true);
       if (showTrigger) trigger.style.display = "inline-block";
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (!keepArmedWhenActive || !isActive()) setArmed(false);
       }, 5000);
-    });
+    };
+    badge.addEventListener("click", arm);
+    if (!badge.matches("button, a[href], input")) {
+      if (!badge.hasAttribute("tabindex")) badge.tabIndex = 0;
+      badge.setAttribute("role", "button");
+      badge.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          arm();
+        }
+      });
+    }
     trigger.addEventListener("click", () => {
-      if (isActive() && onReopen) {
-        onReopen();
-        return;
-      }
       if (!armed || (triggerArmedClass && !trigger.classList.contains(triggerArmedClass))) return;
       if (localDebugSession && !demo) {
         clearTimeout(timer);
         if (!keepArmedWhenActive) setArmed(false);
-        onActivate();
+        activate();
         return;
       }
       input.value = "";
@@ -135,7 +147,7 @@ const ProfMode = (() => {
       setTimeout(() => {
         if (isActive()) return;
         if (keepArmedWhenActive) setArmed(true);
-        onActivate();
+        activate();
       }, 0);
     }
   }
@@ -150,29 +162,13 @@ const ProfMode = (() => {
       return;
     }
 
-    const unlockButton = document.querySelector(options.unlockSelector);
-    if (!unlockButton) {
-      console.error("Le bouton de déverrouillage professeur est introuvable.");
-      return;
+    if (pendingDemo) {
+      pendingDemo = false;
+      openDemo();
     }
-    const quizButton = document.createElement("button");
-    quizButton.type = "button";
-    quizButton.className = unlockButton.className;
-    quizButton.textContent = "🧪 Démonstration : quiz tout faux";
-    unlockButton.after(quizButton);
-
-    unlockButton.addEventListener("click", (event) => {
-      if (!options.isActive()) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      openDemo("unlock");
-    }, true);
-    quizButton.addEventListener("click", () => {
-      if (options.isActive()) openDemo("quiz");
-    });
   }
 
-  function openDemo(initialAction) {
+  function openDemo() {
     if (dialog) return;
     const startedAt = Date.now();
     const previousFocus = document.activeElement;
@@ -221,7 +217,6 @@ const ProfMode = (() => {
       unlock.disabled = false;
       quiz.disabled = false;
       run("unlock");
-      if (initialAction === "quiz") run("quiz");
     };
     window.addEventListener("message", onMessage);
     unlock.addEventListener("click", () => run("unlock"));
@@ -232,9 +227,11 @@ const ProfMode = (() => {
       clearTimeout(loadingTimeout);
       dialog.remove();
       dialog = null;
-      options.resume?.(Date.now() - startedAt);
+      adapter.resume?.(Date.now() - startedAt);
+      access.deactivate();
       document.dispatchEvent(new Event("prof-demo-closed"));
-      previousFocus?.focus();
+      if (previousFocus?.isConnected && previousFocus.getClientRects().length) previousFocus.focus();
+      else access.focus();
     }, { once: true });
 
     const url = new URL(window.location.href);
@@ -253,7 +250,7 @@ const ProfMode = (() => {
   }
 
   return {
-    bind, bindAccess, canTestSheets, isDemo, isDemoOpen, isLocalHost,
+    bind, bindAccess, isDemo, isDemoOpen, isLocalHost,
     isLocalDebug, isLocalDebugSession, setLocalDebug, runDemo
   };
 })();

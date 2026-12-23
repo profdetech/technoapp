@@ -1394,7 +1394,7 @@
     .restart-full-wrap.show { display: flex; }
 
     /* =====================================================================
-       3 & 7. FENÊTRES MODALES (OBJECTIFS + AUTH PROF + PANNEAU ENSEIGNANT)
+       3 & 7. FENÊTRES MODALES (OBJECTIFS + AUTH PROF)
        ===================================================================== */
     .modal-backdrop {
       display: none;
@@ -1490,7 +1490,7 @@
     }
 
     /* =====================================================================
-       7. PIED DE PAGE DISCRET (BOUTON Mpf CENTRÉ) & PANNEAU ENSEIGNANT
+       7. PIED DE PAGE DISCRET (BOUTON Mpf CENTRÉ)
        ===================================================================== */
     .site-footer {
       text-align: center;
@@ -1530,148 +1530,6 @@
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
     }
 
-    .prof-pilot-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #eff6ff;
-      border: 2px solid #93c5fd;
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin: 12px 0 10px;
-    }
-
-    .prof-pilot-note {
-      font-size: 0.82rem;
-      color: #475569;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-bottom: 16px;
-    }
-
-    .prof-pilot-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-prof-action {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1.5px solid #2563eb;
-      background: #ffffff;
-      color: #1d4ed8;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-prof-action:hover { background: #dbeafe; }
-
-    .btn-prof-action.sheets {
-      border-color: #059669;
-      color: #047857;
-    }
-    .btn-prof-action.sheets:hover { background: #d1fae5; }
-
-    .btn-prof-action.danger {
-      border-color: #dc2626;
-      color: #dc2626;
-    }
-    .btn-prof-action.danger:hover { background: #fee2e2; }
-
-    .decoder-textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Roboto Mono", monospace;
-      font-size: 0.85rem;
-      margin: 10px 0;
-      resize: vertical;
-    }
-
-    .decoder-textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-    }
-
-    .decoder-table-wrap {
-      overflow-x: auto;
-      margin-top: 14px;
-    }
-
-    .decoder-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      text-align: left;
-    }
-
-    .decoder-table th {
-      background: #1d4ed8;
-      color: #ffffff;
-      padding: 8px 10px;
-      white-space: nowrap;
-    }
-
-    .decoder-table td {
-      padding: 7px 10px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
-    }
-
-    .decoder-table tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .st-ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
-    .st-warn { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
-    .st-err { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
-
-    .q-chart-box {
-      margin-top: 18px;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .q-chart-box h4 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 12px;
-    }
-
-    .q-bar-row {
-      display: grid;
-      grid-template-columns: 205px 1fr 56px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .q-bar-track {
-      height: 16px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .q-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
     /* =====================================================================
        RESPONSIVE
        ===================================================================== */
@@ -1682,7 +1540,6 @@
 
     @media (max-width: 640px) {
       .stepper-bar { grid-template-columns: repeat(2, 1fr); }
-      .q-bar-row { grid-template-columns: 1fr; gap: 4px; }
     }
 
 .imported-portal-wrap { padding: 8px 16px; }

@@ -67,48 +67,6 @@
 
   <main class="container">
 
-    <!-- ==================== PANNEAU MODE PROF ==================== -->
-    <section id="prof-panel" aria-label="Panneau Mode Professeur">
-      <div class="prof-head">
-        <div>
-          <span class="mission-kicker" style="margin-bottom:0.2rem;">MODE PROFESSEUR ACTIF</span>
-          <h2 style="margin:0; font-size:1.22rem; color:var(--violet);">Pilotage de la mission 5C &amp; Décodeur universel de classe</h2>
-        </div>
-        <button type="button" class="btn btn-outline" id="prof-quit-btn">Quitter le Mode Prof</button>
-      </div>
-
-      <div class="prof-controls">
-        <button type="button" class="btn btn-violet" id="prof-unlock-all-btn">Tout débloquer (les 4 missions)</button>
-        <button type="button" class="btn btn-outline" id="prof-reset-btn">Réinitialiser le parcours</button>
-        <button type="button" class="btn btn-orange" id="prof-test-logs-btn">Tester les logs Sheets</button>
-      </div>
-
-      <div class="callout warning" style="margin-top:0; font-size:0.86rem;">
-        <strong>Rappel logs Google Sheets :</strong> tant que le Mode Prof est actif, les lancements et Codes Bilan ne sont pas envoyés dans les feuilles de suivi (<code>LOG_SKIP_PROF_MODE = true</code>), sauf via le bouton <strong>Tester les logs Sheets</strong>. Quittez le Mode Prof avant de tester un vrai Code Bilan élève.
-      </div>
-
-      <h3 style="margin-top:1rem;">Décodeur de classe (Codes Bilan 41 caractères)</h3>
-      <p style="margin:0 0 0.5rem; font-size:0.88rem; color:var(--muted);">
-        Collez les codes des élèves ci-dessous (une ligne par élève : <code>Nom : CODE</code> ou <code>CODE</code> seul) puis cliquez sur <strong>Décoder</strong>.
-      </p>
-      <textarea id="decoder-input" placeholder="Ex :&#10;Léa Martin : 5C-LM01-08-08-12-FF00-00-171920-K7M2-4P9X&#10;5C-TR04-06-08-09-DB00-02-171925-V3N8-7C2H"></textarea>
-
-      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.65rem;">
-        <button type="button" class="btn btn-primary" id="decoder-run-btn">Décoder la classe</button>
-        <button type="button" class="btn btn-outline" id="decoder-sample-btn">Tester avec 4 exemples</button>
-        <button type="button" class="btn btn-green" id="decoder-csv-btn" disabled>Exporter en CSV</button>
-        <button type="button" class="btn btn-outline" id="decoder-clear-btn">Effacer</button>
-      </div>
-
-      <div id="decoder-summary" style="margin-top:0.85rem; font-size:0.9rem; font-weight:700; color:var(--blue-dark);"></div>
-
-      <div class="decoder-table-wrap" id="decoder-table-wrap"></div>
-
-      <div class="chart-wrap" id="decoder-chart-wrap" style="display:none;">
-        <h4 style="margin:0 0 0.75rem; color:var(--blue-dark);">Taux de réussite de la classe par notion (codes valides 5C)</h4>
-        <div id="decoder-chart-rows"></div>
-      </div>
-    </section>
 
     <!-- ==================== ECRAN D'IDENTIFICATION OBLIGATOIRE ==================== -->
     <section class="card" id="start-gate">
@@ -692,7 +650,7 @@
     <div class="modal-card" style="max-width:420px; border-top-color:var(--violet);">
       <h2 id="prof-pwd-title" style="color:var(--violet);">Accès Mode Professeur</h2>
       <p style="margin:0 0 0.8rem; font-size:0.9rem; color:var(--muted);">
-        Saisissez le mot de passe enseignant pour ouvrir le panneau de pilotage et le décodeur de classe.
+        Saisissez le mot de passe enseignant pour ouvrir la démonstration.
       </p>
       <input type="password" id="prof-pwd-input" placeholder="Mot de passe..." style="width:100%; padding:0.65rem 0.85rem; border-radius:10px; border:2px solid var(--border); font-size:0.95rem; margin-bottom:0.5rem;">
       <div class="feedback-msg ko" id="prof-pwd-err" style="margin-top:0; margin-bottom:0.75rem;">Mot de passe incorrect.</div>

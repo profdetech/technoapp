@@ -1291,107 +1291,6 @@
     color: #1e293b;
   }
 
-  /* ==================== MODE PROF ==================== */
-  #prof-panel {
-    display: none;
-    border: 2px solid var(--violet);
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 1.4rem 1.5rem;
-    margin: 1.25rem auto;
-    box-shadow: 0 10px 30px rgba(109, 40, 217, 0.14);
-  }
-
-  #prof-panel.open { display: block; }
-
-  .prof-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 2px solid var(--violet-light);
-    margin-bottom: 1rem;
-  }
-
-  .prof-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-bottom: 1.2rem;
-  }
-
-  #decoder-input {
-    width: 100%;
-    min-height: 120px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.85rem;
-    padding: 0.8rem;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    background: #f8fafc;
-    resize: vertical;
-  }
-
-  .decoder-table-wrap {
-    overflow-x: auto;
-    margin-top: 1rem;
-  }
-
-  table.decoder-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.84rem;
-  }
-
-  table.decoder-table th, table.decoder-table td {
-    border: 1px solid #e2e8f0;
-    padding: 0.52rem 0.6rem;
-    text-align: left;
-  }
-
-  table.decoder-table th {
-    background: #f1f5f9;
-    color: var(--blue-dark);
-    font-weight: 800;
-  }
-
-  .pill-ok { background: var(--green-light); color: #14532d; padding: 0.16rem 0.5rem; border-radius: 999px; font-weight: 800; font-size: 0.76rem; }
-  .pill-warn { background: var(--orange-light); color: #92400e; padding: 0.16rem 0.5rem; border-radius: 999px; font-weight: 800; font-size: 0.76rem; }
-  .pill-err { background: var(--red-light); color: #7f1d1d; padding: 0.16rem 0.5rem; border-radius: 999px; font-weight: 800; font-size: 0.76rem; }
-
-  .chart-wrap {
-    margin-top: 1.2rem;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 1rem 1.15rem;
-  }
-
-  .chart-row {
-    display: grid;
-    grid-template-columns: 230px 1fr 56px;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 0.55rem;
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
-
-  .chart-bar-bg {
-    height: 16px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .chart-bar-fg {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.35s ease;
-  }
-
   /* ==================== FOOTER ==================== */
   footer.site-footer {
     border-top: 1px solid #cbd5e1;
@@ -1434,7 +1333,6 @@
     #stepper-bar { grid-template-columns: repeat(2, 1fr); }
     .inspector-stage, .sim-layout, .usb-dashboard, .comp-grid, .report-columns { grid-template-columns: 1fr; }
     .units-grid, .inspector-buttons, .order-grid { grid-template-columns: repeat(2, 1fr); }
-    .chart-row { grid-template-columns: 1fr; gap: 0.25rem; }
   }
 
   @media (max-width: 520px) {

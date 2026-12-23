@@ -39,60 +39,6 @@
   <!-- BARRE D'ETAPES -->
   <nav id="stepper-bar" class="stepper-bar hidden" aria-label="Étapes de la mission"></nav>
 
-  <!-- PANNEAU MODE PROF (MASQUE PAR DEFAUT) -->
-  <section id="prof-panel" class="card prof-panel hidden">
-    <div class="mission-header" style="border-bottom-color:#e9d5ff;">
-      <div>
-        <span class="mission-tag" style="background:#ede9fe;color:#6d28d9;">Mode Enseignant Actif</span>
-        <h2 class="mission-title">Pilotage & Décodeur de classe (Mission 5E)</h2>
-      </div>
-      <span style="font-size:0.82rem;color:#6d28d9;font-weight:700;">⚠️ Logs Sheets suspendus en Mode Prof</span>
-    </div>
-
-    <div class="prof-bar">
-      <button class="btn btn-violet btn-sm" id="prof-unlock-all">🔓 Tout débloquer (les 7 missions)</button>
-      <button class="btn btn-outline btn-sm" id="prof-reset-all">🔄 Réinitialiser le parcours</button>
-      <button class="btn btn-orange btn-sm" id="prof-test-sheets">📡 Tester les logs Sheets</button>
-      <button class="btn btn-red btn-sm" id="prof-exit">🚪 Quitter le Mode Prof</button>
-    </div>
-
-    <h3 style="margin:6px 0 6px;font-size:1rem;">Décodeur universel de Codes Bilan (41 caractères)</h3>
-    <p style="margin:0 0 8px;font-size:0.85rem;color:var(--muted);">
-      Colle un code par ligne (formats acceptés : <code>Nom Prénom : 5E-...</code> ou <code>5E-...</code> seul).
-    </p>
-    <textarea id="prof-decoder-input" class="decoder-area" placeholder="Ex : DUPONT Léo : 5E-DUPL-11-12-09-FFE0-00-181015-K7M2-R4P9"></textarea>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-      <button class="btn btn-primary btn-sm" id="prof-decode-btn">🔍 Décoder la classe</button>
-      <button class="btn btn-outline btn-sm" id="prof-sample-btn">🧪 Tester avec 4 exemples</button>
-      <button class="btn btn-green btn-sm hidden" id="prof-export-csv">📥 Exporter en CSV</button>
-    </div>
-
-    <div id="prof-decode-output" class="hidden">
-      <div class="table-wrap">
-        <table class="prof-table">
-          <thead>
-            <tr>
-              <th>Élève / Ligne</th>
-              <th>Mission</th>
-              <th>ID</th>
-              <th>Score</th>
-              <th>Niveau</th>
-              <th>Durée</th>
-              <th>Cadenas forcés</th>
-              <th>Notions à revoir</th>
-              <th>Contrôle intégrité</th>
-            </tr>
-          </thead>
-          <tbody id="prof-table-body"></tbody>
-        </table>
-      </div>
-      <div id="prof-chart-box" style="margin-top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
-        <h4 style="margin:0 0 10px;font-size:0.95rem;">📊 Taux de réussite de la classe par notion (codes valides)</h4>
-        <div id="prof-chart-bars"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ECRAN D'IDENTIFICATION OBLIGATOIRE -->
   <section id="start-gate" class="card start-gate">
     <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
@@ -848,7 +794,7 @@
 <div id="modal-prof-pw" class="modal-backdrop hidden">
   <div class="modal-card" style="max-width:400px;">
     <h2>🔐 Accès Mode Professeur</h2>
-    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Saisissez le mot de passe enseignant pour déverrouiller le panneau de pilotage et le décodeur de classe.</p>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Saisissez le mot de passe enseignant pour ouvrir la démonstration.</p>
     <input id="prof-pw-input" type="password" placeholder="Mot de passe" style="width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem;margin-bottom:10px;">
     <div id="prof-pw-err" style="color:var(--red);font-size:0.84rem;font-weight:700;margin-bottom:8px;" class="hidden">Mot de passe incorrect.</div>
     <div style="display:flex;justify-content:flex-end;gap:8px;">

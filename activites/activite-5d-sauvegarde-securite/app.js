@@ -5,8 +5,6 @@
     const MISSION_TITLE = 'Mission 5D : Sauvegarde et sécurité des données (« Mission Anti-Catastrophe »)';
     const TOTAL_STEPS = 6;
     const SAFE_ALPHA = '23456789ACDEFHJKMNPRTVWXY'; // 25 caractères sans ambiguïté
-    const CODE_REGEX = /(([3456][A-Z])-([A-Z0-9]{4})-(\d{2})-(\d{2})-(\d{2})-([0-9A-F]{4})-([0-9A-F]{2})-(\d{6})-([A-Z0-9]{4})-([A-Z0-9]{4}))/i;
-
     const LOG_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec';
     const LOG_SKIP_PROF_MODE = true;
 
@@ -32,7 +30,6 @@
 
     let finalCodeLocked = false;
     let lastGeneratedCode = '';
-    let lastDecodedRows = [];
 
     /* =====================================================================
        JOURNALISATION GOOGLE SHEETS (APPS SCRIPT)
@@ -1493,32 +1490,19 @@
     const profAuthModal = document.getElementById('prof-auth-modal');
     const profPassInput = document.getElementById('prof-pass-input');
     const profAuthError = document.getElementById('prof-auth-error');
-    const profPanelModal = document.getElementById('prof-panel');
 
     ProfMode.bindAccess({
       badge: badgeClasse, trigger: btnMpf, input: profPassInput, error: profAuthError, modal: profAuthModal,
       submit: document.getElementById('btn-prof-auth-submit'), cancel: document.getElementById('btn-prof-auth-cancel'),
       expected: 'profdetech', isActive: () => profMode,
       badgeArmedClass: 'prof-armed', triggerArmedClass: 'armed', useTabIndex: true,
-      keepArmedWhenActive: true, onReopen: () => profPanelModal.classList.add('open'),
-      onActivate: () => {
-        profMode = true;
-        badgeClasse.classList.add('prof-armed');
-        btnMpf.classList.add('armed');
-        btnMpf.textContent = '🎓 Mode Prof (Ouvrir)';
-        profPanelModal.classList.add('open');
-      }
-    });
-
-    document.getElementById('btn-close-prof-panel').addEventListener('click', () => {
-      profPanelModal.classList.remove('open');
-    });
-    profPanelModal.addEventListener('click', (e) => {
-      if (e.target === profPanelModal) profPanelModal.classList.remove('open');
+      keepArmedWhenActive: true,
+      onActivate: () => { profMode = true; },
+      onDeactivate: () => { profMode = false; }
     });
 
     // Pilotage Mode Prof : Tout débloquer
-    document.getElementById('btn-prof-unlock-all').addEventListener('click', () => {
+    function profUnlockAll() {
       if (!isLoggedIn) {
         currentStudentId = 'PROF';
         isLoggedIn = true;
@@ -1534,309 +1518,7 @@
         document.getElementById(`btn-next-${n}`).classList.add('show');
       });
       renderStepper();
-      profPanelModal.classList.remove('open');
-    });
-
-    // Pilotage Mode Prof : Réinitialiser
-    document.getElementById('btn-prof-reset-all').addEventListener('click', () => {
-      window.location.reload();
-    });
-
-    // Pilotage Mode Prof : Tester les logs Google Sheets
-    document.getElementById('btn-prof-test-sheets').addEventListener('click', (event) => {
-      if (!ProfMode.canTestSheets(event.currentTarget)) return;
-      const testBits = '1'.repeat(TOTAL_QUESTIONS);
-      const testCode = buildBilanCode(MISSION_ID, 'TEST', TOTAL_QUESTIONS, TOTAL_QUESTIONS, 10, testBits, new Set());
-
-      logConnexion('TEST', 'TEST_PROF', { _forceTest: true });
-      logCodeBilan({
-        idEleve: 'TEST',
-        codeBilan: testCode,
-        score: TOTAL_QUESTIONS,
-        nbQ: TOTAL_QUESTIONS,
-        taux: 100,
-        niveau: 'TBM',
-        dureeMin: 10,
-        cadenasForces: 'Aucun',
-        questionsRatees: 'Aucune'
-      }, { _forceTest: true });
-
-      alert(
-        `✅ Logs de test envoyés vers Google Sheets !\n\n` +
-        `• Onglet web_connexion : ID TEST (Mission ${MISSION_ID})\n` +
-        `• Onglet web_codes : ${testCode}\n\n` +
-        `Vérifiez votre classeur Google Sheets dans quelques secondes.`
-      );
-    });
-
-    // Pilotage Mode Prof : Quitter le Mode Prof
-    document.getElementById('btn-prof-quit').addEventListener('click', () => {
-      profMode = false;
-      badgeClasse.classList.remove('prof-armed');
-      btnMpf.classList.remove('armed');
-      btnMpf.setAttribute('tabindex', '-1');
-      btnMpf.textContent = 'Mpf';
-      profPanelModal.classList.remove('open');
-      renderStepper();
-    });
-
-    /* =====================================================================
-       DÉCODEUR DE CLASSE + 4 EXEMPLES + GRAPHIQUE + EXPORT CSV
-       ===================================================================== */
-    const decoderInput = document.getElementById('decoder-input');
-    const decoderResults = document.getElementById('decoder-results');
-    const decoderQChart = document.getElementById('decoder-q-chart');
-    const btnExportCsv = document.getElementById('btn-export-csv');
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
     }
-
-    function fillFourExampleCodes() {
-      // 4 exemples générés dynamiquement pour MISSION_ID et TOTAL_QUESTIONS courants
-      const bitsAll = '1'.repeat(TOTAL_QUESTIONS);
-      const bitsEx2 = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => (i === 3 || i === 6 || i === 9 ? '0' : '1')).join('');
-      const scoreEx2 = bitsEx2.split('').filter(b => b === '1').length;
-      const bitsEx3 = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => (i === 1 || i === 5 ? '0' : '1')).join('');
-      const scoreEx3 = bitsEx3.split('').filter(b => b === '1').length;
-
-      const sharedSalt = generateSalt4();
-      const code1 = buildBilanCode(MISSION_ID, '5D01', TOTAL_QUESTIONS, TOTAL_QUESTIONS, 12, bitsAll, new Set());
-      const code2 = buildBilanCode(MISSION_ID, '5D07', scoreEx2, TOTAL_QUESTIONS, 9, bitsEx2, new Set([2, 4]));
-      const code3 = buildBilanCode(MISSION_ID, '5D14', scoreEx3, TOTAL_QUESTIONS, 1, bitsEx3, new Set(), sharedSalt);
-      // Exemple 4 : falsifié (score modifié sans signature correspondante)
-      const valid4 = buildBilanCode(MISSION_ID, '5D22', Math.max(1, TOTAL_QUESTIONS - 4), TOTAL_QUESTIONS, 7, '1'.repeat(Math.max(1, TOTAL_QUESTIONS - 4)) + '0'.repeat(Math.min(4, TOTAL_QUESTIONS - 1)), new Set());
-      const parts4 = valid4.split('-');
-      parts4[2] = String(TOTAL_QUESTIONS).padStart(2, '0'); // falsification du score
-      const code4 = parts4.join('-');
-
-      decoderInput.value = [
-        `Dupont Lucas : ${code1}`,
-        `Martin Chloé : ${code2}`,
-        `Bernard Léo : ${code3}`,
-        `Moreau Yanis : ${code4}`
-      ].join('\n');
-
-      runClassDecoder();
-    }
-
-    document.getElementById('btn-test-examples').addEventListener('click', fillFourExampleCodes);
-
-    function runClassDecoder() {
-      const lines = decoderInput.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      if (!lines.length) {
-        decoderResults.innerHTML = '<p style="color:#b45309; font-weight:700; margin-top:8px;">⚠️ Colle au moins un Code Bilan ci-dessus.</p>';
-        decoderQChart.style.display = 'none';
-        btnExportCsv.disabled = true;
-        lastDecodedRows = [];
-        return;
-      }
-
-      const saltCounts = {};
-      const parsed = lines.map(line => {
-        const match = line.match(CODE_REGEX);
-        if (!match) {
-          return { validFormat: false, eleve: line.slice(0, 32), rawCode: line };
-        }
-        const before = line.slice(0, match.index).trim();
-        const eleve = before.replace(/[:;\-\|\/]+$/g, '').trim() || '—';
-
-        const fullCode = match[1].toUpperCase();
-        const missionId = match[2].toUpperCase();
-        const idEleve = match[3].toUpperCase();
-        const score = parseInt(match[4], 10);
-        const nbQ = parseInt(match[5], 10);
-        const duree = parseInt(match[6], 10);
-        const rep4 = match[7].toUpperCase();
-        const forcedHex2 = match[8].toUpperCase();
-        const jjhhmm = match[9];
-        const sel4 = match[10].toUpperCase();
-        const cle4 = match[11].toUpperCase();
-
-        const bits = hex4ToBits(rep4, nbQ);
-        const forcedList = hex2ToForcedList(forcedHex2);
-        const core = `${missionId}-${idEleve}-${match[4]}-${match[5]}-${match[6]}-${rep4}-${forcedHex2}-${jjhhmm}-${sel4}`;
-        const signatureValid = MissionCore.verifySignature(core, cle4);
-        const bitsSum = bits.split('').reduce((acc, b) => acc + parseInt(b, 10), 0);
-        const sigOk = signatureValid && (bitsSum === score) && (nbQ >= 1 && nbQ <= 16);
-
-        saltCounts[sel4] = (saltCounts[sel4] || 0) + 1;
-
-        const missed = [];
-        for (let q = 0; q < nbQ; q++) {
-          if (bits[q] === '0') missed.push('Q' + (q + 1));
-        }
-
-        return {
-          validFormat: true,
-          fullCode,
-          eleve,
-          missionId,
-          idEleve,
-          score,
-          nbQ,
-          taux: nbQ > 0 ? Math.round((score / nbQ) * 100) : 0,
-          niveau: getNiveauCode(score, nbQ),
-          duree,
-          forcedList,
-          dateHeure: `J${jjhhmm.slice(0, 2)} • ${jjhhmm.slice(2, 4)}h${jjhhmm.slice(4, 6)}`,
-          missedStr: missed.length ? missed.join(', ') : 'Aucune',
-          bits,
-          sel4,
-          sigOk
-        };
-      });
-
-      parsed.forEach(r => {
-        if (!r.validFormat) {
-          r.statusLabel = 'Format invalide';
-          r.stCls = 'st-err';
-          r.stBadge = '❌ Format invalide';
-          return;
-        }
-        if (!r.sigOk) {
-          r.statusLabel = 'Code falsifié';
-          r.stCls = 'st-err';
-          r.stBadge = '❌ Code falsifié';
-        } else if (saltCounts[r.sel4] > 1) {
-          r.statusLabel = 'COPIE DETECTEE';
-          r.stCls = 'st-err';
-          r.stBadge = '🚨 COPIE DÉTECTÉE';
-        } else if (r.duree <= 1) {
-          r.statusLabel = 'Trop rapide (<= 1 min)';
-          r.stCls = 'st-warn';
-          r.stBadge = '⏱️ Trop rapide (≤ 1 min)';
-        } else if (r.forcedList.length > 0) {
-          r.statusLabel = `Cadenas forcés (C${r.forcedList.join(', C')})`;
-          r.stCls = 'st-warn';
-          r.stBadge = `⚠️ Cadenas forcés (C${r.forcedList.join(', C')})`;
-        } else {
-          r.statusLabel = 'Valide';
-          r.stCls = 'st-ok';
-          r.stBadge = '✅ Valide';
-        }
-      });
-
-      lastDecodedRows = parsed;
-      btnExportCsv.disabled = parsed.length === 0;
-
-      const rowsHtml = parsed.map(r => {
-        if (!r.validFormat) {
-          return `<tr><td>${escapeHtml(r.eleve)}</td><td colspan="9"><span class="st-err">❌ Format invalide (41 car. attendus)</span></td></tr>`;
-        }
-        const forcedFmt = r.forcedList.length ? `C${r.forcedList.join(', C')}` : 'Aucun';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.eleve)}</strong></td>
-            <td><span class="${r.stCls}">${r.stBadge}</span></td>
-            <td><strong>${r.missionId}</strong></td>
-            <td><code>${r.idEleve}</code></td>
-            <td><strong>${r.score}/${r.nbQ}</strong> (${r.taux}%)</td>
-            <td><strong>${r.niveau}</strong></td>
-            <td>${r.duree} min</td>
-            <td>${forcedFmt}</td>
-            <td>${r.dateHeure}</td>
-            <td>${r.missedStr}</td>
-          </tr>
-        `;
-      }).join('');
-
-      decoderResults.innerHTML = `
-        <table class="decoder-table">
-          <thead>
-            <tr>
-              <th>Élève</th><th>Statut</th><th>Mission</th><th>ID</th><th>Score</th>
-              <th>Niveau</th><th>Durée</th><th>Forcés</th><th>Jour/Heure</th><th>Ratées</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-
-      const validCopies = parsed.filter(r => r.validFormat && r.sigOk && r.nbQ === TOTAL_QUESTIONS);
-      if (validCopies.length > 0) {
-        const barsHtml = questionBank.map((q, idx) => {
-          const okCount = validCopies.reduce((acc, r) => acc + (r.bits[idx] === '1' ? 1 : 0), 0);
-          const pct = Math.round((okCount / validCopies.length) * 100);
-          const barColor = pct >= 75 ? '#10b981' : (pct >= 45 ? '#f59e0b' : '#ef4444');
-          return `
-            <div class="q-bar-row">
-              <span title="${escapeHtml(q.q)}">Q${idx + 1} • ${escapeHtml(q.topic)}</span>
-              <div class="q-bar-track">
-                <div class="q-bar-fill" style="width:${pct}%; background:${barColor};"></div>
-              </div>
-              <span style="text-align:right; color:${barColor};">${pct} %</span>
-            </div>
-          `;
-        }).join('');
-
-        decoderQChart.innerHTML = `
-          <h4>📊 Taux de réussite par notion (${validCopies.length} copie(s) valide(s))</h4>
-          ${barsHtml}
-        `;
-        decoderQChart.style.display = 'block';
-      } else {
-        decoderQChart.style.display = 'none';
-      }
-    }
-
-    document.getElementById('btn-run-decode').addEventListener('click', runClassDecoder);
-    document.getElementById('btn-clear-decode').addEventListener('click', () => {
-      decoderInput.value = '';
-      decoderResults.innerHTML = '';
-      decoderQChart.style.display = 'none';
-      btnExportCsv.disabled = true;
-      lastDecodedRows = [];
-    });
-
-    btnExportCsv.addEventListener('click', () => {
-      if (!lastDecodedRows.length) return;
-      const headers = [
-        'Eleve', 'Statut', 'Mission', 'ID_Eleve', 'Score', 'Nb_Questions',
-        'Pourcentage', 'Niveau', 'Duree_min', 'Cadenas_Forces', 'Jour_Heure', 'Questions_Ratees', 'Code_Bilan'
-      ];
-      const csvLines = [headers.join(';')];
-
-      lastDecodedRows.forEach(r => {
-        if (!r.validFormat) {
-          csvLines.push([
-            `"${(r.eleve || '').replace(/"/g, '""')}"`,
-            `"${r.statusLabel}"`,
-            '', '', '', '', '', '', '', '', '', '',
-            `"${(r.rawCode || '').replace(/"/g, '""')}"`
-          ].join(';'));
-        } else {
-          const forcedFmt = r.forcedList.length ? `C${r.forcedList.join(', C')}` : 'Aucun';
-          csvLines.push([
-            `"${(r.eleve || '').replace(/"/g, '""')}"`,
-            `"${r.statusLabel}"`,
-            r.missionId,
-            r.idEleve,
-            r.score,
-            r.nbQ,
-            `${r.taux}%`,
-            r.niveau,
-            r.duree,
-            `"${forcedFmt}"`,
-            `"${r.dateHeure}"`,
-            `"${r.missedStr}"`,
-            r.fullCode
-          ].join(';'));
-        }
-      });
-
-      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `resultats_classe_mission_${MISSION_ID}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
 
     /* =====================================================================
        INITIALISATION AU CHARGEMENT
@@ -1852,11 +1534,10 @@
       initQuizSession();
       loginInput.focus();
       ProfMode.bind({
-        unlockSelector: '#btn-prof-unlock-all',
-        isActive: () => profMode,
+
         unlock: () => {
           profMode = true;
-          document.getElementById('btn-prof-unlock-all').click();
+          profUnlockAll();
           [1, 2, 3, 4, 5].forEach((number) => completeMissionStep(number, true));
         },
         quiz: () => {

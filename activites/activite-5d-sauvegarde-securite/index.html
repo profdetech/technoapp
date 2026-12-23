@@ -576,56 +576,13 @@
   <div class="modal-backdrop" id="prof-auth-modal" role="dialog" aria-modal="true" aria-labelledby="prof-auth-title">
     <div class="modal-card modal-sm">
       <h3 class="modal-title" id="prof-auth-title">🔑 Accès Enseignant</h3>
-      <p style="font-size:0.9rem; color:#475569;">Entre le mot de passe enseignant pour ouvrir le Panneau de pilotage et le Décodeur de classe :</p>
+      <p style="font-size:0.9rem; color:#475569;">Entre le mot de passe enseignant pour ouvrir la démonstration :</p>
       <input type="password" id="prof-pass-input" class="modal-input" placeholder="Mot de passe..." autocomplete="off">
       <div id="prof-auth-error" class="modal-error">❌ Mot de passe incorrect</div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="btn-prof-auth-cancel" style="padding:9px 16px; font-size:0.92rem;">Annuler</button>
         <button type="button" class="btn-primary" id="btn-prof-auth-submit" style="padding:9px 16px; font-size:0.92rem;">Valider</button>
       </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       PANNEAU ENSEIGNANT (#prof-panel) & DÉCODEUR DE CLASSE
-       ======================================================================= -->
-  <div class="modal-backdrop" id="prof-panel" role="dialog" aria-modal="true" aria-labelledby="prof-panel-title">
-    <div class="modal-card modal-wide">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h3 class="modal-title" id="prof-panel-title">🎓 Panneau Enseignant &amp; Décodeur de classe — Mission 5D</h3>
-        <button type="button" class="btn-secondary" id="btn-close-prof-panel" style="padding:6px 14px; font-size:0.86rem;">✖ Fermer la fenêtre</button>
-      </div>
-
-      <!-- Barre de Pilotage -->
-      <div class="prof-pilot-bar">
-        <strong style="font-size:0.92rem; color:#1e3a8a;">🎛️ Pilotage du parcours :</strong>
-        <div class="prof-pilot-btns">
-          <button type="button" class="btn-prof-action" id="btn-prof-unlock-all">🔓 Tout débloquer (les 6 missions)</button>
-          <button type="button" class="btn-prof-action" id="btn-prof-reset-all">🔄 Réinitialiser le parcours</button>
-          <button type="button" class="btn-prof-action sheets" id="btn-prof-test-sheets">📡 Tester les logs Sheets</button>
-          <button type="button" class="btn-prof-action danger" id="btn-prof-quit">🚪 Quitter le Mode Prof</button>
-        </div>
-      </div>
-
-      <div class="prof-pilot-note">
-        ℹ️ <strong>Journalisation Google Sheets :</strong> tant que le Mode Prof est actif, les connexions et Codes Bilan ne sont pas envoyés vers Google Sheets (<code>LOG_SKIP_PROF_MODE = true</code>). Utilisez <strong>Tester les logs Sheets</strong> pour vérifier l'écriture dans <code>web_connexion</code> et <code>web_codes</code>, ou cliquez sur <strong>Quitter le Mode Prof</strong> avant de générer un vrai Code Bilan.
-      </div>
-
-      <!-- Décodeur de classe -->
-      <h4 style="font-size:1.05rem; font-weight:800; color:#1e293b; margin-bottom:4px;">🔍 Décodeur de classe (Codes Bilan 41 caractères)</h4>
-      <p style="font-size:0.88rem; color:#475569;">
-        Colle les Codes Bilan de toute la classe (un élève par ligne, avec ou sans nom devant, ex. <code>Dupont Lucas : 5D-5D12-09-10-12-FFC0-00-141224-X7W9-K4F9</code>).
-      </p>
-      <textarea id="decoder-input" class="decoder-textarea" placeholder="Colle ici les Codes Bilan des élèves (un par ligne)..."></textarea>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn-primary" id="btn-run-decode" style="padding:9px 18px; font-size:0.92rem;">🔎 Analyser les codes</button>
-        <button type="button" class="btn-secondary" id="btn-test-examples" style="padding:9px 16px; font-size:0.92rem;">🧪 Tester avec 4 exemples</button>
-        <button type="button" class="btn-secondary" id="btn-export-csv" style="padding:9px 16px; font-size:0.92rem;" disabled>📥 Exporter en CSV</button>
-        <button type="button" class="btn-secondary" id="btn-clear-decode" style="padding:9px 14px; font-size:0.92rem;">🗑️ Effacer</button>
-      </div>
-
-      <div id="decoder-results" class="decoder-table-wrap"></div>
-      <div id="decoder-q-chart" class="q-chart-box" style="display:none;"></div>
     </div>
   </div>
 
