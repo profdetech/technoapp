@@ -12,7 +12,7 @@ const { validateConfig } = context.engine;
 const loadConfig = (activity) => JSON.parse(fs.readFileSync(path.join(root, "activites", activity, "data.json"), "utf8"));
 
 test("les configurations des missions migrées et du modèle respectent le contrat commun", () => {
-  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "activite-5c-poids-fichiers", "activite-5d-sauvegarde-securite", "_template-mission"]) {
+  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "activite-5c-poids-fichiers", "activite-5d-sauvegarde-securite", "activite-3d-serre-automatisee", "_template-mission"]) {
     assert.doesNotThrow(() => validateConfig(loadConfig(activity)));
   }
 });

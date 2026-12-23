@@ -133,6 +133,18 @@
       "niveauCourt": "3e",
       "theme": "Robotique et chaînes fonctionnelles",
       "path": "./activites/activite-3c-chaines-maqueen/index.html"
+    },
+    {
+      "id": "activite-3d-serre-automatisee",
+      "code": "3D",
+      "type": "🔐 Mission",
+      "icone": "🌿",
+      "titre": "Mission 3D — Audit de la serre du collège",
+      "description": "Analyse les acteurs, les modèles de serre, les chaînes fonctionnelles, les signaux et le codage sur 8 bits.",
+      "niveau": "3ème",
+      "niveauCourt": "3e",
+      "theme": "Serre automatisée",
+      "path": "./activites/activite-3d-serre-automatisee/index.html"
     }
   ]
 }

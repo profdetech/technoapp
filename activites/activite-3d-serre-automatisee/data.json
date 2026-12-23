@@ -1,0 +1,97 @@
+{
+  "id": "activite-3d-serre-automatisee",
+  "missionId": "3D",
+  "profCode": "profdetech",
+  "badgeClasse": "🔧 Technologie • 3ème • Cycle 4 • Mission 3D",
+  "badgeModal": "Mission • 3ème",
+  "titre": "Mission 3D — Audit de la serre du collège",
+  "sousTitre": "Analyse les besoins, compare les modèles et décompose les chaînes fonctionnelles d'une serre automatisée.",
+  "bilanTitre": "🎓 Bilan Final — Serre automatisée",
+  "niveau": "3ème",
+  "cycle": "Cycle 4",
+  "theme": "Serre automatisée",
+  "duree": "90 min",
+  "objectifs": [
+    "Représenter simplement les acteurs et les cas d'utilisation d'une serre.",
+    "Évaluer des modèles avec des exigences éliminatoires.",
+    "Reconstituer les chaînes d'énergie et d'information.",
+    "Distinguer les signaux logique, analogique et numérique.",
+    "Coder et décoder des informations sur un octet de 8 bits."
+  ],
+  "etapes": [
+    "1. Expérience utilisateur",
+    "2. Comparer les modèles",
+    "3. Chaîne d'énergie",
+    "4. Chaîne d'information",
+    "5. Signaux & binaire",
+    "6. Quiz & Bilan"
+  ],
+  "exampleId": "3D12",
+  "logging": { "webappUrl": "", "skipProfMode": true },
+  "cadenas": {
+    "1": {
+      "type": "qcm",
+      "question": "Pourquoi la sonde de température ne figure-t-elle pas parmi les acteurs ?",
+      "attente": "Place les acteurs, les cas d'utilisation et les associations, puis valide l'audit utilisateur.",
+      "suivant": "Passer à la comparaison des modèles →",
+      "opts": ["Elle ne mesure que la température de nuit.", "C'est un composant interne à la serre.", "Elle n'est pas alimentée en électricité."],
+      "ans": 1,
+      "hint": "Un acteur est extérieur au système étudié.",
+      "ok": "La sonde est bien un composant interne."
+    },
+    "2": {
+      "type": "qcm",
+      "question": "Quel modèle respecte toutes les exigences du collège ?",
+      "attente": "Calcule l'indice de réparabilité et compare les trois modèles.",
+      "suivant": "Passer à la chaîne d'énergie →",
+      "opts": ["EcoSerre Compact S4", "SmartGrow Pro X6", "JardinKit Essentiel 35"],
+      "ans": 0,
+      "hint": "Élimine chaque modèle qui dépasse le budget ou une exigence obligatoire.",
+      "ok": "EcoSerre Compact S4 est la seule solution conforme."
+    },
+    "3": {
+      "type": "qcm",
+      "question": "Quel bloc convertit l'énergie électrique en mouvement de rotation ?",
+      "attente": "Reconstitue ALIMENTER → DISTRIBUER → CONVERTIR → TRANSMETTRE.",
+      "suivant": "Passer à la chaîne d'information →",
+      "opts": ["Le moteur électrique", "Le double relais", "Le panneau solaire"],
+      "ans": 0,
+      "hint": "Le moteur est l'organe qui produit le mouvement.",
+      "ok": "Le moteur assure la conversion électrique → mécanique."
+    },
+    "4": {
+      "type": "qcm",
+      "question": "Quel fin de course indique que la lucarne a atteint sa position maximale ?",
+      "attente": "Modélise la chaîne d'information et déclenche les trois scénarios.",
+      "suivant": "Passer aux signaux et au binaire →",
+      "opts": ["Fin de course basse", "Fin de course haute", "Flotteur d'eau"],
+      "ans": 1,
+      "hint": "Le fin de course haute commande l'arrêt en position ouverte.",
+      "ok": "Le fin de course haute sécurise la butée d'ouverture."
+    },
+    "5": {
+      "type": "qcm",
+      "question": "Quelle valeur décimale représente l'octet 00011011 ?",
+      "attente": "Classe les signaux, consulte la résolution 8 bits puis complète les conversions.",
+      "suivant": "Accéder au quiz final →",
+      "opts": ["27", "29", "43"],
+      "ans": 0,
+      "hint": "Additionne les poids 16 + 8 + 2 + 1.",
+      "ok": "00011011 vaut 27."
+    }
+  },
+  "quiz": [
+    {"id":0,"topic":"OST 2.1.3a","q":"Dans un diagramme de cas d'utilisation, où place-t-on le professeur référent ?","opts":["À l'intérieur du rectangle système","À l'extérieur du rectangle système","Dans une ellipse","Dans la batterie"],"ans":1,"why":"Le professeur est un acteur humain extérieur au système étudié."},
+    {"id":1,"topic":"OST 2.1.3a","q":"Quelle situation traduit une mauvaise expérience utilisateur ?","opts":["La trappe s'ouvre à hauteur de main","L'écran affiche 24 °C — OK","Le message ERR_09 apparaît sans explication","Le réglage est protégé"],"ans":2,"why":"Un code incompréhensible empêche l'utilisateur d'agir rapidement."},
+    {"id":2,"topic":"OST 3.1.3c","q":"Une exigence obligatoire n'est pas respectée. Que faire ?","opts":["La serre est retenue si elle est jolie","La serre est retenue si elle coûte peu","La serre est écartée","La serre est retenue provisoire"],"ans":2,"why":"Une exigence éliminatoire suffit à écarter un modèle."},
+    {"id":3,"topic":"OST 3.1.3c","q":"Quel défaut fait fortement baisser l'indice de réparabilité ?","opts":["Une notice en ligne","Une carte électronique collée","Des vis standard","Des pièces disponibles"],"ans":1,"why":"Une carte collée réduit fortement la démontabilité."},
+    {"id":4,"topic":"SFC 1.1.3a","q":"Quel bloc assure la conversion dans la chaîne d'énergie ?","opts":["Le moteur électrique","Le panneau solaire","Le double relais","Le capteur"],"ans":0,"why":"Le moteur transforme l'électricité en mouvement."},
+    {"id":5,"topic":"SFC 1.1.3a","q":"Quel est le rôle du réducteur + vis sans fin ?","opts":["Décider quand il fait chaud","Adapter le mouvement et le transformer en translation","Mesurer la position","Recharger la batterie"],"ans":1,"why":"Ce bloc adapte le couple, la vitesse et transforme la rotation en translation."},
+    {"id":6,"topic":"SFC 1.3.3a","q":"Quel flux relie la chaîne d'information à la chaîne d'énergie ?","opts":["Une mesure physique","Un ordre destiné au relais","Une énergie mécanique","Une recharge solaire"],"ans":1,"why":"La chaîne d'information envoie un ordre faible vers le relais."},
+    {"id":7,"topic":"SFC 1.3.3a","q":"Pourquoi programmer une zone neutre 22–26 °C ?","opts":["Pour éviter les démarrages répétés","Pour réduire la tension solaire","Pour ouvrir manuellement","Pour convertir le binaire"],"ans":0,"why":"L'hystérésis évite les battements du moteur autour d'une seule valeur."},
+    {"id":8,"topic":"SFC 1.4.3a","q":"Quel exemple est un signal logique ?","opts":["Une tension continue de 0 à 5 V","Un fin de course atteint ou non atteint","Une température sur courbe lisse","Un message LCD"],"ans":1,"why":"Un fin de course ne prend que les états 0 ou 1."},
+    {"id":9,"topic":"SFC 1.4.3a","q":"Quelle différence sépare analogique et numérique ?","opts":["Analogique continu, numérique quantifié","Analogique binaire, numérique continu","Le numérique ne peut pas être traité","Le numérique est toujours analogique"],"ans":0,"why":"La numérisation transforme une grandeur continue en paliers binaires."},
+    {"id":10,"topic":"SFC 1.4.3a","q":"Quelle valeur décimale représente 00101100 ?","opts":["36","42","44","52"],"ans":2,"why":"32 + 8 + 4 = 44."},
+    {"id":11,"topic":"SFC 1.4.3a","q":"Quel octet code la valeur décimale 145 ?","opts":["01010001","10001001","10010001","10010010"],"ans":2,"why":"145 = 128 + 16 + 1, soit 10010001."}
+  ]
+}

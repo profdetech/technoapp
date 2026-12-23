@@ -222,7 +222,7 @@ function createManualAccess({ failToOpen = false, armTimeoutMs = 5000 } = {}) {
     onDeactivate: () => { active = false; }
   });
   return {
-    dialogs, modal, error, badge, trigger,
+    dialogs, modal, error, badge, trigger, input,
     advanceFiveSeconds() {
       for (const [id, timer] of timers) {
         if (timer.delay <= 5000) {
@@ -253,6 +253,21 @@ test("l'accès du moteur commun reste utilisable après cinq secondes", () => {
   legacy.badge.click();
   legacy.advanceFiveSeconds();
   assert.equal(legacy.trigger.disabled, true);
+});
+
+test("la validation par Entrée empêche l'activation du bouton de fermeture", () => {
+  const access = createManualAccess();
+  access.badge.click();
+  access.trigger.click();
+  access.input.value = "exemple";
+  let prevented = false;
+  access.input.listeners.keydown({
+    key: "Enter",
+    preventDefault() { prevented = true; }
+  });
+  assert.equal(prevented, true);
+  assert.equal(access.dialogs.length, 1);
+  assert.equal(access.dialogs[0].open, true);
 });
 
 test("une validation pendant la fermeture rouvre la démonstration", () => {

@@ -153,7 +153,10 @@ const ProfMode = (() => {
     cancel.addEventListener("click", close);
     submit.addEventListener("click", validate);
     input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") validate();
+      if (event.key === "Enter") {
+        event.preventDefault();
+        validate();
+      }
       if (event.key === "Escape") close();
     });
     modal.addEventListener("click", (event) => {
