@@ -109,12 +109,12 @@
           Saisis ton identifiant élève de <strong>4 caractères exacts</strong> (lettres A–Z et chiffres 0–9, ex. <code>LUK4</code> ou <code>M5F2</code>).
         </p>
         <div class="id-input-row">
-          <input type="text" id="student-id-input" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false" aria-label="Identifiant élève 4 caractères">
+          <input type="text" id="student-id-input" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false" aria-label="Identifiant élève 4 caractères" aria-describedby="id-char-counter">
           <button type="button" id="btn-start-mission" class="btn btn-primary" disabled onclick="launchMissionWithId()">
             🚀 Commencer la mission
           </button>
         </div>
-        <div id="id-char-counter" class="char-counter">0 / 4 caractères</div>
+        <div id="id-char-counter" class="char-counter" role="status">0 / 4 caractères</div>
       </div>
     </div>
   </section>

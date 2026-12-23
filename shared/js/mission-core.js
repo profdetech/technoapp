@@ -1,5 +1,10 @@
 const MissionCore = (() => {
   const SAFE_ALPHA = "23456789ACDEFHJKMNPRTVWXY";
+  const reservedStudentIdMessage = "Cet identifiant est réservé au mode professeur.";
+
+  function isReservedStudentId(id) {
+    return id.toUpperCase() === "PROF";
+  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
@@ -291,6 +296,8 @@ const MissionCore = (() => {
     hex2ToForcedList,
     hex4ToBits,
     isLogConfigured,
+    isReservedStudentId,
+    reservedStudentIdMessage,
     renderStepper,
     renderLockOptions,
     sendSheetLog,

@@ -139,26 +139,31 @@ const idInput = document.getElementById('student-id-input');
 const startBtn = document.getElementById('btn-start-mission');
 const idCounter = document.getElementById('id-char-counter');
 
-idInput.addEventListener('input', () => {
+function validateStudentId() {
   const clean = normalizeStudentId(idInput.value);
   if (idInput.value !== clean) idInput.value = clean;
-  idCounter.textContent = clean.length + ' / 4 caractères';
-  if (clean.length === 4) {
+  const reserved = MissionCore.isReservedStudentId(clean);
+  idCounter.textContent = reserved ? MissionCore.reservedStudentIdMessage : clean.length + ' / 4 caractères';
+  idInput.setAttribute('aria-invalid', String(reserved));
+  if (clean.length === 4 && !reserved) {
     idCounter.classList.add('ok');
     startBtn.disabled = false;
   } else {
     idCounter.classList.remove('ok');
     startBtn.disabled = true;
   }
-});
+  return !startBtn.disabled;
+}
+
+idInput.addEventListener('input', validateStudentId);
 
 idInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !startBtn.disabled) launchMissionWithId();
+  if (e.key === 'Enter') launchMissionWithId();
 });
 
 function launchMissionWithId() {
-  const clean = normalizeStudentId(idInput.value);
-  if (clean.length !== 4) return;
+  if (!validateStudentId()) return;
+  const clean = idInput.value;
   currentStudentId = clean;
   startTime = Date.now();
 

@@ -53,25 +53,35 @@ const StudentId = {
     const counter = document.getElementById("start-id-counter");
     const error = document.getElementById("start-id-error");
     const button = document.getElementById("btn-start-mission");
+    const formatMessage = error.textContent;
 
     input.addEventListener("input", () => {
       input.value = StudentId.sanitize(input.value);
-      const ok = input.value.length === 4;
+      const reserved = MissionCore.isReservedStudentId(input.value);
+      const ok = input.value.length === 4 && !reserved;
       counter.textContent = ok ? "4 / 4 caractères ✅" : `${input.value.length} / 4 caractères`;
       counter.style.color = ok ? "var(--green)" : "var(--text-muted)";
       button.disabled = !ok;
-      if (ok) error.style.display = "none";
+      error.textContent = reserved ? MissionCore.reservedStudentIdMessage : formatMessage;
+      error.style.display = reserved ? "block" : "none";
+      input.setAttribute("aria-invalid", String(reserved));
     });
 
     const launch = () => {
       const cleanId = StudentId.sanitize(input.value);
       input.value = cleanId;
-      if (cleanId.length !== 4) {
+      const reserved = MissionCore.isReservedStudentId(cleanId);
+      if (cleanId.length !== 4 || reserved) {
+        button.disabled = true;
+        error.textContent = reserved ? MissionCore.reservedStudentIdMessage : formatMessage;
         error.style.display = "block";
+        input.setAttribute("aria-invalid", "true");
         input.focus();
         return;
       }
+      button.disabled = false;
       error.style.display = "none";
+      input.setAttribute("aria-invalid", "false");
       onStart(cleanId);
     };
 

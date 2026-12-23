@@ -404,22 +404,29 @@
   const idInput = $('student-id-input');
   const startBtn = $('btn-start-mission');
 
-  idInput.addEventListener('input', () => {
+  function validateStudentId() {
     const clean = normalizeStudentId(idInput.value);
     if (idInput.value !== clean) idInput.value = clean;
-    $('id-counter').textContent = `${clean.length} / 4 caractères saisis`;
-    startBtn.disabled = clean.length !== 4;
-  });
+    const reserved = MissionCore.isReservedStudentId(clean);
+    $('id-counter').textContent = reserved
+      ? MissionCore.reservedStudentIdMessage
+      : `${clean.length} / 4 caractères saisis`;
+    idInput.setAttribute('aria-invalid', String(reserved));
+    startBtn.disabled = clean.length !== 4 || reserved;
+    return !startBtn.disabled;
+  }
+
+  idInput.addEventListener('input', validateStudentId);
 
   idInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !startBtn.disabled) launchMissionWithId();
+    if (e.key === 'Enter') launchMissionWithId();
   });
 
   startBtn.addEventListener('click', launchMissionWithId);
 
   function launchMissionWithId() {
-    const id4 = normalizeStudentId(idInput.value);
-    if (id4.length !== 4) return;
+    if (!validateStudentId()) return;
+    const id4 = idInput.value;
     currentStudentId = id4;
     startTime = Date.now();
 

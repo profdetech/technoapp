@@ -13,7 +13,9 @@ Demandez simplement à Antigravity :
 > « Utilise le workflow `.agent/workflows/nouvelle-activite.md` pour créer une nouvelle activité de niveau 4e sur le thème [votre thème] avec 5 questions de quiz. »
 
 ## Suivi élève
-L'identifiant de démarrage est géré par `shared/js/student-id.js`. Son exemple est défini par `data-example` sur la section `start-gate`; le traitement de l'identifiant validé est propre à chaque activité.
+Dans le modèle et les missions qui utilisent `shared/js/student-id.js`, l'exemple d'identifiant est défini par `data-example` sur la section `start-gate`. Le traitement de l'identifiant validé est propre à chaque activité.
+
+L'identifiant `PROF` est réservé aux démonstrations et ne peut pas être utilisé pour démarrer une mission élève, quelle que soit la casse. Les anciennes progressions locales et lignes Google Sheets associées à cet identifiant ne sont pas modifiées, mais il n'est plus possible de reprendre une mission élève avec `PROF`.
 
 Les scores enregistrés par `StorageManager` dans `localStorage` via `shared/js/storage.js` apparaissent sous forme de badge sur le portail principal. La reprise des détails d'une mission dépend de ce que son code sauvegarde : pour la mission 5B, les cadenas validés et le Code Bilan sont conservés sur cet appareil pour le dernier identifiant utilisé; un quiz interrompu avant la génération du code doit être recommencé.
 

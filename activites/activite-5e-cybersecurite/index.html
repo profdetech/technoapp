@@ -58,8 +58,8 @@
       Saisis ton <strong>identifiant élève de 4 caractères exacts</strong> (lettres A-Z et chiffres 0-9, ex. 3 premières lettres de ton nom + 1ère lettre de ton prénom).
     </p>
     <div class="id-input-wrap">
-      <input id="student-id-input" class="id-input" type="text" maxlength="4" autocomplete="off" placeholder="EX: DUPL" aria-label="Identifiant élève 4 caractères">
-      <div id="id-counter" class="id-hint">0 / 4 caractères saisis</div>
+      <input id="student-id-input" class="id-input" type="text" maxlength="4" autocomplete="off" placeholder="EX: DUPL" aria-label="Identifiant élève 4 caractères" aria-describedby="id-counter">
+      <div id="id-counter" class="id-hint" role="status">0 / 4 caractères saisis</div>
     </div>
     <button id="btn-start-mission" class="btn btn-primary" disabled>🚀 Commencer la mission</button>
   </section>

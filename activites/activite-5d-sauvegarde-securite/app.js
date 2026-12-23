@@ -178,18 +178,22 @@
       const len = normalized.length;
       const hasInvalidChars = /[^A-Z0-9]/.test(normalized);
 
-      if (hasInvalidChars) {
+      if (hasInvalidChars || MissionCore.isReservedStudentId(normalized)) {
         loginInput.classList.add('invalid');
         loginInput.classList.remove('valid');
         loginCounter.textContent = `${len} / 4 caractères`;
         loginCounter.classList.remove('ok');
-        loginError.textContent = '⚠️ Format invalide : utilise uniquement des lettres majuscules (A–Z) et des chiffres (0–9), sans espace.';
+        loginError.textContent = hasInvalidChars
+          ? '⚠️ Format invalide : utilise uniquement des lettres majuscules (A–Z) et des chiffres (0–9), sans espace.'
+          : MissionCore.reservedStudentIdMessage;
         loginError.classList.add('show');
+        loginInput.setAttribute('aria-invalid', 'true');
         btnStartMission.disabled = true;
         return false;
       }
 
       loginError.classList.remove('show');
+      loginInput.setAttribute('aria-invalid', 'false');
       if (len === 4) {
         loginInput.classList.remove('invalid');
         loginInput.classList.add('valid');

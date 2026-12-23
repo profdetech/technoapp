@@ -173,29 +173,37 @@ const idInput = document.getElementById('student-id-input');
 const startBtn = document.getElementById('start-mission-btn');
 const idHelper = document.getElementById('id-helper-text');
 
-idInput.addEventListener('input', () => {
+function validateStudentId() {
   const norm = normalizeStudentId(idInput.value);
   if (idInput.value !== norm) idInput.value = norm;
   const len = norm.length;
-  startBtn.disabled = (len !== 4);
-  if (len === 4) {
+  const reserved = MissionCore.isReservedStudentId(norm);
+  startBtn.disabled = len !== 4 || reserved;
+  idInput.setAttribute('aria-invalid', String(reserved));
+  if (reserved) {
+    idHelper.textContent = MissionCore.reservedStudentIdMessage;
+    idHelper.classList.remove('ok');
+  } else if (len === 4) {
     idHelper.textContent = 'Identifiant prêt (4 / 4 caractères) ✓';
     idHelper.classList.add('ok');
   } else {
     idHelper.textContent = `${len} / 4 caractères saisis (lettres A-Z et chiffres 0-9)`;
     idHelper.classList.remove('ok');
   }
-});
+  return !startBtn.disabled;
+}
+
+idInput.addEventListener('input', validateStudentId);
 
 idInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !startBtn.disabled) launchMissionWithId();
+  if (e.key === 'Enter') launchMissionWithId();
 });
 
 startBtn.addEventListener('click', launchMissionWithId);
 
 function launchMissionWithId() {
-  const cleanId = normalizeStudentId(idInput.value);
-  if (cleanId.length !== 4) return;
+  if (!validateStudentId()) return;
+  const cleanId = idInput.value;
 
   currentStudentId = cleanId;
   missionStarted = true;
