@@ -8,7 +8,7 @@
       "windows": {
         "command": "py"
       },
-      "args": ["-u", "-m", "http.server", "8000", "--bind", "127.0.0.1"],
+      "args": ["-u", "-m", "http.server", "8000", "--bind", "localhost"],
       "options": {
         "cwd": "${workspaceFolder}"
       },
