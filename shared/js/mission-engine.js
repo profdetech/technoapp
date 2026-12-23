@@ -122,7 +122,9 @@ function sendSheetLog(type, payload) {
     type,
     missionId: config.missionId,
     title: config.titre,
-    payload,
+    payload: config?.logging?.page === "fichier"
+      ? { page: window.location.pathname.split("/").pop() || "index.html", ...payload }
+      : payload,
     skipProfMode: config?.logging?.skipProfMode,
     profMode,
     stripForceTest: config?.logging?.format === "historique"
@@ -227,6 +229,7 @@ function finishLock(n) {
   document.getElementById(`btn-next-${n}`).classList.add("show");
   completedMissions.add(n);
   if (unlockedUpTo < n + 1) unlockedUpTo = n + 1;
+  activityOptions.onLockCompleted?.(n, false);
   renderStepper();
   saveMissionProgress();
 }
@@ -265,6 +268,7 @@ window.confirmForceLock = (n) => {
 
   completedMissions.add(n);
   if (unlockedUpTo < n + 1) unlockedUpTo = n + 1;
+  activityOptions.onLockCompleted?.(n, true);
   renderStepper();
   saveMissionProgress();
 };
@@ -615,6 +619,9 @@ async function initMission() {
   document.getElementById("btn-close-objectives").addEventListener("click", () => {
     document.getElementById("objectives-modal").classList.remove("open");
   });
+  document.getElementById("btn-open-objectives")?.addEventListener("click", () => {
+    document.getElementById("objectives-modal").classList.add("open");
+  });
   document.getElementById("objectives-modal").addEventListener("click", (e) => {
     if (e.target === document.getElementById("objectives-modal")) {
       document.getElementById("objectives-modal").classList.remove("open");
@@ -628,13 +635,16 @@ async function initMission() {
   });
 
   document.getElementById("btn-choice-restart-quiz").addEventListener("click", restartQuiz);
-  document.getElementById("btn-finish-generate-code").addEventListener("click", () => {
+  document.getElementById("btn-finish-generate-code").addEventListener("click", async () => {
+    if (codeGenerated) return;
+    if (activityOptions.confirmGenerateCode && !await activityOptions.confirmGenerateCode()) return;
     if (codeGenerated) return;
     document.getElementById("code-bilan-intro").textContent =
       "Ton Code Bilan a été généré avec l'identifiant saisi au début de la mission :";
     generateAndDisplayBilanCode();
   });
-  document.getElementById("btn-restart-mission").addEventListener("click", () => {
+  document.getElementById("btn-restart-mission").addEventListener("click", async () => {
+    if (activityOptions.confirmRestartMission && !await activityOptions.confirmRestartMission()) return;
     StorageManager.clearProgress(config.id);
     window.location.reload();
   });

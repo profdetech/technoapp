@@ -10,10 +10,10 @@
   "duree": "45 min",
   "badgeClasse": "🔌 Technologie • 5ème • Cycle 4 • Mission 5C",
   "objectifs": [
-    "Comparer la taille de fichiers courants en Ko, Mo et Go.",
-    "Expliquer l’effet de la définition sur le poids d’une image ou d’une vidéo.",
-    "Distinguer compression avec perte et sans perte.",
-    "Choisir une compression adaptée à un besoin."
+    "Relier la quantité d'informations stockées (caractères, pixels, durée d'une vidéo) au poids en Ko, Mo et Go.",
+    "Expliquer pourquoi augmenter la définition (SD → HD → Full HD → 4K) fait gonfler la taille d'un fichier.",
+    "Comparer combien de photos ou de vidéos tiennent sur une clé USB de 32 Go.",
+    "Expliquer le rôle de la compression (sans perte ou avec perte) et adopter un réglage sobre."
   ],
   "etapes": [
     "1. Poids des fichiers",
@@ -21,12 +21,132 @@
     "3. Compression",
     "4. Quiz & Bilan"
   ],
-  "lockCount": 3,
-  "quizCount": 8,
-  "codeSelector": "#codeBilanText",
-  "exampleId": "5C12",
   "logging": {
     "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
-    "skipProfMode": true
-  }
+    "skipProfMode": true,
+    "format": "historique",
+    "page": "fichier"
+  },
+  "cadenas": {
+    "1": {
+      "type": "validation",
+      "attente": "Explore les unités et les fichiers, puis réussis le classement ci-dessus.",
+      "suivant": "Mission 2 : Labo Clé USB 32 Go →",
+      "ok": "Classement réussi !"
+    },
+    "2": {
+      "type": "validation",
+      "attente": "Teste la photo et la vidéo, puis réponds au défi ci-dessus.",
+      "suivant": "Mission 3 : La Compression →",
+      "ok": "Enquête 4K réussie !"
+    },
+    "3": {
+      "type": "validation",
+      "attente": "Teste les deux compressions et résous les deux situations ci-dessus.",
+      "suivant": "Mission 4 : Quiz final →",
+      "ok": "Choix de compression réussis !"
+    }
+  },
+  "quiz": [
+    {
+      "id": 0,
+      "topic": "Origine du poids d'une photo",
+      "q": "Pourquoi une photo pèse-t-elle beaucoup plus lourd qu'une page de texte ?",
+      "opts": [
+        "Parce que les couleurs pèsent physiquement plus lourd dans l'écran.",
+        "Parce qu'une photo doit mémoriser des millions de pixels colorés, alors qu'une page de texte ne stocke que quelques milliers de caractères.",
+        "Parce qu'un fichier texte n'est pas enregistré en octets.",
+        "Parce que l'appareil photo ajoute toujours une chanson cachée dans l'image."
+      ],
+      "ans": 1,
+      "why": "Le poids dépend de la quantité d'informations stockées : quelques milliers de caractères pour un texte contre plusieurs millions de pixels colorés pour une photo !"
+    },
+    {
+      "id": 1,
+      "topic": "Ordres de grandeur (Ko, Mo, Go)",
+      "q": "Quel ordre classe correctement les unités de stockage de la plus petite à la plus grande ?",
+      "opts": [
+        "Go < Mo < Ko < octet",
+        "octet < Mo < Ko < Go",
+        "octet < Ko < Mo < Go",
+        "Ko < octet < Go < Mo"
+      ],
+      "ans": 2,
+      "why": "On multiplie par environ 1 000 à chaque palier : 1 octet < 1 Ko (1 000 o) < 1 Mo (1 000 Ko) < 1 Go (1 000 Mo)."
+    },
+    {
+      "id": 2,
+      "topic": "Définition d'une image (HD / 4K)",
+      "q": "Vrai ou Faux : Passer une photo de la définition HD à la définition 4K augmente le nombre de pixels et donc le poids du fichier.",
+      "opts": [
+        "Vrai",
+        "Faux"
+      ],
+      "ans": 0,
+      "why": "Vrai ! Une photo 4K contient beaucoup plus de pixels (≈ 8,3 millions) qu'une photo HD (≈ 0,9 million), ce qui la rend plus nette mais nettement plus lourde."
+    },
+    {
+      "id": 3,
+      "topic": "Poids d'une vidéo",
+      "q": "Pourquoi une vidéo de 1 minute est-elle beaucoup plus lourde qu'une seule photo de même définition ?",
+      "opts": [
+        "Parce qu'une vidéo enchaîne 30 à 60 images par seconde (soit 1 800 images ou plus en 1 minute) ainsi que la piste audio.",
+        "Parce que les pixels d'une vidéo sont plus grands.",
+        "Parce qu'une vidéo ne peut jamais être compressée.",
+        "Parce qu'une vidéo est toujours enregistrée en texte."
+      ],
+      "ans": 0,
+      "why": "Une vidéo est une succession rapide de dizaines d'images chaque seconde, accompagnée du son : plus la durée et la définition augmentent, plus le fichier gonfle !"
+    },
+    {
+      "id": 4,
+      "topic": "Capacité d'une clé USB 32 Go",
+      "q": "Tu veux copier sur une clé USB de 32 Go des vidéos qui pèsent chacune 4 Go. Combien de vidéos entières peux-tu stocker au maximum ?",
+      "opts": [
+        "4 vidéos",
+        "8 vidéos",
+        "32 vidéos",
+        "128 vidéos"
+      ],
+      "ans": 1,
+      "why": "32 Go divisés par 4 Go par vidéo = 8 vidéos entières maximum sur la clé USB !"
+    },
+    {
+      "id": 5,
+      "topic": "Compression sans perte (ZIP)",
+      "q": "Que garantit une compression SANS perte (comme une archive ZIP) ?",
+      "opts": [
+        "Le fichier devient flou mais s'ouvre plus vite.",
+        "Le fichier est allégé et, une fois décompressé, on retrouve exactement toutes les données d'origine sans aucune perte.",
+        "On supprime la moitié des phrases inutiles dans un texte.",
+        "Le fichier ne peut plus être ouvert sur un autre ordinateur."
+      ],
+      "ans": 1,
+      "why": "La compression sans perte réorganise les répétitions (comme 6B au lieu de B B B B B B) : rien n'est perdu au retour à l'original !"
+    },
+    {
+      "id": 6,
+      "topic": "Compression avec perte (JPEG)",
+      "q": "Vrai ou Faux : Si l'on compresse trop fortement une photo avec perte (format JPEG), son poids baisse mais sa qualité visuelle finit par se dégrader (flou, blocs carrés).",
+      "opts": [
+        "Vrai",
+        "Faux"
+      ],
+      "ans": 0,
+      "why": "Vrai ! La compression avec perte cherche un compromis : modérée, elle réduit beaucoup le poids sans que l'œil voie la différence ; trop forte, les défauts apparaissent."
+    },
+    {
+      "id": 7,
+      "topic": "Choix raisonné & sobriété numérique",
+      "q": "Tu dois envoyer 15 photos de ton projet de technologie par la messagerie de l'ENT (qui limite la taille des pièces jointes). Quel réglage est le plus malin ?",
+      "opts": [
+        "Envoyer les 15 photos au format brut non compressé en 4K (25 Mo chacune).",
+        "Utiliser une définition adaptée (HD ou Full HD) avec compression JPEG pour alléger les fichiers tout en gardant des photos bien lisibles.",
+        "Filmer les photos en vidéo 4K pendant 10 minutes.",
+        "Renommer les fichiers en .txt pour réduire leur poids."
+      ],
+      "ans": 1,
+      "why": "Adapter la définition et utiliser la compression JPEG permet d'envoyer des photos nettes, rapides à charger, conformes à la limite de taille et plus sobres en énergie !"
+    }
+  ]
 }

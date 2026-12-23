@@ -11,8 +11,8 @@ vm.runInContext(`${source}\nthis.engine = MissionEngine;`, context);
 const { validateConfig } = context.engine;
 const loadConfig = (activity) => JSON.parse(fs.readFileSync(path.join(root, "activites", activity, "data.json"), "utf8"));
 
-test("les configurations de 4A, 5A, 5B et du modèle respectent le contrat commun", () => {
-  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "_template-mission"]) {
+test("les configurations des missions migrées et du modèle respectent le contrat commun", () => {
+  for (const activity of ["activite-4a-capteurs-logiques", "activite-5a-stockage-numerique", "activite-5b-local-cloud-sobriete", "activite-5c-poids-fichiers", "_template-mission"]) {
     assert.doesNotThrow(() => validateConfig(loadConfig(activity)));
   }
 });
@@ -122,4 +122,77 @@ test("un ancien score reste visible jusqu'au prochain bilan", () => {
   scope.window.testSave("T5A2", { completed: true, score: 9, total: 10, percent: 90 });
   assert.equal(saved.score, 9);
   assert.equal(saved.legacyResult, undefined);
+});
+
+test("les confirmations facultatives protègent la génération et la réinitialisation", async () => {
+  const config = loadConfig("activite-5c-poids-fichiers");
+  const elements = new Map();
+  let allowed = false;
+  let generated = 0;
+  let cleared = 0;
+  let reloaded = 0;
+  const scope = vm.createContext({
+    window: { location: { reload() { reloaded++; } } },
+    document: {
+      getElementById(id) {
+        if (!elements.has(id)) elements.set(id, {
+          style: {}, classList: { add() {}, remove() {} },
+          addEventListener(type, callback) { this[type] = callback; }
+        });
+        return elements.get(id);
+      }
+    },
+    fetch: async () => ({ ok: true, json: async () => config }),
+    StudentId: { sanitize: (value) => value, bind() {} },
+    StorageManager: { clearProgress() { cleared++; } },
+    MissionCore: { renderStepper() {} },
+    UI: { escapeHtml: (value) => value },
+    confirmAction: () => allowed,
+    generate: () => { generated++; }
+  });
+  const instrumented = source.replace("return { start, unlockLock, isLockSolved, completeLock, validateConfig };", `
+    window.testInit = () => {
+      activityOptions = { initActivity() {}, confirmGenerateCode: confirmAction, confirmRestartMission: confirmAction };
+      initLocks = () => {};
+      prepareShuffledQuiz = () => {};
+      renderQuizQ = () => {};
+      initProfMode = () => {};
+      generateAndDisplayBilanCode = generate;
+      return initMission();
+    };
+    return { start, unlockLock, isLockSolved, completeLock, validateConfig };
+  `);
+  vm.runInContext(instrumented, scope);
+  await scope.window.testInit();
+  await elements.get("btn-finish-generate-code").click();
+  await elements.get("btn-restart-mission").click();
+  assert.equal(generated, 0);
+  assert.equal(cleared, 0);
+  allowed = true;
+  await elements.get("btn-finish-generate-code").click();
+  await elements.get("btn-restart-mission").click();
+  assert.equal(generated, 1);
+  assert.equal(cleared, 1);
+  assert.equal(reloaded, 1);
+});
+
+test("l'option de journalisation par fichier ne modifie pas les autres missions", () => {
+  let sent;
+  const scope = vm.createContext({
+    window: { location: { pathname: "/activites/mission/index.html" } },
+    StudentId: { sanitize: (value) => value },
+    MissionCore: { sendSheetLog(options) { sent = options; } }
+  });
+  const instrumented = source.replace("return { start, unlockLock, isLockSolved, completeLock, validateConfig };", `
+    window.testLog = (logging) => {
+      config = { logging, missionId: "5C", titre: "Mission" };
+      sendSheetLog("connexion", { idEleve: "T5C1" });
+    };
+    return { start, unlockLock, isLockSolved, completeLock, validateConfig };
+  `);
+  vm.runInContext(instrumented, scope);
+  scope.window.testLog({ page: "fichier" });
+  assert.equal(sent.payload.page, "index.html");
+  scope.window.testLog({});
+  assert.equal(Object.hasOwn(sent.payload, "page"), false);
 });

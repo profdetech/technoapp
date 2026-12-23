@@ -1,100 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mission 5C — Pourquoi une photo pèse plus lourd qu'un texte ? | Technologie 5ème</title>
-<link rel="stylesheet" href="../../shared/css/theme.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission 5C — Pourquoi une photo pèse plus lourd qu'un texte ?</title>
+  <link rel="stylesheet" href="../../shared/css/theme.css" />
   <link rel="stylesheet" href="../../shared/css/mission.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="mission-page">
-  <div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
-  <p id="activity-load-error" class="activity-load-error" role="alert" hidden></p>
 
-  <!-- ==================== HERO ==================== -->
-  <header class="hero">
+  <header class="hero-header">
     <div class="container">
       <div class="hero-top">
-        <div class="hero-badges">
-          <span class="badge mission-code">MISSION 5C</span>
-          <span class="badge" id="badge-classe" title="Technologie • 5ème • Cycle 4">Technologie • 5ème • Cycle 4</span>
-          <span class="badge">Parcours autonome à cadenas</span>
+        <div class="hero-top-left">
+          <a href="../../index.html" class="portal-back-link" data-confirm-portal>← Portail</a>
+          <div class="badge-classe" id="badge-classe">🔌 Technologie • 5ème • Cycle 4 • Mission 5C</div>
         </div>
-        <div class="hero-status" id="hero-status">
-          <span class="student-pill" id="student-id-pill">ID : ----</span>
-          <button type="button" class="badge" id="open-obj-btn" style="cursor:pointer;">Objectifs</button>
-        </div>
-      </div>
-
-      <h1>Pourquoi une photo pèse plus lourd qu'un texte ?</h1>
-      <p class="hero-sub">
-        Poids des fichiers (Ko, Mo, Go), définition (SD → 4K), clé USB de 32 Go et compression : relève les 3 défis à cadenas puis passe le quiz final pour obtenir ton Code Bilan !
-      </p>
-
-      <!-- Barre de progression globale -->
-      <div class="global-progress-wrap" id="global-progress-wrap">
-        <div class="global-progress-head">
-          <span id="global-progress-label">Progression : 0 % (0 / 4 missions)</span>
-          <span id="global-timer-hint">Déverrouille chaque cadenas pour avancer</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="global-progress-fill"></div>
+        <div class="hero-right-pills">
+          <div class="student-id-pill" id="header-student-pill" style="display:none;">
+            👤 ID : <span id="header-student-id">----</span>
+            <button type="button" class="btn-secondary" id="btn-open-objectives">Objectifs</button>
+          </div>
+          <div class="global-progress-pill" id="header-progress-pill" style="display:none;">
+            <span id="global-prog-text">0 % (0 / 4 missions)</span>
+            <div class="global-progress-track">
+              <div id="global-prog-fill" class="global-progress-fill"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Barre d'étapes -->
-      <nav id="stepper-bar" aria-label="Étapes de la mission">
-        <button type="button" class="step-pill current" data-step="1" id="step-btn-1">
-          <span class="step-ico" id="step-ico-1">1</span>
-          <span>M1 • Unités &amp; Loupe</span>
-        </button>
-        <button type="button" class="step-pill locked" data-step="2" id="step-btn-2">
-          <span class="step-ico" id="step-ico-2">🔒</span>
-          <span>M2 • Labo Clé USB 32 Go</span>
-        </button>
-        <button type="button" class="step-pill locked" data-step="3" id="step-btn-3">
-          <span class="step-ico" id="step-ico-3">🔒</span>
-          <span>M3 • La Compression</span>
-        </button>
-        <button type="button" class="step-pill locked" data-step="4" id="step-btn-4">
-          <span class="step-ico" id="step-ico-4">🔒</span>
-          <span>M4 • Quiz &amp; Code Bilan</span>
-        </button>
-      </nav>
+      <h1 class="hero-title" id="hero-title">Pourquoi une photo pèse plus lourd qu'un texte ?</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Explore le poids des fichiers, la définition et la compression.</p>
+
+      <nav class="stepper-bar" id="stepper-bar" aria-label="Progression des 4 missions" style="display:none;"></nav>
+      <div id="lock-toast" class="lock-toast" role="alert">🔒 Valide la mission précédente pour ouvrir ce cadenas !</div>
     </div>
   </header>
 
   <main class="container">
 
-
-    <!-- ==================== ECRAN D'IDENTIFICATION OBLIGATOIRE ==================== -->
-    <section class="card" id="start-gate">
-      <div class="gate-icon" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
-      <h2 style="justify-content:center; margin-bottom:0.4rem;">Identification avant le départ</h2>
-      <p class="lead" style="max-width:500px; margin:0 auto 0.6rem;">
-        Entre ton <strong>identifiant élève à 4 caractères</strong> (lettres A-Z et chiffres 0-9, ex. tes initiales + numéro) pour démarrer la <strong>Mission 5C</strong>.
-      </p>
-
-      <div class="id-input-wrap">
-        <label for="student-id-input" style="display:block; font-weight:800; font-size:0.86rem; color:var(--muted); margin-bottom:0.4rem;">
-          Mon identifiant élève (4 caractères exacts)
-        </label>
-        <input type="text" id="student-id-input" maxlength="4" autocomplete="off" placeholder="AB12" aria-describedby="id-helper-text">
-        <div class="id-helper" id="id-helper-text" role="status">0 / 4 caractères saisis</div>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="start-mission-btn" disabled style="padding:0.8rem 1.8rem; font-size:1rem;">
-        Commencer la mission →
-      </button>
+    <section id="start-gate" class="mission-panel active" aria-labelledby="login-heading" data-example="5C12">
+      <noscript>Active JavaScript pour démarrer la mission.</noscript>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- MISSION 1 : TEXTE, PHOTO, UNITES & CADENAS 1                              -->
-    <!-- ========================================================================= -->
-    <section class="mission-section" id="mission-1">
+    <section class="mission-section mission-panel" id="mission-1">
       <div class="card mission-head-card">
         <span class="mission-kicker">Mission 1 / 4 • Découverte</span>
         <h2>
@@ -222,21 +173,14 @@
               <button type="button" class="btn btn-primary" id="checkOrderBtn" disabled>Déverrouiller le Cadenas 1</button>
               <button type="button" class="btn btn-outline" id="resetOrderBtn">Effacer</button>
             </div>
-            <button type="button" class="btn btn-force" id="forceLock1Btn">Je suis bloqué : forcer le Cadenas 1</button>
           </div>
           <div class="feedback-msg" id="orderFeedback"></div>
-
-          <div class="next-mission-bar" id="nextBar1">
-            <button type="button" class="btn btn-green" onclick="goStep(2)">Passer à la Mission 2 : Labo Clé USB 32 Go →</button>
-          </div>
         </div>
+        <div id="lock-box-1"></div>
       </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- MISSION 2 : SIMULATEUR QUALITE & CLE USB 32 GO + CADENAS 2                -->
-    <!-- ========================================================================= -->
-    <section class="mission-section" id="mission-2">
+    <section class="mission-section mission-panel" id="mission-2">
       <div class="card mission-head-card">
         <span class="mission-kicker">Mission 2 / 4 • Laboratoire interactif</span>
         <h2>
@@ -393,21 +337,14 @@
 
           <div class="cadenas-actions">
             <button type="button" class="btn btn-primary" id="checkLabBtn" disabled>Déverrouiller le Cadenas 2</button>
-            <button type="button" class="btn btn-force" id="forceLock2Btn">Je suis bloqué : forcer le Cadenas 2</button>
           </div>
           <div class="feedback-msg" id="labFeedback"></div>
-
-          <div class="next-mission-bar" id="nextBar2">
-            <button type="button" class="btn btn-green" onclick="goStep(3)">Passer à la Mission 3 : La Compression →</button>
-          </div>
         </div>
+        <div id="lock-box-2"></div>
       </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- MISSION 3 : LA COMPRESSION + CADENAS 3                                    -->
-    <!-- ========================================================================= -->
-    <section class="mission-section" id="mission-3">
+    <section class="mission-section mission-panel" id="mission-3">
       <div class="card mission-head-card">
         <span class="mission-kicker">Mission 3 / 4 • Expérimentation</span>
         <h2>
@@ -514,99 +451,93 @@
 
           <div class="cadenas-actions">
             <button type="button" class="btn btn-primary" id="checkCompMissionBtn" disabled>Déverrouiller le Cadenas 3</button>
-            <button type="button" class="btn btn-force" id="forceLock3Btn">Je suis bloqué : forcer le Cadenas 3</button>
           </div>
           <div class="feedback-msg" id="compFeedback"></div>
-
-          <div class="next-mission-bar" id="nextBar3">
-            <button type="button" class="btn btn-green" onclick="goStep(4)">Passer à la Mission 4 : Quiz Final &amp; Code Bilan →</button>
-          </div>
         </div>
+        <div id="lock-box-3"></div>
       </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- MISSION 4 : QUIZ FINAL MELANGE & CODE BILAN UNIVERSEL 41 CARACTERES       -->
-    <!-- ========================================================================= -->
-    <section class="mission-section" id="mission-4">
-      <div class="card mission-head-card">
-        <span class="mission-kicker">Mission 4 / 4 • Validation finale</span>
-        <h2>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Quiz Final (8 questions mélangées) &amp; Code Bilan
-        </h2>
-        <p class="lead" style="margin-bottom:0;">
-          Réponds aux 8 questions ci-dessous. L'ordre des questions et des propositions est mélangé à chaque tentative. Termine le quiz pour générer ton <strong>Code Bilan à 41 caractères</strong> !
-        </p>
-      </div>
-
-      <div class="card" id="quiz-card-wrap">
-        <div class="quiz-progress">
-          <span id="quizAnsweredCount">Questions répondues : 0 / 8</span>
-          <span id="quizLiveScore">Score actuel : 0 / 8</span>
+    <section id="mission-4" class="mission-panel">
+      <div class="card">
+        <div class="mission-header">
+          <span class="mission-badge">Mission 4 / 4 — Épreuve Finale</span>
+          <h2 class="mission-title">🏆 Quiz Final (8 questions) &amp; Bilan</h2>
         </div>
-        <div id="quizContainer"></div>
-      </div>
 
-      <!-- BILAN FINAL + CODE BILAN -->
-      <div class="report-card" id="reportCard">
-        <div class="report-top">
-          <div>
-            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--blue); font-weight:800;">
-              Bilan de fin de mission • Technologie 5ème • Mission 5C
+        <div id="quiz-active-area">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span id="q-prog-label">Question 1 / 8</span>
+            <span id="q-score-live">Score : 0 / 8</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="q-prog-fill" class="quiz-progress-fill" style="width: 12.5%;"></div>
+          </div>
+
+          <div id="q-text" style="font-size:1.15rem; font-weight:800; margin-bottom:14px;"></div>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="quiz-feedback"></div>
+
+          <div style="margin-top:16px; text-align:right;">
+            <button type="button" id="q-next-btn" class="btn-primary" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+
+        <div id="quiz-bilan" class="bilan-box">
+          <div class="bilan-header">
+            <h2 id="bilan-title" style="font-size:1.45rem; margin-bottom:4px;">🎓 Bilan Final — Poids des fichiers et compression (5ème)</h2>
+            <div id="bilan-score" class="bilan-score">0 / 8 (0 %)</div>
+            <div id="bilan-level" class="bilan-level"></div>
+          </div>
+
+          <div class="bilan-grid">
+            <div class="bilan-col">
+              <h4 style="color:#166534;">🌟 Notions réussies</h4>
+              <ul id="bilan-ok-list"></ul>
             </div>
-            <h2 style="margin:0.2rem 0 0.3rem; font-size:1.4rem; color:var(--text);">
-              Pourquoi une photo pèse plus lourd qu'un texte ?
-            </h2>
-            <div style="font-size:0.92rem; color:var(--muted); font-weight:700;" id="reportStudentLine">
-              Identifiant élève : ----
+            <div class="bilan-col">
+              <h4 style="color:#9a3412;">📌 Notions à revoir</h4>
+              <ul id="bilan-ko-list"></ul>
             </div>
-            <span class="mastery-pill" id="masteryPill">MS — Maîtrise satisfaisante</span>
           </div>
 
-          <div class="score-circle" id="scoreCircle">
-            <span class="big" id="finalScoreNum">0 / 8</span>
-            <span class="pct" id="finalScorePct">0 %</span>
-          </div>
-        </div>
+          <div class="code-bilan-box">
+            <h3>🔐 Mon Code Bilan à rendre au professeur (41 caractères fixes)</h3>
+            <p id="code-bilan-intro" style="font-size:0.9rem; color:var(--text-muted);">
+              Ton Code Bilan sera généré avec l'identifiant saisi au début de la mission :
+            </p>
+            <div class="locked-id-banner">
+              <span>👤 Identifiant enregistré :</span>
+              <span id="bilan-locked-id" class="locked-id-code">----</span>
+            </div>
 
-        <p id="masteryComment" style="margin:0 0 1rem; font-size:0.96rem; font-weight:600; color:#1e293b;"></p>
+            <div id="code-choice-area" class="code-choice-area" style="display:none;">
+              <p style="font-size:0.93rem; color:#92400e; font-weight:700;">
+                Tu n'as pas encore atteint 100 %. Souhaites-tu recommencer le quiz pour améliorer ton score ou terminer maintenant et générer ton Code Bilan ?
+              </p>
+              <p style="font-size:0.84rem; color:#b45309; margin-top:4px;">
+                ⚠️ Attention : une fois le Code Bilan généré, il ne sera plus possible de refaire le quiz.
+              </p>
+              <div class="code-choice-actions">
+                <button type="button" class="btn-primary" id="btn-choice-restart-quiz">🔄 Recommencer le quiz</button>
+                <button type="button" class="btn-primary" id="btn-finish-generate-code" style="background:var(--orange);">🔒 Terminer et générer mon Code Bilan</button>
+              </div>
+            </div>
 
-        <div class="report-columns">
-          <div class="report-list-box">
-            <h4 style="color:var(--green);">Notions réussies</h4>
-            <ul id="strengthsList"></ul>
-          </div>
-          <div class="report-list-box">
-            <h4 style="color:var(--orange);">Notions à revoir</h4>
-            <ul id="reviewList"></ul>
-          </div>
-        </div>
+            <div id="code-output-area" class="code-output-area">
+              <span id="generated-code-text" class="code-string"></span>
+              <button type="button" id="btn-copy-code" class="btn-copy-code">📋 Copier mon Code Bilan</button>
+            </div>
 
-        <!-- Choix si score < 100 % -->
-        <div class="code-choice-box" id="codeChoiceBox" style="display:none;">
-          <p style="margin:0 0 0.75rem; font-weight:700; color:#92400e;">
-            Tu n'as pas encore atteint 100 %. Tu peux réessayer le quiz pour améliorer ton score, ou générer ton Code Bilan dès maintenant.<br>
-            <span style="font-size:0.85rem; font-weight:600;">Attention : générer le Code Bilan verrouille définitivement le quiz.</span>
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <button type="button" class="btn btn-primary" id="retryQuizBtn">Recommencer le quiz</button>
-            <button type="button" class="btn btn-green" id="confirmGenerateCodeBtn">Terminer et générer mon Code Bilan</button>
+            <div id="quiz-locked-notice" class="quiz-locked-notice">
+              🔒 Code Bilan généré : le quiz est désormais verrouillé et ne peut plus être refait.
+            </div>
           </div>
-        </div>
 
-        <!-- Zone Code Bilan 41 caracteres -->
-        <div class="code-bilan-box" id="codeBilanBox">
-          <div style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#7dd3fc; font-weight:800;">
-            Ton Code Bilan universel (41 caractères) — À transmettre à ton professeur
-          </div>
-          <div class="code-display" id="codeBilanText">----</div>
-          <div style="font-size:0.82rem; color:#cbd5e1; margin-bottom:0.9rem;" id="codeMetaLine"></div>
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem;">
-            <button type="button" class="btn btn-primary" id="copyCodeBtn">Copier mon Code Bilan</button>
-            <button type="button" class="btn btn-outline" id="restartFullMissionBtn" style="background:rgba(255,255,255,0.12); color:#ffffff; border-color:rgba(255,255,255,0.35);">
-              Recommencer toute la mission
-            </button>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary" id="btn-restart-mission" style="display:none; background:var(--purple);">🔄 Recommencer toute la mission</button>
+            <button type="button" class="btn-secondary" onclick="goToMission(1)">📚 Revoir les missions</button>
+            <a href="../../index.html" class="btn-secondary" data-confirm-portal style="text-decoration:none; display:inline-flex; align-items:center;">← Retour au portail</a>
           </div>
         </div>
       </div>
@@ -614,59 +545,46 @@
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Mission 5C • Technologie Cycle 4 • Application 100 % autonome hors-ligne</span>
-      <button type="button" id="btn-mpf" disabled aria-label="Mode Professeur">Mpf</button>
-    </div>
+    <button type="button" class="prof-unlock-btn" id="btn-open-prof" disabled>Mpf</button>
   </footer>
 
-  <!-- ==================== TOAST ==================== -->
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <!-- ==================== MODALE OBJECTIFS ==================== -->
-  <div class="modal-backdrop" id="modal-objectives" role="dialog" aria-modal="true" aria-labelledby="obj-modal-title">
-    <div class="modal-card">
-      <span class="mission-kicker">Mission 5C • Feuille de route</span>
-      <h2 id="obj-modal-title">Ce que je vais apprendre</h2>
-      <p style="margin:0; color:var(--muted); font-size:0.94rem;">
-        Bienvenue dans la mission <strong>Pourquoi une photo pèse plus lourd qu'un texte ?</strong> À la fin des 4 étapes, tu sauras :
-      </p>
-      <ul class="modal-obj-list">
-        <li>Relier la quantité d'informations stockées (caractères, pixels, durée d'une vidéo) au poids en <strong>Ko, Mo et Go</strong>.</li>
-        <li>Expliquer pourquoi augmenter la définition (<strong>SD → HD → Full HD → 4K</strong>) fait gonfler la taille d'un fichier.</li>
-        <li>Comparer concrètement combien de photos ou de vidéos tiennent sur une <strong>clé USB de 32 Go</strong>.</li>
-        <li>Expliquer simplement le rôle de la <strong>compression</strong> (sans perte ou avec perte) et adopter un réglage sobre.</li>
-      </ul>
+  <div class="modal-backdrop" id="objectives-modal" role="dialog" aria-modal="true" aria-labelledby="objectives-modal-title">
+    <div class="modal-card objectives-modal-card">
+      <span class="mission-badge" id="objectives-modal-badge" style="margin-bottom:8px;">Mission 5C • 5ème</span>
+      <h3 id="objectives-modal-title" style="font-size:1.28rem; font-weight:800; color:var(--text-main);">🎯 Ce que je vais apprendre</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">À la fin de cette mission, tu sauras :</p>
+      <ul class="objectives-modal-list" id="objectives-modal-list"></ul>
       <div style="text-align:right;">
-        <button type="button" class="btn btn-primary" id="close-obj-btn">C'est parti !</button>
+        <button type="button" class="btn-primary" id="btn-close-objectives" style="padding:11px 22px;">🚀 C'est parti !</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODALE MOT DE PASSE MODE PROF ==================== -->
-  <div class="modal-backdrop" id="modal-prof-pwd" role="dialog" aria-modal="true" aria-labelledby="prof-pwd-title">
-    <div class="modal-card" style="max-width:420px; border-top-color:var(--violet);">
-      <h2 id="prof-pwd-title" style="color:var(--violet);">Accès Mode Professeur</h2>
-      <p style="margin:0 0 0.8rem; font-size:0.9rem; color:var(--muted);">
-        Saisissez le mot de passe enseignant pour ouvrir la démonstration.
-      </p>
-      <input type="password" id="prof-pwd-input" placeholder="Mot de passe..." style="width:100%; padding:0.65rem 0.85rem; border-radius:10px; border:2px solid var(--border); font-size:0.95rem; margin-bottom:0.5rem;">
-      <div class="feedback-msg ko" id="prof-pwd-err" style="margin-top:0; margin-bottom:0.75rem;">Mot de passe incorrect.</div>
-      <div style="display:flex; justify-content:flex-end; gap:0.55rem;">
-        <button type="button" class="btn btn-outline" id="prof-pwd-cancel">Annuler</button>
-        <button type="button" class="btn btn-violet" id="prof-pwd-submit">Valider</button>
+  <div class="modal-backdrop" id="prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+    <div class="modal-card">
+      <h3 id="prof-modal-title" style="font-size:1.2rem; font-weight:800;">🔑 Accès Mode Prof</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Saisis le code secret enseignant pour ouvrir la démonstration :</p>
+      <input type="password" id="prof-input" class="modal-input" placeholder="Code secret..." autocomplete="off" />
+      <div id="prof-error" class="modal-error">❌ Code incorrect</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-prof-cancel" style="padding:8px 14px;">Annuler</button>
+        <button type="button" class="btn-primary" id="btn-prof-ok" style="padding:8px 14px;">Valider</button>
       </div>
     </div>
   </div>
 
-<script src="../../shared/js/prof-mode.js"></script>
+
+  <script src="../../shared/js/prof-mode.js"></script>
   <script src="../../shared/js/storage.js"></script>
   <script src="../../shared/js/ui.js"></script>
   <script src="../../shared/js/mission-core.js"></script>
-  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
   <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/mission-engine.js"></script>
+  <script src="./etape-1-poids.js"></script>
+  <script src="./etape-2-definition.js"></script>
+  <script src="./etape-3-compression.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
