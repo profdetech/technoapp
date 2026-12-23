@@ -1,0 +1,45 @@
+{
+  "id": "activite-5g-binaire-reseaux",
+  "missionId": "5G",
+  "profCode": "profdetech",
+  "titre": "Mission 5G — Binaire, Réseau local & connexion Internet",
+  "sousTitre": "Explore les réseaux locaux, les supports de liaison et les technologies d’accès à Internet.",
+  "niveau": "5ème",
+  "cycle": "Cycle 4",
+  "theme": "Réseaux informatiques et Internet",
+  "duree": "50 min",
+  "badgeClasse": "Technologie • 5ème • Cycle 4",
+  "objectifs": [
+    "Comprendre la communication binaire (bits, octets et signaux numériques).",
+    "Identifier les équipements d’un réseau informatique local et le rôle du switch.",
+    "Comparer Ethernet et Wi-Fi selon les usages.",
+    "Distinguer ADSL, fibre optique et connexion 5G."
+  ],
+  "etapes": [
+    "1. Communication binaire",
+    "2. Réseau local",
+    "3. Ethernet et Wi-Fi",
+    "4. Accès à Internet",
+    "5. Quiz & bilan"
+  ],
+  "lockCount": 4,
+  "quizCount": 8,
+  "exampleId": "5G12",
+  "codeSelector": "#code-bilan-value",
+  "completedLocksFunction": "getImportedCompletedLocks",
+  "logging": {
+    "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
+    "skipProfMode": true
+  },
+  "legacy": {
+    "startGate": "#start-gate",
+    "startInput": "#student-id-input",
+    "startFunction": "launchMissionWithId",
+    "badge": "#badge-classe",
+    "trigger": "#btn-mpf",
+    "teacherPanels": ["#prof-panel"],
+    "teacherModals": ["#modal-prof-pwd"],
+    "unlockFunction": "profUnlockAll",
+    "quizFunction": "runImportedQuizDemo"
+  }
+}

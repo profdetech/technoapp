@@ -81,3 +81,17 @@ test("le démarrage revérifie une valeur modifiée sans événement input", () 
   assert.equal(error.textContent, "Cet identifiant est réservé au mode professeur.");
   assert.equal(input.focused, true);
 });
+
+test("les écrans d'identification importés conservent leur formulaire jusqu'à l'adaptation commune", () => {
+  const gate = {
+    dataset: { example: "AB12", sharedForm: "false" },
+    innerHTML: "formulaire source"
+  };
+  const context = vm.createContext({
+    document: { getElementById: (id) => id === "start-gate" ? gate : null }
+  });
+  const source = fs.readFileSync(path.join(__dirname, "..", "shared", "js", "student-id.js"), "utf8");
+  vm.runInContext(source, context);
+
+  assert.equal(gate.innerHTML, "formulaire source");
+});

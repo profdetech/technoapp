@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission 3B : Robot Hockeyeur — Joystick, Radio micro:bit &amp; Maqueen (3ème)</title>
+
+  <link rel="stylesheet" href="../../shared/css/theme.css">
+  <link rel="stylesheet" href="../../shared/css/mission.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="mission-page legacy-import">
+<div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+
+<div class="wrap">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <button type="button" id="badge-classe" class="badge-classe" title="Technologie Cycle 4">
+        🏒 Technologie • 3ème • Cycle 4 • Mission 3B
+      </button>
+      <div class="hero-meta">
+        <span id="student-pill" class="student-pill">ID : ----</span>
+        <button type="button" id="btn-show-obj" class="badge-classe" style="display:none;" onclick="openModal('modal-obj')">
+          🎯 Objectifs
+        </button>
+      </div>
+    </div>
+    <h1>Mission 3B : Piloter le Robot Hockeyeur</h1>
+    <p class="sub">Joystick analogique, communication radio entre deux cartes micro:bit, programmation de la télécommande et déplacement du robot DFRobot Maqueen.</p>
+
+    <div id="global-progress-wrap" class="global-progress-wrap">
+      <div class="global-progress-head">
+        <span>Progression globale du parcours</span>
+        <span id="global-progress-txt">0 % (0 / 5 missions)</span>
+      </div>
+      <div class="progress-track">
+        <div id="global-progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEPPER -->
+  <nav id="stepper-bar" class="stepper-bar" aria-label="Étapes de la mission">
+    <button type="button" class="step-btn" data-step="1" onclick="goToStep(1)">
+      <span class="step-ico" id="step-ico-1">1</span>
+      <span class="step-txt"><span class="step-num">Mission 1</span><div class="step-lbl">Joystick analogique</div></span>
+    </button>
+    <button type="button" class="step-btn" data-step="2" onclick="goToStep(2)">
+      <span class="step-ico" id="step-ico-2">🔒</span>
+      <span class="step-txt"><span class="step-num">Mission 2</span><div class="step-lbl">Radio 2 micro:bit</div></span>
+    </button>
+    <button type="button" class="step-btn" data-step="3" onclick="goToStep(3)">
+      <span class="step-ico" id="step-ico-3">🔒</span>
+      <span class="step-txt"><span class="step-num">Mission 3</span><div class="step-lbl">Prog. télécommande</div></span>
+    </button>
+    <button type="button" class="step-btn" data-step="4" onclick="goToStep(4)">
+      <span class="step-ico" id="step-ico-4">🔒</span>
+      <span class="step-txt"><span class="step-num">Mission 4</span><div class="step-lbl">Robot Maqueen</div></span>
+    </button>
+    <button type="button" class="step-btn" data-step="5" onclick="goToStep(5)">
+      <span class="step-ico" id="step-ico-5">🔒</span>
+      <span class="step-txt"><span class="step-num">Mission 5</span><div class="step-lbl">Quiz &amp; Code Bilan</div></span>
+    </button>
+  </nav>
+
+  <!-- PROF PANEL -->
+  <section id="prof-panel" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <h2 style="margin:0;color:#5b21b6;">🎓 Mode Prof — Pilotage &amp; Décodeur de classe (3B)</h2>
+      <span class="tag tag-violet">LOG_SKIP_PROF_MODE = actif</span>
+    </div>
+    <p style="margin:6px 0 0;font-size:0.86rem;color:#5b21b6;">
+      Astuce : tant que le Mode Prof est actif, les générations normales ne polluent pas Google Sheets. Pour tester un vrai Code Bilan dans la feuille, quittez le Mode Prof avant de cliquer sur « Générer mon Code Bilan », ou utilisez « Tester les logs Sheets ».
+    </p>
+    <div class="prof-bar">
+      <button type="button" class="btn btn-violet btn-sm" onclick="profUnlockAll()">🔓 Tout débloquer (les 5 missions)</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="profResetCourse()">🔄 Réinitialiser le parcours</button>
+      <button type="button" class="btn btn-green btn-sm" onclick="testSheetsLogs()">📡 Tester les logs Sheets</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="exitProfMode()">🚪 Quitter le Mode Prof</button>
+    </div>
+
+    <h3 style="margin:0 0 6px;font-size:1rem;">🔍 Décodeur universel de Codes Bilan (41 caractères)</h3>
+    <p style="margin:0 0 8px;font-size:0.84rem;color:var(--muted);">Collez un code par ligne (formats acceptés : <code>Nom Prénom : 3B-...</code> ou <code>3B-...</code> seul).</p>
+    <textarea id="prof-codes-input" class="prof-textarea" placeholder="Ex : Léo Martin : 3B-LM3A-09-10-14-FF80-00-180942-K7MN-P4RT"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="decodeClassCodes()">⚙️ Décoder la classe</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="fillProfExamples()">🧪 Tester avec 4 exemples</button>
+      <button type="button" class="btn btn-green btn-sm" id="btn-export-csv" onclick="exportDecodedCSV()" disabled>📥 Exporter en CSV</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearProfDecoder()">🧹 Effacer</button>
+    </div>
+    <div id="prof-decode-output" style="margin-top:14px;"></div>
+  </section>
+
+  <!-- START GATE -->
+  <section id="start-gate" class="card" data-shared-form="false">
+    <div style="font-size:2.6rem;margin-bottom:6px;">🏒🤖🎮</div>
+    <h2 style="margin:0 0 8px;">Prêt à entrer sur la patinoire ?</h2>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem;">
+      Saisis ton <strong>identifiant élève à 4 caractères</strong> (lettres et chiffres, sans accent ni espace — par exemple les 2 premières lettres de ton prénom + les 2 de ton nom, ou ton code classe).
+    </p>
+    <input id="student-id-input" class="id-input" type="text" maxlength="4" autocomplete="off" placeholder="AB12" aria-label="Identifiant élève à 4 caractères">
+    <div id="id-status" class="id-hint">0 / 4 caractères (A–Z et 0–9 uniquement)</div>
+    <button type="button" id="btn-start-mission" class="btn btn-primary" disabled onclick="launchMissionWithId()">
+      🚀 Commencer la mission 3B
+    </button>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION 1 : LE JOYSTICK ANALOGIQUE                                    -->
+  <!-- ===================================================================== -->
+  <section id="mission-1" class="mission-panel card">
+    <div class="mission-head">
+      <h2><span class="tag tag-blue">Mission 1 / 5</span> Le Joystick Analogique (Axes X, Y &amp; Zone morte)</h2>
+      <span id="status-m1" class="tag tag-orange">🔒 Cadenas 1 verrouillé</span>
+    </div>
+
+    <div class="checklist-bar" id="chk-bar-1">
+      <span class="chk-item" id="chk-1-dir">⬜ Explorer les 4 directions (Haut, Bas, Gauche, Droite)</span>
+      <span class="chk-item" id="chk-1-dead">⬜ Revenir dans la zone morte centrale (STOP)</span>
+      <span class="chk-item" id="chk-1-sw">⬜ Tester le bouton poussoir SW (Tir)</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="course-box">
+        <h3>🎛️ Comment fonctionne un joystick analogique ?</h3>
+        <ul>
+          <li>Il associe <strong>2 potentiomètres</strong> (résistances variables) : un pour l'axe <strong>X</strong> (gauche/droite) et un pour l'axe <strong>Y</strong> (avant/arrière).</li>
+          <li>Alimenté en <strong>3,3 V</strong> (broches <code>3V</code> et <code>GND</code> de la micro:bit), chaque axe renvoie une tension continue de <strong>0 V à 3,3 V</strong>.</li>
+          <li>Le <strong>CAN 10 bits</strong> de la micro:bit (broches analogiques <code>P1</code> et <code>P2</code>) convertit cette tension en un nombre entier de <strong>0 à 1023</strong> (2<sup>10</sup> = 1024 niveaux).</li>
+        </ul>
+      </div>
+      <div class="course-box orange">
+        <h3>🎯 Point milieu, Zone morte &amp; Bouton SW</h3>
+        <ul>
+          <li><strong>Au repos (centre)</strong> : la tension vaut ~1,65 V, soit une valeur proche de <strong>512</strong> (en pratique entre 480 et 540).</li>
+          <li><strong>Zone morte (deadzone)</strong> : plage centrale (ici <code>300 à 700</code>) où l'on commande <strong>STOP</strong> afin que le robot ne tremble pas quand on lâche le stick.</li>
+          <li><strong>Bouton SW (axe Z)</strong> : signal <strong>numérique (0 ou 1)</strong> sur <code>P0</code> lorsqu'on clique sur le stick → idéal pour déclencher le tir ou le klaxon !</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SIMULATEUR 1 : JOYSTICK -->
+    <div class="sim-box">
+      <div class="sim-title">
+        <span>🕹️ Banc d'essai interactif — Module Joystick câblé sur micro:bit (P1=X, P2=Y, P0=SW)</span>
+        <span id="joy-dir-badge" class="tag tag-orange">Direction : STOP (Zone morte)</span>
+      </div>
+      <div class="joy-layout">
+        <div class="joy-pad-wrap">
+          <svg id="joy-svg" viewBox="0 0 240 240" aria-label="Simulateur de joystick analogique">
+            <!-- PCB base -->
+            <rect x="8" y="8" width="224" height="224" rx="22" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+            <!-- Pins label -->
+            <text x="120" y="24" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">Y = 1023 (AVANT)</text>
+            <text x="120" y="226" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">Y = 0 (ARRIÈRE)</text>
+            <text x="19" y="124" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" transform="rotate(-90 19 124)">X = 0 (GAUCHE)</text>
+            <text x="221" y="124" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" transform="rotate(90 221 124)">X = 1023 (DROITE)</text>
+            <!-- Travel zone -->
+            <circle cx="120" cy="120" r="82" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <!-- Crosshair -->
+            <line x1="38" y1="120" x2="202" y2="120" stroke="#334155" stroke-dasharray="4 4"/>
+            <line x1="120" y1="38" x2="120" y2="202" stroke="#334155" stroke-dasharray="4 4"/>
+            <!-- Deadzone square [300..700] mapped to r=82 -> +/-32px -->
+            <rect x="88" y="88" width="64" height="64" rx="8" fill="rgba(234,88,12,0.18)" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="120" y="123" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="700">ZONE MORTE</text>
+            <!-- Stick shaft & knob -->
+            <line id="joy-shaft" x1="120" y1="120" x2="120" y2="120" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+            <circle id="joy-knob" cx="120" cy="120" r="26" fill="url(#knobGrad)" stroke="#93c5fd" stroke-width="3"/>
+            <circle id="joy-knob-inner" cx="120" cy="120" r="13" fill="rgba(255,255,255,0.16)"/>
+            <defs>
+              <radialGradient id="knobGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <div class="joy-quick-btns">
+            <button type="button" class="btn btn-outline btn-sm" onclick="setJoyPreset(512,960)">⬆️ Avant</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setJoyPreset(512,60)">⬇️ Arrière</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setJoyPreset(60,512)">⬅️ Gauche</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setJoyPreset(960,512)">➡️ Droite</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setJoyPreset(512,512)">⏺️ Centre</button>
+            <button type="button" class="btn btn-orange btn-sm" onmousedown="pressJoySW(true)" onmouseup="pressJoySW(false)" onmouseleave="pressJoySW(false)" onclick="triggerJoySWClick()">🏒 Clic SW (Tir)</button>
+          </div>
+        </div>
+
+        <div>
+          <p style="margin:0 0 10px;font-size:0.86rem;color:var(--muted);">
+            Déplace le stick bleu à la souris (ou avec les boutons) et observe les mesures converties par la micro:bit :
+          </p>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <div class="metric-lbl">Axe X — Broche P1 (Analogique)</div>
+              <div class="metric-val"><span id="val-x">512</span> <small style="font-size:0.75rem;color:var(--muted);">/ 1023</small></div>
+              <div style="font-size:0.8rem;color:var(--blue);font-weight:700;" id="volt-x">1,65 V</div>
+              <div class="bar-mini"><div class="bar-mini-dead"></div><div id="bar-x" class="bar-mini-fill" style="width:50%;"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-lbl">Axe Y — Broche P2 (Analogique)</div>
+              <div class="metric-val"><span id="val-y">512</span> <small style="font-size:0.75rem;color:var(--muted);">/ 1023</small></div>
+              <div style="font-size:0.8rem;color:var(--violet);font-weight:700;" id="volt-y">1,65 V</div>
+              <div class="bar-mini"><div class="bar-mini-dead"></div><div id="bar-y" class="bar-mini-fill" style="width:50%;background:var(--violet);"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-lbl">Bouton SW — Broche P0 (Numérique)</div>
+              <div class="metric-val" id="val-sw">0 (Relâché)</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Signal Tout-ou-Rien (0 ou 1)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-lbl">Directions explorées</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <span id="dir-tag-AV" class="tag" style="background:#e2e8f0;color:#64748b;">⬆️ AV</span>
+                <span id="dir-tag-AR" class="tag" style="background:#e2e8f0;color:#64748b;">⬇️ AR</span>
+                <span id="dir-tag-G" class="tag" style="background:#e2e8f0;color:#64748b;">⬅️ G</span>
+                <span id="dir-tag-D" class="tag" style="background:#e2e8f0;color:#64748b;">➡️ D</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-soft" style="margin-top:10px;font-size:0.84rem;">
+            <strong>🔌 Rappel câblage :</strong> <code>VCC → 3V</code> • <code>GND → GND</code> • <code>VRx → P1</code> • <code>VRy → P2</code> • <code>SW → P0</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEFI CADENAS 1 -->
+    <div id="lock-card-1" class="lock-card">
+      <div class="lock-head">
+        <h3 style="margin:0;">🔐 Défi Cadenas 1 — Valider le joystick</h3>
+        <span id="lock-hint-1" class="tag tag-orange">Complète d'abord la checklist ci-dessus</span>
+      </div>
+      <div id="lock-body-1">
+        <div class="lock-q">
+          <p>1. Quelle valeur approximative lit la micro:bit sur P1 ou P2 lorsque le joystick est lâché au centre ?</p>
+          <div class="lock-opts" data-lock="1" data-q="0">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,0,'0',this)">0</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,0,'512',this)">Environ 512 (~1,65 V)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,0,'1023',this)">1023 (3,3 V)</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>2. À quoi sert la « zone morte » (ex. entre 300 et 700) dans le programme ?</p>
+          <div class="lock-opts" data-lock="1" data-q="1">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,1,'vitesse',this)">À doubler la vitesse du robot</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,1,'stable',this)">À garantir l'arrêt propre (STOP) malgré les petites imprécisions au centre</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,1,'pile',this)">À recharger les piles</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>3. Quelle est la nature du signal du bouton-poussoir SW lorsqu'on appuie sur le stick ?</p>
+          <div class="lock-opts" data-lock="1" data-q="2">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,2,'num',this)">Numérique (Tout-ou-Rien : 0 ou 1)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(1,2,'ana',this)">Analogique (de 0 à 1023)</button>
+          </div>
+        </div>
+      </div>
+      <div id="lock-fb-1" class="lock-feedback"></div>
+      <div class="lock-actions">
+        <button type="button" id="btn-verify-1" class="btn btn-primary" onclick="verifyLock(1)" disabled>🔓 Déverrouiller le Cadenas 1</button>
+        <button type="button" id="btn-force-1" class="btn btn-force" onclick="askForceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION 2 : COMMUNICATION RADIO ENTRE DEUX MICRO:BIT                  -->
+  <!-- ===================================================================== -->
+  <section id="mission-2" class="mission-panel card">
+    <div class="mission-head">
+      <h2><span class="tag tag-violet">Mission 2 / 5</span> Communication Radio entre deux cartes micro:bit</h2>
+      <span id="status-m2" class="tag tag-orange">🔒 Cadenas 2 verrouillé</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="chk-2-mismatch">⬜ Constater un échec avec 2 groupes différents</span>
+      <span class="chk-item" id="chk-2-interf">⬜ Observer une interférence sur le groupe 12 (adversaire)</span>
+      <span class="chk-item" id="chk-2-ok">⬜ Réussir une transmission propre sur un groupe libre</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="course-box violet">
+        <h3>📡 Une liaison sans fil à 2,4 GHz</h3>
+        <ul>
+          <li>Chaque carte micro:bit possède une <strong>antenne radio intégrée</strong> (bande 2,4 GHz, portée d'environ 10 à 30 m en salle).</li>
+          <li><strong>Carte 1 (Émetteur)</strong> : lit le joystick et envoie un message radio (ex : la chaîne <code>"AV"</code>, <code>"G"</code>, <code>"STOP"</code> ou un nombre).</li>
+          <li><strong>Carte 2 (Récepteur)</strong> : embarquée sur le robot Maqueen, elle écoute en permanence et pilote les moteurs dès qu'un ordre arrive.</li>
+        </ul>
+      </div>
+      <div class="course-box">
+        <h3>🏟️ Le « Groupe Radio » (0 à 255) en tournoi de hockey</h3>
+        <ul>
+          <li>Pour communiquer, l'émetteur et le récepteur doivent impérativement être réglés sur le <strong>même groupe radio</strong> (<code>radio définir groupe</code>).</li>
+          <li><strong>Attention aux interférences !</strong> Si deux équipes sur le terrain choisissent toutes les deux le groupe <code>12</code>, la télécommande adverse va piloter votre robot !</li>
+          <li>Chaque équipe doit donc choisir un <strong>numéro de groupe unique</strong> (ex : équipe 3B → groupe <code>32</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SIMULATEUR 2 : RADIO -->
+    <div class="sim-box">
+      <div class="sim-title">
+        <span>📡 Simulateur Radio de Match — Émetteur (Manette) ➔ Récepteur (Robot Maqueen)</span>
+        <span class="tag tag-red">⚠️ Équipe adverse active sur le groupe 12</span>
+      </div>
+
+      <div class="radio-stage">
+        <!-- EMETTEUR -->
+        <div class="mb-card">
+          <div class="mb-head">
+            <span>🎮 micro:bit 1 — ÉMETTEUR</span>
+            <span class="tag tag-blue">Manette</span>
+          </div>
+          <div id="led-tx" class="led-matrix"></div>
+          <div class="radio-ctrl-row">
+            <label for="tx-group"><strong>Groupe radio :</strong></label>
+            <select id="tx-group" onchange="updateRadioPreview()">
+              <option value="5">Groupe 5</option>
+              <option value="12">Groupe 12 (occupé !)</option>
+              <option value="32">Groupe 32 (libre)</option>
+              <option value="77">Groupe 77 (libre)</option>
+            </select>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendRadioCmd('AV')">⬆️ "AV"</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendRadioCmd('AR')">⬇️ "AR"</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendRadioCmd('G')">⬅️ "G"</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendRadioCmd('D')">➡️ "D"</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="sendRadioCmd('STOP')">⏹️ "STOP"</button>
+            <button type="button" class="btn btn-orange btn-sm" onclick="sendRadioCmd('TIR')">🏒 "TIR"</button>
+          </div>
+        </div>
+
+        <!-- ONDE SVG -->
+        <div style="text-align:center;">
+          <svg id="radio-wave-svg" viewBox="0 0 140 120" style="width:136px;height:116px;">
+            <rect x="4" y="10" width="132" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="70" y="28" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">2,4 GHz</text>
+            <path id="wave-1" d="M35 60 Q50 40 65 60 T95 60" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <path id="wave-2" d="M25 74 Q48 48 70 74 T115 74" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <text id="wave-status-txt" x="70" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">En attente...</text>
+          </svg>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">Clique sur un ordre pour émettre</div>
+        </div>
+
+        <!-- RECEPTEUR -->
+        <div class="mb-card">
+          <div class="mb-head">
+            <span>🤖 micro:bit 2 — RÉCEPTEUR</span>
+            <span class="tag tag-green">Maqueen</span>
+          </div>
+          <div id="led-rx" class="led-matrix"></div>
+          <div class="radio-ctrl-row">
+            <label for="rx-group"><strong>Groupe radio :</strong></label>
+            <select id="rx-group" onchange="updateRadioPreview()">
+              <option value="32" selected>Groupe 32 (libre)</option>
+              <option value="5">Groupe 5</option>
+              <option value="12">Groupe 12 (occupé !)</option>
+              <option value="77">Groupe 77 (libre)</option>
+            </select>
+          </div>
+          <div style="margin-top:10px;background:#0f172a;border-radius:9px;padding:8px 10px;font-size:0.82rem;text-align:center;">
+            Ordre reçu : <strong id="rx-cmd-display" style="color:#4ade80;">Aucun</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="radio-log" class="radio-log">
+        &gt; Journal radio prêt. Teste d'abord deux groupes différents (ex: 5 et 32), puis le groupe 12, puis un groupe commun libre (ex: 32 et 32).
+      </div>
+    </div>
+
+    <!-- DEFI CADENAS 2 -->
+    <div id="lock-card-2" class="lock-card">
+      <div class="lock-head">
+        <h3 style="margin:0;">🔐 Défi Cadenas 2 — Sécuriser la liaison radio</h3>
+        <span id="lock-hint-2" class="tag tag-orange">Complète d'abord la checklist ci-dessus</span>
+      </div>
+      <div>
+        <div class="lock-q">
+          <p>1. Pendant le tournoi, 6 équipes jouent en même temps dans la salle. Quelle règle évite que l'adversaire pilote ton robot ?</p>
+          <div class="lock-opts" data-lock="2" data-q="0">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,0,'same',this)">Mettre toutes les équipes sur le groupe 1</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,0,'unique',this)">Attribuer un numéro de groupe radio différent à chaque équipe (identique sur sa manette et son robot)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,0,'cable',this)">Débrancher l'antenne du robot</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>2. Si la manette est réglée sur le groupe 32 et le robot Maqueen sur le groupe 5, que se passe-t-il ?</p>
+          <div class="lock-opts" data-lock="2" data-q="1">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,1,'rien',this)">Le robot ne reçoit aucun ordre et ne bouge pas</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,1,'lent',this)">Le robot avance deux fois moins vite</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(2,1,'inv',this)">Les commandes gauche et droite s'inversent</button>
+          </div>
+        </div>
+      </div>
+      <div id="lock-fb-2" class="lock-feedback"></div>
+      <div class="lock-actions">
+        <button type="button" id="btn-verify-2" class="btn btn-primary" onclick="verifyLock(2)" disabled>🔓 Déverrouiller le Cadenas 2</button>
+        <button type="button" id="btn-force-2" class="btn btn-force" onclick="askForceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION 3 : PROGRAMMATION DU JOYSTICK SUR MICRO:BIT                   -->
+  <!-- ===================================================================== -->
+  <section id="mission-3" class="mission-panel card">
+    <div class="mission-head">
+      <h2><span class="tag tag-green">Mission 3 / 5</span> Programmer la télécommande (Algorithme MakeCode)</h2>
+      <span id="status-m3" class="tag tag-orange">🔒 Cadenas 3 verrouillé</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="chk-3-run">⬜ Exécuter au moins un banc de test</span>
+      <span class="chk-item" id="chk-3-pass">⬜ Réussir les 5 cas de test (5 / 5) sans erreur</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="course-box green">
+        <h3>🧩 Structure algorithmique de la télécommande</h3>
+        <ul>
+          <li>Au démarrage : <code>radio définir groupe 32</code>.</li>
+          <li>Dans la boucle <code>toujours</code> : lire <code>x = broche analogique P1</code> et <code>y = broche analogique P2</code>.</li>
+          <li>Utiliser un bloc <strong>Si / Sinon si / Sinon</strong> afin qu'<strong>un seul ordre</strong> soit envoyé à chaque tour de boucle, suivi d'une courte pause (<code>50 ms</code>).</li>
+        </ul>
+      </div>
+      <div class="course-box">
+        <h3>📐 Rappel des axes du joystick (0 à 1023)</h3>
+        <ul>
+          <li><strong>Avancer ("AV")</strong> : stick poussé vers le haut → <code>y &gt; 700</code></li>
+          <li><strong>Reculer ("AR")</strong> : stick tiré vers le bas → <code>y &lt; 300</code></li>
+          <li><strong>Gauche ("G")</strong> : stick poussé à gauche → <code>x &lt; 300</code></li>
+          <li><strong>Droite ("D")</strong> : stick poussé à droite → <code>x &gt; 700</code></li>
+          <li><strong>Sinon (zone morte)</strong> : ni l'un ni l'autre → <code>"STOP"</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SIMULATEUR 3 : ATELIER BLOCS -->
+    <div class="sim-box">
+      <div class="sim-title">
+        <span>💻 Atelier Programme Émetteur — Complète les 4 conditions puis lance le banc de test</span>
+        <button type="button" class="btn btn-green btn-sm" onclick="runCodeBenchmark()">▶️ Lancer le banc de test (5 cas)</button>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <div class="mc-block mc-loop">🔁 toujours : <code>x ← lire analogique P1</code> ; <code>y ← lire analogique P2</code></div>
+
+          <div class="mc-block mc-logic">
+            Si
+            <select id="c1-axis"><option value="x">x (P1)</option><option value="y" selected>y (P2)</option></select>
+            <select id="c1-op"><option value="<">&lt; 300</option><option value=">">&gt; 700</option></select>
+            alors
+          </div>
+          <div class="mc-block mc-radio">📡 radio envoyer chaîne <strong>"AV"</strong></div>
+
+          <div class="mc-block mc-logic">
+            Sinon si
+            <select id="c2-axis"><option value="x" selected>x (P1)</option><option value="y">y (P2)</option></select>
+            <select id="c2-op"><option value="<">&lt; 300</option><option value=">" selected>&gt; 700</option></select>
+            alors
+          </div>
+          <div class="mc-block mc-radio">📡 radio envoyer chaîne <strong>"AR"</strong></div>
+
+          <div class="mc-block mc-logic">
+            Sinon si
+            <select id="c3-axis"><option value="x">x (P1)</option><option value="y" selected>y (P2)</option></select>
+            <select id="c3-op"><option value="<">&lt; 300</option><option value=">" selected>&gt; 700</option></select>
+            alors
+          </div>
+          <div class="mc-block mc-radio">📡 radio envoyer chaîne <strong>"G"</strong></div>
+
+          <div class="mc-block mc-logic">
+            Sinon si
+            <select id="c4-axis"><option value="x" selected>x (P1)</option><option value="y">y (P2)</option></select>
+            <select id="c4-op"><option value="<" selected>&lt; 300</option><option value=">">&gt; 700</option></select>
+            alors
+          </div>
+          <div class="mc-block mc-radio">📡 radio envoyer chaîne <strong>"D"</strong></div>
+
+          <div class="mc-block mc-logic">Sinon (zone morte [300 ; 700])</div>
+          <div class="mc-block mc-radio">
+            📡 radio envoyer chaîne
+            <select id="c5-else">
+              <option value="AV">"AV"</option>
+              <option value="STOP">"STOP"</option>
+              <option value="TIR">"TIR"</option>
+            </select>
+          </div>
+          <div class="mc-block mc-loop" style="opacity:0.9;">⏱️ pause (ms) 50</div>
+        </div>
+
+        <div>
+          <table class="test-table">
+            <thead>
+              <tr>
+                <th>Position joystick</th>
+                <th>(x ; y)</th>
+                <th>Attendu</th>
+                <th>Ton code</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="code-test-tbody">
+              <tr><td>⬆️ Avant</td><td>(512 ; 920)</td><td><code>"AV"</code></td><td id="t-out-0">—</td><td id="t-st-0">⏳</td></tr>
+              <tr><td>⬇️ Arrière</td><td>(512 ; 110)</td><td><code>"AR"</code></td><td id="t-out-1">—</td><td id="t-st-1">⏳</td></tr>
+              <tr><td>⬅️ Gauche</td><td>(120 ; 512)</td><td><code>"G"</code></td><td id="t-out-2">—</td><td id="t-st-2">⏳</td></tr>
+              <tr><td>➡️ Droite</td><td>(910 ; 512)</td><td><code>"D"</code></td><td id="t-out-3">—</td><td id="t-st-3">⏳</td></tr>
+              <tr><td>⏺️ Centre (lâché)</td><td>(505 ; 528)</td><td><code>"STOP"</code></td><td id="t-out-4">—</td><td id="t-st-4">⏳</td></tr>
+            </tbody>
+          </table>
+          <div id="code-test-summary" class="card-soft" style="margin-top:10px;font-size:0.86rem;">
+            Règle les menus déroulants dans les blocs puis clique sur <strong>Lancer le banc de test</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEFI CADENAS 3 -->
+    <div id="lock-card-3" class="lock-card">
+      <div class="lock-head">
+        <h3 style="margin:0;">🔐 Défi Cadenas 3 — Vérifier la logique de programmation</h3>
+        <span id="lock-hint-3" class="tag tag-orange">Obtiens d'abord 5 / 5 au banc de test</span>
+      </div>
+      <div>
+        <div class="lock-q">
+          <p>1. Pourquoi préfère-t-on un bloc <code>Si ... Sinon si ... Sinon</code> plutôt que 4 blocs <code>Si</code> indépendants ?</p>
+          <div class="lock-opts" data-lock="3" data-q="0">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(3,0,'one',this)">Pour qu'une seule commande cohérente soit envoyée par tour de boucle (et gérer la zone morte dans le Sinon)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(3,0,'color',this)">Uniquement pour que les blocs soient verts</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>2. Côté robot Maqueen (récepteur), quel type de bloc déclenche l'action dès qu'un ordre arrive par radio ?</p>
+          <div class="lock-opts" data-lock="3" data-q="1">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(3,1,'ev',this)">Un bloc événementiel « lorsque la radio reçoit receivedString »</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(3,1,'start',this)">Le bloc « au démarrage » uniquement</button>
+          </div>
+        </div>
+      </div>
+      <div id="lock-fb-3" class="lock-feedback"></div>
+      <div class="lock-actions">
+        <button type="button" id="btn-verify-3" class="btn btn-primary" onclick="verifyLock(3)" disabled>🔓 Déverrouiller le Cadenas 3</button>
+        <button type="button" id="btn-force-3" class="btn btn-force" onclick="askForceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION 4 : DEPLACEMENT DU ROBOT DFROBOT MAQUEEN                      -->
+  <!-- ===================================================================== -->
+  <section id="mission-4" class="mission-panel card">
+    <div class="mission-head">
+      <h2><span class="tag tag-orange">Mission 4 / 5</span> Déplacement du robot DFRobot Maqueen (Patinoire Hockey)</h2>
+      <span id="status-m4" class="tag tag-orange">🔒 Cadenas 4 verrouillé</span>
+    </div>
+
+    <div class="checklist-bar">
+      <span class="chk-item" id="chk-4-straight">⬜ Tester la ligne droite (M1 = M2)</span>
+      <span class="chk-item" id="chk-4-pivot">⬜ Tester un pivot sur place (sens opposés)</span>
+      <span class="chk-item" id="chk-4-curve">⬜ Tester un virage en courbe (vitesses différentes)</span>
+      <span class="chk-item" id="chk-4-goal">⬜ Marquer 1 but avec le Maqueen !</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="course-box orange">
+        <h3>⚙️ Propulsion différentielle du Maqueen</h3>
+        <ul>
+          <li>Le Maqueen possède <strong>2 motoréducteurs indépendants</strong> : <strong>M1 (Gauche)</strong> et <strong>M2 (Droit)</strong>, pilotés via le bus <strong>I2C</strong> de la micro:bit.</li>
+          <li>Chaque moteur se commande par un <strong>sens</strong> (<code>Avant</code> / <code>Arrière</code>) et une <strong>vitesse PWM</strong> de <strong>0 à 255</strong> (8 bits).</li>
+          <li>Pas de volant ! On change de direction en créant une <strong>différence de vitesse ou de sens</strong> entre les deux roues.</li>
+        </ul>
+      </div>
+      <div class="course-box">
+        <h3>🏒 Manœuvres clés du Robot Hockeyeur</h3>
+        <ul>
+          <li><strong>Avancer droit</strong> : M1 Avant (200) + M2 Avant (200).</li>
+          <li><strong>Pivot sur place à gauche</strong> (demi-tour rapide) : M1 <strong>Arrière</strong> (160) + M2 <strong>Avant</strong> (160).</li>
+          <li><strong>Virage en courbe à droite</strong> (conserver le palet dans la crosse !) : M1 Avant (<strong>220</strong>) + M2 Avant (<strong>80</strong>).</li>
+          <li><strong>Bonus hockey</strong> : LEDs frontales, buzzer de but, capteur ultrason (détecter la bande) et suiveurs de ligne (zone de but).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SIMULATEUR 4 : PATINOIRE MAQUEEN -->
+    <div class="sim-box">
+      <div class="sim-title">
+        <span>🏒 Simulateur Patinoire — Pilote les 2 moteurs M1 (Gauche) &amp; M2 (Droit) du Maqueen</span>
+        <span id="maq-maneuver-badge" class="tag tag-blue">Mouvement : Arrêt</span>
+      </div>
+
+      <div class="rink-layout">
+        <div>
+          <div class="rink-svg-wrap">
+            <svg id="rink-svg" viewBox="0 0 460 280" style="width:100%;display:block;" aria-label="Patinoire de hockey robot Maqueen">
+              <!-- Ice rink markings -->
+              <rect x="0" y="0" width="460" height="280" fill="#e0f2fe"/>
+              <rect x="8" y="8" width="444" height="264" rx="28" fill="#f0f9ff" stroke="#1e40af" stroke-width="4"/>
+              <line x1="230" y1="8" x2="230" y2="272" stroke="#ef4444" stroke-width="3"/>
+              <circle cx="230" cy="140" r="34" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="230" cy="140" r="4" fill="#2563eb"/>
+              <!-- Goal zone (right) -->
+              <path d="M 426 95 A 45 45 0 0 0 426 185" fill="rgba(239,68,68,0.12)" stroke="#ef4444" stroke-width="2"/>
+              <rect x="426" y="96" width="24" height="88" rx="4" fill="rgba(22,163,74,0.22)" stroke="#16a34a" stroke-width="3"/>
+              <text x="438" y="144" text-anchor="middle" fill="#15803d" font-size="11" font-weight="900" transform="rotate(-90 438 144)">BUT !</text>
+
+              <!-- Trail -->
+              <polyline id="maq-trail" points="" fill="none" stroke="#93c5fd" stroke-width="3" stroke-dasharray="4 4"/>
+
+              <!-- Puck -->
+              <circle id="hockey-puck" cx="275" cy="122" r="11" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+              <circle id="hockey-puck-shine" cx="272" cy="119" r="3" fill="rgba(255,255,255,0.35)"/>
+
+              <!-- Robot Maqueen group -->
+              <g id="maqueen-robot" transform="translate(105, 162) rotate(0)">
+                <!-- Hockey scoop / crosse at front (+X) -->
+                <path d="M 20 -18 L 31 -22 L 31 22 L 20 18" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Wheels: Left (M1, top -Y) & Right (M2, bottom +Y) -->
+                <rect x="-12" y="-23" width="20" height="6" rx="2" fill="#0f172a"/>
+                <rect x="-12" y="17" width="20" height="6" rx="2" fill="#0f172a"/>
+                <!-- Chassis -->
+                <rect x="-22" y="-17" width="42" height="34" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                <!-- micro:bit slot -->
+                <rect x="-13" y="-11" width="18" height="22" rx="3" fill="#2563eb"/>
+                <!-- Front red LEDs -->
+                <circle cx="17" cy="-9" r="3" fill="#ef4444"/>
+                <circle cx="17" cy="9" r="3" fill="#ef4444"/>
+                <!-- Labels M1/M2 -->
+                <text x="-4" y="-19" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800">M1</text>
+                <text x="-4" y="29" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800">M2</text>
+              </g>
+            </svg>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.84rem;font-weight:700;">Buts marqués : <strong id="goal-counter" style="color:var(--green);">0</strong> 🥅</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetRink()">🔄 Replacer robot &amp; palet</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="stopMaqueen()">⏹️ STOP (0 / 0)</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- M1 -->
+          <div class="motor-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>⚙️ Moteur Gauche (M1)</strong>
+              <select id="m1-dir" class="form-select" onchange="onMotorChange()">
+                <option value="1">Avant (+)</option>
+                <option value="-1">Arrière (−)</option>
+              </select>
+            </div>
+            <div class="slider-row">
+              <span style="font-size:0.78rem;color:var(--muted);">0</span>
+              <input type="range" id="m1-spd" min="0" max="255" value="0" oninput="onMotorChange()">
+              <strong id="m1-spd-lbl" style="width:36px;text-align:right;">0</strong>
+            </div>
+          </div>
+
+          <!-- M2 -->
+          <div class="motor-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>⚙️ Moteur Droit (M2)</strong>
+              <select id="m2-dir" class="form-select" onchange="onMotorChange()">
+                <option value="1">Avant (+)</option>
+                <option value="-1">Arrière (−)</option>
+              </select>
+            </div>
+            <div class="slider-row">
+              <span style="font-size:0.78rem;color:var(--muted);">0</span>
+              <input type="range" id="m2-spd" min="0" max="255" value="0" oninput="onMotorChange()">
+              <strong id="m2-spd-lbl" style="width:36px;text-align:right;">0</strong>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;color:var(--muted);">PRÉRÉGLAGES RAPIDES DE PILOTAGE :</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="setMaqueenPreset(1,200,1,200)">⬆️ Droit (200/200)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="setMaqueenPreset(-1,160,-1,160)">⬇️ Recul</button>
+              <button type="button" class="btn btn-violet btn-sm" onclick="setMaqueenPreset(-1,150,1,150)">↺ Pivot G</button>
+              <button type="button" class="btn btn-violet btn-sm" onclick="setMaqueenPreset(1,150,-1,150)">↻ Pivot D</button>
+              <button type="button" class="btn btn-orange btn-sm" onclick="setMaqueenPreset(1,220,1,80)">⤵️ Courbe D</button>
+              <button type="button" class="btn btn-orange btn-sm" onclick="setMaqueenPreset(1,80,1,220)">⤴️ Courbe G</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEFI CADENAS 4 -->
+    <div id="lock-card-4" class="lock-card">
+      <div class="lock-head">
+        <h3 style="margin:0;">🔐 Défi Cadenas 4 — Maîtriser la propulsion différentielle</h3>
+        <span id="lock-hint-4" class="tag tag-orange">Complète d'abord la checklist ci-dessus</span>
+      </div>
+      <div>
+        <div class="lock-q">
+          <p>1. Pour faire <strong>pivoter sur place vers la gauche</strong> le robot Maqueen, comment commander M1 (gauche) et M2 (droit) ?</p>
+          <div class="lock-opts" data-lock="4" data-q="0">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,0,'pivg',this)">M1 en Arrière (160) et M2 en Avant (160)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,0,'av',this)">M1 en Avant (160) et M2 en Avant (160)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,0,'pivd',this)">M1 en Avant (160) et M2 en Arrière (160)</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>2. Le robot roule avec M1 Avant (220) et M2 Avant (80). Quelle trajectoire suit-il ?</p>
+          <div class="lock-opts" data-lock="4" data-q="1">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,1,'courbed',this)">Un virage en courbe douce vers la droite (la roue gauche tourne plus vite)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,1,'courbeg',this)">Un virage en courbe douce vers la gauche</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,1,'droit',this)">Une ligne parfaitement droite</button>
+          </div>
+        </div>
+        <div class="lock-q">
+          <p>3. Quelle est la plage de vitesse PWM acceptée par un moteur du DFRobot Maqueen dans MakeCode ?</p>
+          <div class="lock-opts" data-lock="4" data-q="2">
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,2,'255',this)">De 0 (arrêt) à 255 (vitesse maximale)</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,2,'10',this)">De 0 à 10 uniquement</button>
+            <button type="button" class="lock-opt" onclick="selectLockOpt(4,2,'1023',this)">De 0 à 1023</button>
+          </div>
+        </div>
+      </div>
+      <div id="lock-fb-4" class="lock-feedback"></div>
+      <div class="lock-actions">
+        <button type="button" id="btn-verify-4" class="btn btn-primary" onclick="verifyLock(4)" disabled>🔓 Déverrouiller le Cadenas 4</button>
+        <button type="button" id="btn-force-4" class="btn btn-force" onclick="askForceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION 5 : QUIZ FINAL & CODE BILAN                                   -->
+  <!-- ===================================================================== -->
+  <section id="mission-5" class="mission-panel card">
+    <div class="mission-head">
+      <h2><span class="tag tag-violet">Mission 5 / 5</span> Quiz Final &amp; Génération du Code Bilan</h2>
+      <span id="status-m5" class="tag tag-blue">10 questions mélangées</span>
+    </div>
+
+    <div id="quiz-zone">
+      <div class="quiz-progress">
+        <span id="quiz-q-counter">Question 1 / 10</span>
+        <span id="quiz-score-live">Score actuel : 0</span>
+      </div>
+      <div class="progress-track" style="background:#e2e8f0;margin-bottom:14px;">
+        <div id="quiz-bar" class="progress-fill" style="background:linear-gradient(90deg,#3b82f6,#7c3aed);width:0%;"></div>
+      </div>
+
+      <div class="quiz-q-card">
+        <span id="quiz-notion-badge" class="tag tag-blue" style="margin-bottom:8px;">Notion</span>
+        <h3 id="quiz-q-text" style="margin:4px 0 14px;font-size:1.08rem;"></h3>
+        <div id="quiz-choices"></div>
+        <div id="quiz-why" class="quiz-why"></div>
+        <div style="margin-top:14px;text-align:right;">
+          <button type="button" id="btn-quiz-next" class="btn btn-primary" style="display:none;" onclick="nextQuizQuestion()">Question suivante ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bilan-zone" style="display:none;">
+      <div class="bilan-score-box">
+        <div style="font-size:0.9rem;font-weight:700;color:var(--muted);">RÉSULTAT DU QUIZ FINAL — MISSION 3B</div>
+        <div class="bilan-big" id="bilan-score-txt">0 / 10 (0 %)</div>
+        <div style="margin-top:6px;"><span id="bilan-level-badge" class="tag tag-blue" style="font-size:0.95rem;padding:5px 14px;">Niveau</span></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card-soft" style="border-color:#86efac;background:var(--green-soft);">
+          <strong style="color:#15803d;">✅ Notions réussies</strong>
+          <ul id="bilan-ok-list" class="notion-list"></ul>
+        </div>
+        <div class="card-soft" style="border-color:#fca5a5;background:var(--red-soft);">
+          <strong style="color:#991b1b;">📌 Notions à revoir</strong>
+          <ul id="bilan-ko-list" class="notion-list"></ul>
+        </div>
+      </div>
+
+      <!-- CHOICE IF < 100% -->
+      <div id="bilan-choice-box" class="card-soft" style="display:none;text-align:center;border:2px solid #fdba74;background:#fff7ed;margin-bottom:14px;">
+        <p style="margin:0 0 12px;font-weight:700;">
+          Tu n'as pas encore 100 % ! Tu peux recommencer le quiz pour améliorer ton score, ou valider définitivement ton résultat maintenant.
+        </p>
+        <p style="margin:0 0 14px;font-size:0.84rem;color:#9a3412;">
+          ⚠️ Attention : générer ton Code Bilan verrouille définitivement le quiz pour cette session.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <button type="button" class="btn btn-primary" onclick="restartQuiz()">🔄 Recommencer le quiz</button>
+          <button type="button" class="btn btn-green" onclick="confirmGenerateCode()">🔐 Terminer et générer mon Code Bilan</button>
+        </div>
+      </div>
+
+      <!-- GENERATED CODE BOX -->
+      <div id="bilan-code-area" style="display:none;">
+        <h3 style="margin:0 0 6px;text-align:center;">🏆 Ton Code Bilan officiel (41 caractères)</h3>
+        <p style="margin:0 0 8px;text-align:center;font-size:0.86rem;color:var(--muted);">
+          Copie ce code et transmets-le à ton professeur (Pronote / ENT / fiche) pour valider la Mission 3B.
+        </p>
+        <div id="code-bilan-display" class="code-bilan-box"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <button type="button" class="btn btn-green" onclick="copyBilanCode()">📋 Copier mon Code Bilan</button>
+          <button type="button" class="btn btn-outline" onclick="fullRestartMission()">🔁 Recommencer toute la mission</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Technologie Cycle 4 — Mission 3B : Robot Hockeyeur (micro:bit &amp; Maqueen) — 100 % autonome</span>
+    <button type="button" id="btn-mpf" onclick="openProfPasswordModal()" disabled>Mpf</button>
+  </footer>
+</div>
+
+<!-- MODAL OBJECTIFS -->
+<div id="modal-obj" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>🎯 Ce que je vais apprendre (Mission 3B)</h3>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:0.9rem;">Pour construire et piloter nos robots hockeyeurs en 3ème, tu vas relever 4 défis techniques avant le quiz final :</p>
+    <ul style="padding-left:20px;margin:0 0 18px;font-size:0.93rem;">
+      <li style="margin-bottom:6px;">Comprendre le <strong>joystick analogique</strong> (axes X/Y de 0 à 1023, zone morte et bouton poussoir SW) et son câblage sur micro:bit.</li>
+      <li style="margin-bottom:6px;">Établir une <strong>communication radio fiable</strong> entre deux cartes micro:bit sans interférence entre équipes.</li>
+      <li style="margin-bottom:6px;">Programmer la logique de <strong>télécommande</strong> (conditions <code>Si / Sinon si / Sinon</code> et envoi radio).</li>
+      <li>Piloter les <strong>2 moteurs du robot DFRobot Maqueen</strong> (propulsion différentielle : ligne droite, pivot sur place, courbe) pour marquer un but !</li>
+    </ul>
+    <div style="text-align:right;">
+      <button type="button" class="btn btn-primary" onclick="closeModal('modal-obj')">C'est parti ! 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FORCER CADENAS -->
+<div id="modal-force" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>🆘 Forcer le Cadenas <span id="force-lock-num">1</span> ?</h3>
+    <p style="font-size:0.92rem;color:var(--ink);">
+      Tu es sur le point de débloquer cette étape sans valider le défi.
+    </p>
+    <p style="font-size:0.86rem;color:#9a3412;background:#fff7ed;padding:10px 12px;border-radius:10px;border:1px solid #fdba74;">
+      ⚠️ Ce forçage sera enregistré dans ton <strong>Code Bilan final</strong> et visible par ton professeur. Essaie encore une fois si tu le peux !
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('modal-force')">Annuler, je réessaie</button>
+      <button type="button" class="btn btn-orange" onclick="confirmForceLock()">Oui, forcer ce cadenas</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MOT DE PASSE PROF -->
+<div id="modal-prof-pwd" class="modal-backdrop">
+  <div class="modal-box" style="max-width:400px;">
+    <h3>🔐 Accès Mode Prof</h3>
+    <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);">Saisissez le mot de passe enseignant pour ouvrir le panneau de pilotage et le décodeur de classe.</p>
+    <input id="prof-pwd-input" type="password" class="form-input" style="width:100%;margin-bottom:10px;" placeholder="Mot de passe..." onkeydown="if(event.key==='Enter') checkProfPwd()">
+    <div id="prof-pwd-err" style="color:var(--red);font-size:0.84rem;font-weight:700;min-height:20px;margin-bottom:8px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-prof-pwd')">Annuler</button>
+      <button type="button" class="btn btn-violet btn-sm" onclick="checkProfPwd()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <script src="../../shared/js/prof-mode.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="./app.js"></script>
+  <script src="../../shared/js/imported-legacy.js"></script>
+</body>
+</html>

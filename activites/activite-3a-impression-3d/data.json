@@ -1,0 +1,47 @@
+{
+  "id": "activite-3a-impression-3d",
+  "missionId": "3A",
+  "profCode": "profdetech",
+  "titre": "Mission 3A — Du cahier des charges à l’impression 3D",
+  "sousTitre": "Conçois un support de smartphone, du besoin à la fabrication additive.",
+  "niveau": "3ème",
+  "cycle": "Cycle 4",
+  "theme": "Conception et impression 3D",
+  "duree": "60 min",
+  "badgeClasse": "Technologie • 3ème • Cycle 4",
+  "objectifs": [
+    "Analyser un cahier des charges fonctionnel.",
+    "Explorer des solutions par le croquis et l’esquisse.",
+    "Lire un plan coté et comprendre les échelles.",
+    "Découvrir la modélisation 3D, le format STL et le tranchage avant impression."
+  ],
+  "etapes": [
+    "1. Cahier des charges",
+    "2. Croquis & esquisse",
+    "3. Plan & cotation",
+    "4. Modélisation 3D",
+    "5. Tranchage & impression",
+    "6. Quiz & bilan"
+  ],
+  "lockCount": 5,
+  "quizCount": 8,
+  "exampleId": "3A12",
+  "codeSelector": "#bilan-code-text",
+  "completedLocksFunction": "getImportedCompletedLocks",
+  "stepOffset": 1,
+  "logging": {
+    "webappUrl": "",
+    "skipProfMode": true
+  },
+  "legacy": {
+    "startGate": "#start-gate",
+    "startInput": "",
+    "startFunction": "startImportedMission",
+    "badge": ".badge-mission",
+    "trigger": "#btn-legacy-prof",
+    "teacherPanels": ["#prof-banner", "#legacy-prof-modal"],
+    "teacherModals": [],
+    "unlockFunction": "profUnlockAll",
+    "quizFunction": "runImportedQuizDemo"
+  }
+}

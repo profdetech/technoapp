@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission 3A — Du cahier des charges à l'impression 3D</title>
+
+  <link rel="stylesheet" href="../../shared/css/theme.css">
+  <link rel="stylesheet" href="../../shared/css/mission.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="mission-page legacy-import">
+<div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+
+<section id="start-gate" data-example="3A12" data-shared-form="false" class="legacy-start-gate" aria-labelledby="login-heading">
+  <noscript>Active JavaScript pour démarrer la mission.</noscript>
+</section>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="badge-mission">🛠️ Technologie Cycle 4 • Activité 3A</div>
+      <h1>Du cahier des charges à l'impression 3D</h1>
+      <p class="subtitle">Parcours interactif à cadenas — Concevoir et fabriquer un support de smartphone ergonomique</p>
+    </div>
+    <div class="header-meta">
+      <div class="pill-stat">👤 ID : <span id="header-student-id">----</span></div>
+      <div class="pill-stat">🔓 Cadenas : <span id="hdr-locks">0 / 5</span></div>
+      <div class="pill-stat">⏱️ Temps : <span id="hdr-timer">00:00</span></div>
+    </div>
+  </div>
+</header>
+
+<div id="prof-banner">
+  <div class="prof-banner-inner">
+    <span>🎓 Mode Professeur actif — Navigation libre et accès au décodeur de classe activés.</span>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="openProfModal()">📊 Ouvrir le décodeur</button>
+      <button class="btn btn-sm" style="background:#fff;color:#4f46e5;" onclick="exitProfMode()">Quitter Mode Prof</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- Global Progress & Stepper -->
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Progression de la mission (Code 3A)</span>
+      <span id="global-pct">0 %</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="global-fill"></div>
+    </div>
+    <nav class="stepper" id="stepper" aria-label="Étapes de la mission">
+      <button class="step-btn active" data-step="0" onclick="goToStep(0)">
+        <span class="step-head"><span>Étape 1</span><span class="step-ico" id="ico-0">🔓</span></span>
+        <span class="step-title">Cahier des charges</span>
+      </button>
+      <button class="step-btn locked" data-step="1" onclick="goToStep(1)">
+        <span class="step-head"><span>Étape 2</span><span class="step-ico" id="ico-1">🔒</span></span>
+        <span class="step-title">Croquis &amp; Esquisse</span>
+      </button>
+      <button class="step-btn locked" data-step="2" onclick="goToStep(2)">
+        <span class="step-head"><span>Étape 3</span><span class="step-ico" id="ico-2">🔒</span></span>
+        <span class="step-title">Plan &amp; Cotation</span>
+      </button>
+      <button class="step-btn locked" data-step="3" onclick="goToStep(3)">
+        <span class="step-head"><span>Étape 4</span><span class="step-ico" id="ico-3">🔒</span></span>
+        <span class="step-title">Modélisation 3D</span>
+      </button>
+      <button class="step-btn locked" data-step="4" onclick="goToStep(4)">
+        <span class="step-head"><span>Étape 5</span><span class="step-ico" id="ico-4">🔒</span></span>
+        <span class="step-title">Impression 3D</span>
+      </button>
+      <button class="step-btn locked" data-step="5" onclick="goToStep(5)">
+        <span class="step-head"><span>Étape 6</span><span class="step-ico" id="ico-5">🔒</span></span>
+        <span class="step-title">Quiz final &amp; Bilan</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== ÉTAPE 1 : CAHIER DES CHARGES ==================== -->
+  <section class="step-panel active" id="panel-0">
+    <div class="card">
+      <h2 class="card-title">📋 Étape 1 : Analyser le Cahier des Charges (CdCF)</h2>
+      <p class="card-desc">Avant de dessiner ou modéliser un objet technique, le concepteur définit le besoin et les contraintes dans un <strong>Cahier des Charges Fonctionnel</strong>. Notre projet : concevoir un <strong>support de smartphone</strong> imprimé en 3D.</p>
+
+      <div class="lesson-box">
+        <strong>À retenir :</strong> Le cahier des charges est le contrat entre le client et le concepteur. Il liste :
+        <ul>
+          <li>La <strong>fonction d'usage</strong> (à quoi sert l'objet : <em>maintenir un smartphone incliné sur un bureau</em>).</li>
+          <li>Les <strong>contraintes</strong> (ergonomie, dimensions, sécurité, coût, environnement) précisées par des <strong>critères</strong> mesurables et leurs <strong>niveaux</strong> (valeurs à respecter).</li>
+        </ul>
+      </div>
+
+      <div class="workspace">
+        <div class="sim-box">
+          <h3>🎛️ 1. Classe les exigences et règle les niveaux du CdCF</h3>
+          <div id="s1-reqs">
+            <div class="req-row" id="req-row-0">
+              <span>« Maintenir un smartphone en position inclinée »</span>
+              <select id="req-sel-0" onchange="checkStep1Reqs()">
+                <option value="">-- Catégorie --</option>
+                <option value="usage">Fonction d'usage</option>
+                <option value="ergo">Contrainte ergonomique</option>
+                <option value="dim">Contrainte dimensionnelle</option>
+                <option value="env">Contrainte environnementale</option>
+              </select>
+            </div>
+            <div class="req-row" id="req-row-1">
+              <span>« Accepter un téléphone avec coque (épaisseur ≥ 12 mm) »</span>
+              <select id="req-sel-1" onchange="checkStep1Reqs()">
+                <option value="">-- Catégorie --</option>
+                <option value="usage">Fonction d'usage</option>
+                <option value="ergo">Contrainte ergonomique</option>
+                <option value="dim">Contrainte dimensionnelle</option>
+                <option value="env">Contrainte environnementale</option>
+              </select>
+            </div>
+            <div class="req-row" id="req-row-2">
+              <span>« Assurer un angle de lecture confortable (60° à 70°) »</span>
+              <select id="req-sel-2" onchange="checkStep1Reqs()">
+                <option value="">-- Catégorie --</option>
+                <option value="usage">Fonction d'usage</option>
+                <option value="ergo">Contrainte ergonomique</option>
+                <option value="dim">Contrainte dimensionnelle</option>
+                <option value="env">Contrainte environnementale</option>
+              </select>
+            </div>
+            <div class="req-row" id="req-row-3">
+              <span>« Être fabriqué en plastique biosourcé (PLA) ≤ 40 g »</span>
+              <select id="req-sel-3" onchange="checkStep1Reqs()">
+                <option value="">-- Catégorie --</option>
+                <option value="usage">Fonction d'usage</option>
+                <option value="ergo">Contrainte ergonomique</option>
+                <option value="dim">Contrainte dimensionnelle</option>
+                <option value="env">Contrainte environnementale</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:0.9rem 0;">
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Angle d'inclinaison (Cible : 60° à 70°)</span>
+              <span class="control-val" id="s1-angle-val">45°</span>
+            </div>
+            <input type="range" id="s1-angle" min="35" max="85" value="45" oninput="updateStep1Sim()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Largeur de la fente de maintien (Cible : ≥ 12 mm)</span>
+              <span class="control-val" id="s1-slot-val">8 mm</span>
+            </div>
+            <input type="range" id="s1-slot" min="6" max="18" value="8" oninput="updateStep1Sim()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Épaisseur des parois / Masse PLA (Cible : ≤ 40 g)</span>
+              <span class="control-val" id="s1-mass-val">54 g</span>
+            </div>
+            <input type="range" id="s1-mass" min="20" max="60" value="54" oninput="updateStep1Sim()">
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <h3>📐 Aperçu de conformité au CdCF (Banc d'essai temps réel)</h3>
+          <div class="svg-stage" style="background:linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%);">
+            <svg id="svg-cdcf" viewBox="0 0 320 220" width="100%" height="215">
+              <defs>
+                <pattern id="cdcf-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#cbd5e1" stroke-width="0.6" opacity="0.55"/>
+                </pattern>
+              </defs>
+              <rect width="320" height="220" fill="url(#cdcf-grid)"/>
+
+              <!-- Status Banner -->
+              <rect id="cdcf-banner-bg" x="14" y="10" width="292" height="26" rx="13" fill="#fee2e2" stroke="#fca5a5"/>
+              <text id="svg-cdcf-status" x="160" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">❌ Non conforme au CdCF</text>
+
+              <!-- Desk surface -->
+              <line x1="18" y1="186" x2="302" y2="186" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="18" y="186" width="284" height="10" fill="#e2e8f0" opacity="0.7"/>
+              <text x="295" y="199" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">Plan du bureau</text>
+
+              <!-- Dynamic target angle wedge (60° to 70° green zone) -->
+              <path id="cdcf-target-zone" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="1" stroke-dasharray="3 2"/>
+
+              <!-- Dynamic support stand -->
+              <g id="cdcf-stand-group"></g>
+
+              <!-- Dynamic phone with case (12 mm) -->
+              <g id="cdcf-phone-group"></g>
+
+              <!-- Dynamic dimension annotations (Angle & Slot) -->
+              <g id="cdcf-dims-group"></g>
+            </svg>
+          </div>
+
+          <!-- 3 Live Compliance Pills -->
+          <div class="cdcf-pills">
+            <div class="cdcf-pill bad" id="pill-angle">
+              <small>Angle (60°–70°)</small>
+              <strong id="pill-angle-val">45° ❌</strong>
+            </div>
+            <div class="cdcf-pill bad" id="pill-slot">
+              <small>Fente (≥ 12 mm)</small>
+              <strong id="pill-slot-val">8 mm ❌</strong>
+            </div>
+            <div class="cdcf-pill bad" id="pill-mass">
+              <small>Masse (≤ 40 g)</small>
+              <strong id="pill-mass-val">54 g ❌</strong>
+            </div>
+          </div>
+
+          <h3 style="margin-top:0.85rem;">✅ Actions requises</h3>
+          <ul class="checklist" id="chk-list-0">
+            <li id="chk-0-0"><span class="chk-icon"></span> Associer correctement les 4 exigences du CdCF</li>
+            <li id="chk-0-1"><span class="chk-icon"></span> Régler l'angle, la fente et la masse dans les tolérances</li>
+            <li id="chk-0-2"><span class="chk-icon"></span> Obtenir un support 100 % conforme au cahier des charges</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Défi Cadenas 1 -->
+      <div class="lock-card" id="lock-card-0">
+        <div class="lock-header">
+          <div class="lock-title">🔒 Défi Cadenas 1 — Valider l'étape Cahier des charges</div>
+          <span class="lock-status" id="lock-status-0">Complète les actions ci-dessus</span>
+        </div>
+        <div class="lock-body disabled" id="lock-body-0">
+          <p style="font-size:0.92rem;font-weight:600;">Dans un cahier des charges, la phrase <em>« L'angle d'inclinaison doit être compris entre 60° et 70° »</em> correspond à :</p>
+          <div class="lock-options">
+            <button class="lock-opt" onclick="answerLock(0, 0, this)">A. Un critère (angle) associé à un niveau (60° à 70°)</button>
+            <button class="lock-opt" onclick="answerLock(0, 1, this)">B. Un fichier G-code prêt pour l'imprimante 3D</button>
+            <button class="lock-opt" onclick="answerLock(0, 2, this)">C. Une cotation à l'échelle 1:2</button>
+          </div>
+          <div class="feedback" id="lock-fb-0"></div>
+        </div>
+        <div class="lock-footer">
+          <button class="force-link" id="force-btn-0" onclick="confirmForceLock(0)">⚠️ Bloqué ? Forcer ce cadenas (tracé dans le Code Bilan)</button>
+          <button class="btn btn-primary" id="next-btn-0" onclick="goToStep(1)" disabled>Passer à l'Étape 2 : Croquis &amp; Esquisse →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 2 : CROQUIS & ESQUISSE ==================== -->
+  <section class="step-panel" id="panel-1">
+    <div class="card">
+      <h2 class="card-title">✏️ Étape 2 : Le Croquis &amp; l'Esquisse (Recherche de solutions)</h2>
+      <p class="card-desc">Avant tout plan normé, le concepteur réalise des <strong>esquisses</strong> et des <strong>croquis à main levée</strong> (sans règle ni échelle stricte). L'esquisse sert à explorer vite les formes générales, vérifier les proportions et annoter les solutions techniques.</p>
+
+      <div class="lesson-box">
+        <strong>À retenir — Esquisse &amp; Croquis :</strong>
+        <ul>
+          <li>L'<strong>esquisse</strong> est le premier jet rapide à main levée : traits légers de construction, recherche de silhouette et de principe de fonctionnement.</li>
+          <li>Le <strong>croquis annoté</strong> précise l'esquisse retenue en ajoutant des <strong>flèches et légendes</strong> (matériaux, zones fonctionnelles, maintien, passage de câble) pour communiquer son idée.</li>
+        </ul>
+      </div>
+
+      <div class="workspace">
+        <div class="sim-box">
+          <h3>💡 1. Compare les 3 esquisses de recherche et retiens la meilleure</h3>
+          <div class="sketch-grid">
+            <div class="sketch-card" id="sk-card-0" onclick="selectSketch(0)">
+              <svg viewBox="0 0 110 80" width="100%" height="74">
+                <path d="M 35 70 L 75 70 L 65 20 L 55 20 Z" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="1 0"/>
+                <line x1="20" y1="70" x2="90" y2="70" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <text x="55" y="13" text-anchor="middle" font-size="9" fill="#64748b">Base très étroite</text>
+              </svg>
+              <strong style="font-size:0.82rem;">Esquisse A</strong>
+              <p style="font-size:0.75rem;color:var(--text-muted);">Risque de basculement, pas de passage câble.</p>
+            </div>
+            <div class="sketch-card" id="sk-card-1" onclick="selectSketch(1)">
+              <svg viewBox="0 0 110 80" width="100%" height="74">
+                <rect x="20" y="55" width="70" height="15" fill="none" stroke="#334155" stroke-width="1.9"/>
+                <circle cx="38" cy="45" r="8" fill="none" stroke="#334155" stroke-width="1.6"/>
+                <circle cx="72" cy="45" r="8" fill="none" stroke="#334155" stroke-width="1.6"/>
+                <path d="M 38 45 L 55 18 L 72 45" fill="none" stroke="#334155" stroke-width="1.9"/>
+                <text x="55" y="12" text-anchor="middle" font-size="9" fill="#64748b">5 pièces + vis</text>
+              </svg>
+              <strong style="font-size:0.82rem;">Esquisse B</strong>
+              <p style="font-size:0.75rem;color:var(--text-muted);">Trop complexe, lourd (75 g) et cher.</p>
+            </div>
+            <div class="sketch-card" id="sk-card-2" onclick="selectSketch(2)">
+              <svg viewBox="0 0 110 80" width="100%" height="74">
+                <path d="M 22 68 L 88 68 L 88 60 L 42 60 L 66 18 L 57 14 L 30 60 L 22 50 Z" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linejoin="round"/>
+                <rect x="33" y="54" width="8" height="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+                <text x="55" y="11" text-anchor="middle" font-size="9" fill="#1d4ed8">Monobloc 65°</text>
+              </svg>
+              <strong style="font-size:0.82rem;">Esquisse C</strong>
+              <p style="font-size:0.75rem;color:var(--text-muted);">Stable, monobloc PLA (32 g), encoche USB.</p>
+            </div>
+          </div>
+          <div class="feedback" id="sk-fb"></div>
+
+          <h3 style="margin-top:0.9rem;">🏷️ 2. Annote l'esquisse retenue (Repères 1 à 4)</h3>
+          <div class="anno-grid">
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;">Repère ① (dossier incliné) :</label>
+              <select id="anno-0" onchange="checkStep2Annos()">
+                <option value="">-- Choisir --</option>
+                <option value="angle">Dossier incliné à 65°</option>
+                <option value="butee">Butée anti-glisse</option>
+                <option value="cable">Encoche passage câble USB</option>
+                <option value="base">Base stabilisatrice</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;">Repère ② (rebord avant) :</label>
+              <select id="anno-1" onchange="checkStep2Annos()">
+                <option value="">-- Choisir --</option>
+                <option value="angle">Dossier incliné à 65°</option>
+                <option value="butee">Butée anti-glisse</option>
+                <option value="cable">Encoche passage câble USB</option>
+                <option value="base">Base stabilisatrice</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;">Repère ③ (ouverture centrale) :</label>
+              <select id="anno-2" onchange="checkStep2Annos()">
+                <option value="">-- Choisir --</option>
+                <option value="angle">Dossier incliné à 65°</option>
+                <option value="butee">Butée anti-glisse</option>
+                <option value="cable">Encoche passage câble USB</option>
+                <option value="base">Base stabilisatrice</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;">Repère ④ (appui bureau) :</label>
+              <select id="anno-3" onchange="checkStep2Annos()">
+                <option value="">-- Choisir --</option>
+                <option value="angle">Dossier incliné à 65°</option>
+                <option value="butee">Butée anti-glisse</option>
+                <option value="cable">Encoche passage câble USB</option>
+                <option value="base">Base stabilisatrice</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <h3>📓 Carnet d'esquisse à main levée</h3>
+          <div class="svg-stage" style="background-color:#fffdf7; background-image:radial-gradient(#cbd5e1 1px, transparent 1px); background-size:14px 14px;">
+            <svg viewBox="0 0 280 210" width="100%" height="205">
+              <!-- Light pencil construction lines (esquisse) -->
+              <line x1="45" y1="150" x2="235" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+              <line x1="98" y1="150" x2="145" y2="38" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+              <line x1="160" y1="150" x2="205" y2="38" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="12" y="18" font-size="9.5" font-style="italic" fill="#64748b">Esquisse à main levée (sans échelle)</text>
+
+              <!-- Hand-drawn style perspective sketch -->
+              <path d="M 65 150 Q 125 151 185 150 L 218 122 L 108 122 Z" fill="rgba(219,234,254,0.5)" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 98 145 Q 118 98 138 52 L 198 52 Q 179 98 160 145" fill="rgba(191,219,254,0.65)" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Front lip -->
+              <path d="M 65 150 L 65 130 Q 95 129 125 130 L 125 150" fill="rgba(147,197,253,0.7)" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+              <!-- Cable notch -->
+              <path d="M 88 150 L 88 136 L 104 136 L 104 150" fill="#fffdf7" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2"/>
+
+              <!-- Callout 1 -->
+              <line x1="168" y1="68" x2="225" y2="42" stroke="#2563eb" stroke-width="1.6"/>
+              <circle cx="235" cy="40" r="11" fill="#2563eb"/><text x="235" y="44" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">1</text>
+              <text id="lbl-anno-0" x="235" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">?</text>
+              <!-- Callout 2 -->
+              <line x1="65" y1="133" x2="36" y2="108" stroke="#2563eb" stroke-width="1.6"/>
+              <circle cx="28" cy="100" r="11" fill="#2563eb"/><text x="28" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2</text>
+              <text id="lbl-anno-1" x="45" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">?</text>
+              <!-- Callout 3 -->
+              <line x1="96" y1="143" x2="65" y2="180" stroke="#ef4444" stroke-width="1.6"/>
+              <circle cx="54" cy="184" r="11" fill="#ef4444"/><text x="54" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">3</text>
+              <text id="lbl-anno-2" x="112" y="190" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">?</text>
+              <!-- Callout 4 -->
+              <line x1="185" y1="148" x2="225" y2="170" stroke="#059669" stroke-width="1.6"/>
+              <circle cx="235" cy="174" r="11" fill="#059669"/><text x="235" y="178" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
+              <text id="lbl-anno-3" x="235" y="196" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">?</text>
+            </svg>
+          </div>
+          <h3 style="margin-top:0.85rem;">✅ Actions requises</h3>
+          <ul class="checklist" id="chk-list-1">
+            <li id="chk-1-0"><span class="chk-icon"></span> Comparer les esquisses et sélectionner l'Esquisse C (conforme au CdCF)</li>
+            <li id="chk-1-1"><span class="chk-icon"></span> Annoter les 4 repères fonctionnels sur l'esquisse</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Défi Cadenas 2 -->
+      <div class="lock-card" id="lock-card-1">
+        <div class="lock-header">
+          <div class="lock-title">🔒 Défi Cadenas 2 — Valider l'étape Croquis &amp; Esquisse</div>
+          <span class="lock-status" id="lock-status-1">Complète les actions ci-dessus</span>
+        </div>
+        <div class="lock-body disabled" id="lock-body-1">
+          <p style="font-size:0.92rem;font-weight:600;">Quelle affirmation décrit le mieux le rôle de l'<strong>esquisse / croquis</strong> dans la démarche de conception ?</p>
+          <div class="lock-options">
+            <button class="lock-opt" onclick="answerLock(1, 0, this)">A. Elle remplace directement le fichier 3D pour imprimer l'objet</button>
+            <button class="lock-opt" onclick="answerLock(1, 1, this)">B. Elle permet d'explorer et de comparer rapidement des idées à main levée avec des annotations</button>
+            <button class="lock-opt" onclick="answerLock(1, 2, this)">C. Elle impose obligatoirement une échelle exacte au millimètre près et des instruments de traçage</button>
+          </div>
+          <div class="feedback" id="lock-fb-1"></div>
+        </div>
+        <div class="lock-footer">
+          <button class="force-link" id="force-btn-1" onclick="confirmForceLock(1)">⚠️ Bloqué ? Forcer ce cadenas (tracé dans le Code Bilan)</button>
+          <button class="btn btn-primary" id="next-btn-1" onclick="goToStep(2)" disabled>Passer à l'Étape 3 : Plan &amp; Cotation →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 3 : PLAN, POINTS DE VUE & COTATION ==================== -->
+  <section class="step-panel" id="panel-2">
+    <div class="card">
+      <h2 class="card-title">📐 Étape 3 : Plan, Cotation &amp; Nécessité des différents points de vue</h2>
+      <p class="card-desc">Un objet réel possède <strong>3 dimensions</strong> (Longueur, Largeur, Hauteur). Une seule vue en 2D ne peut pas tout montrer ! Le <strong>dessin technique</strong> associe donc <strong>plusieurs points de vue</strong> (Face, Profil, Dessus) accompagnés d'une <strong>cotation en millimètres (mm)</strong>.</p>
+
+      <div class="lesson-box">
+        <strong>À retenir :</strong>
+        <ul>
+          <li><strong>Pourquoi plusieurs vues ?</strong> Chaque point de vue révèle des formes et des cotes invisibles sur les autres (ex. : l'angle d'inclinaison se voit de <strong>profil</strong>, mais l'encoche USB centrale se voit de <strong>face</strong>).</li>
+          <li><strong>Cotation :</strong> les cotes sont toujours exprimées en <strong>mm</strong> (sans écrire « mm ») et indiquent <strong>toujours la dimension réelle</strong> de la pièce, quelle que soit l'échelle !</li>
+          <li><strong>Échelle :</strong> `1:1` (taille réelle), `1:2` (dessin 2× plus petit), `2:1` (dessin 2× plus grand).</li>
+        </ul>
+      </div>
+
+      <div class="workspace">
+        <div class="sim-box">
+          <h3>👁️ 1. Inspecte les 3 points de vue cotés du support</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.55rem;">Clique sur chaque point de vue pour observer quelles cotes et quels détails deviennent visibles :</p>
+
+          <div class="view-tabs">
+            <button class="view-tab-btn active" id="vtab-face" onclick="selectPlanView('face')">👀 Vue de FACE</button>
+            <button class="view-tab-btn" id="vtab-profil" onclick="selectPlanView('profil')">📐 Vue de PROFIL</button>
+            <button class="view-tab-btn" id="vtab-dessus" onclick="selectPlanView('dessus')">⬇️ Vue de DESSUS</button>
+          </div>
+
+          <div class="svg-stage" style="background:#ffffff; margin-bottom:0.8rem;">
+            <svg id="svg-plan-views" viewBox="0 0 300 175" width="100%" height="170"></svg>
+          </div>
+
+          <h3>🔎 2. Lis les cotes et choisis le bon point de vue</h3>
+          <div class="cotation-q" id="cq-row-0">
+            <label>a) Sur quelle vue peut-on lire l'angle d'inclinaison (65°) et la largeur de fente (12 mm) ?</label>
+            <select id="cq-sel-0" onchange="checkStep3Cotation()">
+              <option value="">-- Choisir --</option>
+              <option value="face">Vue de Face</option>
+              <option value="profil">Vue de Profil (côté)</option>
+              <option value="dessus">Vue de Dessus</option>
+            </select>
+          </div>
+          <div class="cotation-q" id="cq-row-1">
+            <label>b) Sur quelle vue mesure-t-on la largeur de l'encoche câble USB (18 mm) ?</label>
+            <select id="cq-sel-1" onchange="checkStep3Cotation()">
+              <option value="">-- Choisir --</option>
+              <option value="face">Vue de Face</option>
+              <option value="profil">Vue de Profil (côté)</option>
+              <option value="dessus">Vue de Dessus</option>
+            </select>
+          </div>
+          <div class="cotation-q" id="cq-row-2">
+            <label>c) Pourquoi une seule vue 2D ne suffit-elle pas pour fabriquer ce support ?</label>
+            <select id="cq-sel-2" onchange="checkStep3Cotation()">
+              <option value="">-- Choisir --</option>
+              <option value="deco">Uniquement pour faire joli sur la feuille</option>
+              <option value="3d">Parce qu'un objet 3D a 3 dimensions et des détails cachés selon l'angle d'observation</option>
+              <option value="printer">Parce que l'imprimante 3D lit uniquement les feuilles papier</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <h3>📏 3. Banc de test : Cotation réelle vs Échelle</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.55rem;">Observe la cote <strong>80</strong> (profondeur de la base en mm) lorsque tu changes l'échelle du plan :</p>
+          <div class="btn-group" style="margin-bottom:0.75rem;">
+            <button class="btn btn-outline btn-sm" id="sc-btn-05" onclick="setPlanScale(0.5, '1:2')">Échelle 1:2 (Réduction)</button>
+            <button class="btn btn-primary btn-sm" id="sc-btn-1" onclick="setPlanScale(1, '1:1')">Échelle 1:1 (Réelle)</button>
+            <button class="btn btn-outline btn-sm" id="sc-btn-2" onclick="setPlanScale(2, '2:1')">Échelle 2:1 (Agrand.)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 280 175" width="100%" height="170">
+              <line x1="20" y1="150" x2="260" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="140" y="166" text-anchor="middle" font-size="9.5" fill="#64748b">Feuille de dessin (règle graduée en mm)</text>
+              <g id="scale-group">
+                <rect id="scale-rect" x="90" y="70" width="100" height="36" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+                <line id="dim-l1" x1="90" y1="45" x2="90" y2="68" stroke="#0f172a" stroke-width="1"/>
+                <line id="dim-l2" x1="190" y1="45" x2="190" y2="68" stroke="#0f172a" stroke-width="1"/>
+                <line id="dim-bar" x1="90" y1="51" x2="190" y2="51" stroke="#ef4444" stroke-width="1.8"/>
+                <text x="140" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#ef4444">80</text>
+              </g>
+              <text id="scale-info" x="140" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Échelle 1:1 → Trait dessiné = 80 mm (Cote = 80)</text>
+            </svg>
+          </div>
+          <div class="metric-pills">
+            <div class="metric-pill"><small>Cote inscrite</small><strong>80 (mm)</strong></div>
+            <div class="metric-pill"><small>Échelle active</small><strong id="m-scale">1:1</strong></div>
+            <div class="metric-pill"><small>Trait mesuré</small><strong id="m-drawn">80 mm</strong></div>
+          </div>
+
+          <h3>✅ Actions requises</h3>
+          <ul class="checklist" id="chk-list-2">
+            <li id="chk-2-0"><span class="chk-icon"></span> Explorer les 3 points de vue cotés (Face, Profil, Dessus)</li>
+            <li id="chk-2-1"><span class="chk-icon"></span> Répondre correctement aux 3 questions sur les vues et cotations</li>
+            <li id="chk-2-2"><span class="chk-icon"></span> Tester les 3 échelles (1:2, 1:1 et 2:1) sur la cote 80 mm</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Défi Cadenas 3 -->
+      <div class="lock-card" id="lock-card-2">
+        <div class="lock-header">
+          <div class="lock-title">🔒 Défi Cadenas 3 — Valider l'étape Plan &amp; Cotation</div>
+          <span class="lock-status" id="lock-status-2">Complète les actions ci-dessus</span>
+        </div>
+        <div class="lock-body disabled" id="lock-body-2">
+          <p style="font-size:0.92rem;font-weight:600;">Sur un plan technique à l'échelle <strong>1:2</strong>, la cote inscrite sur la base du support est <strong>80</strong>. Quelle est la <strong>longueur réelle</strong> de la pièce et combien mesure le <strong>trait sur le papier</strong> ?</p>
+          <div class="lock-options">
+            <button class="lock-opt" onclick="answerLock(2, 0, this)">A. Réel = 40 mm ; Trait sur papier = 80 mm</button>
+            <button class="lock-opt" onclick="answerLock(2, 1, this)">B. Réel = 80 mm ; Trait sur papier = 40 mm</button>
+            <button class="lock-opt" onclick="answerLock(2, 2, this)">C. Réel = 160 mm ; Trait sur papier = 80 mm</button>
+          </div>
+          <div class="feedback" id="lock-fb-2"></div>
+        </div>
+        <div class="lock-footer">
+          <button class="force-link" id="force-btn-2" onclick="confirmForceLock(2)">⚠️ Bloqué ? Forcer ce cadenas (tracé dans le Code Bilan)</button>
+          <button class="btn btn-primary" id="next-btn-2" onclick="goToStep(3)" disabled>Passer à l'Étape 4 : Modélisation 3D →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 4 : MODÉLISATION 3D ==================== -->
+  <section class="step-panel" id="panel-3">
+    <div class="card">
+      <h2 class="card-title">🧊 Étape 4 : Modélisation 3D (CAO Volumique)</h2>
+      <p class="card-desc">Un logiciel de <strong>CAO</strong> (Conception Assistée par Ordinateur : Tinkercad, Solidcraft, Onshape, SolidWorks) transforme une <strong>esquisse 2D cotée</strong> en volume 3D grâce à des fonctions géométriques, puis exporte le modèle en maillage <strong>.STL</strong>.</p>
+
+      <div class="lesson-box">
+        <strong>À retenir :</strong> Les opérations clés de la modélisation volumique :
+        <ul>
+          <li><strong>Esquisse 2D :</strong> dessin du contour fermé avec ses cotes exactes.</li>
+          <li><strong>Extrusion (Ajout de matière) :</strong> donne de l'épaisseur à l'esquisse 2D pour créer un volume 3D.</li>
+          <li><strong>Enlèvement de matière :</strong> creuse une forme (trou, rainure, encoche câble).</li>
+          <li><strong>Export .STL :</strong> convertit les surfaces 3D en un maillage de <strong>triangles</strong> lisible par le logiciel d'impression 3D.</li>
+        </ul>
+      </div>
+
+      <div class="workspace">
+        <div class="sim-box">
+          <h3>🖥️ Arbre de création CAO (dans l'ordre logique)</h3>
+
+          <div class="control-group" style="padding:0.65rem;background:#fff;border:1px solid var(--border);border-radius:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>1. Esquisse 2D (Profil coté 80 × 75 mm)</strong>
+              <button class="btn btn-primary btn-sm" id="cao-btn-sketch" onclick="caoCreateSketch()">Créer l'esquisse</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="padding:0.65rem;background:#fff;border:1px solid var(--border);border-radius:9px;">
+            <div class="control-label">
+              <span><strong>2. Extrusion (Ajout de matière)</strong> — Cible : 60 mm</span>
+              <span class="control-val" id="cao-ext-val">0 mm</span>
+            </div>
+            <input type="range" id="cao-ext" min="0" max="80" step="5" value="0" disabled oninput="caoUpdateExtrude()">
+          </div>
+
+          <div class="control-group" style="padding:0.65rem;background:#fff;border:1px solid var(--border);border-radius:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong>3. Enlèvement de matière &amp; Congés</strong>
+              <div style="display:flex;gap:0.4rem;">
+                <button class="btn btn-outline btn-sm" id="cao-btn-cut" onclick="caoApplyCut()" disabled>Creuser encoche USB</button>
+                <button class="btn btn-outline btn-sm" id="cao-btn-fillet" onclick="caoApplyFillet()" disabled>Appliquer congés</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group" style="padding:0.65rem;background:#fff;border:1px solid var(--border);border-radius:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>4. Export pour l'imprimante 3D</strong>
+              <button class="btn btn-success btn-sm" id="cao-btn-stl" onclick="caoExportSTL()" disabled>Exporter en .STL</button>
+            </div>
+          </div>
+
+          <h3 style="margin-top:0.85rem;">✅ Actions requises</h3>
+          <ul class="checklist" id="chk-list-3">
+            <li id="chk-3-0"><span class="chk-icon"></span> Tracer l'esquisse 2D cotée du profil</li>
+            <li id="chk-3-1"><span class="chk-icon"></span> Extruder le profil à exactement 60 mm</li>
+            <li id="chk-3-2"><span class="chk-icon"></span> Réaliser l'enlèvement de matière (encoche USB) et les congés</li>
+            <li id="chk-3-3"><span class="chk-icon"></span> Exporter le modèle en fichier .STL (maillage triangulaire)</li>
+          </ul>
+        </div>
+
+        <div class="sim-box">
+          <h3>🧊 Fenêtre 3D interactive (Cliquer-glisser pour tourner)</h3>
+          <div class="viewport-3d-wrap">
+            <div class="viewport-hud-top">
+              <span class="hud-badge" id="cao-caption">Plan vide — Crée d'abord l'esquisse 2D</span>
+              <span class="hud-badge" id="cao-hud-mode">Mode CAO</span>
+            </div>
+            <canvas id="canvas-cao-3d" width="520" height="310"></canvas>
+            <div class="viewport-hud-bottom">
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <button class="cam-btn active" onclick="setCaoCamera('iso', this)">🧊 Iso</button>
+                <button class="cam-btn" onclick="setCaoCamera('front', this)">Face</button>
+                <button class="cam-btn" onclick="setCaoCamera('side', this)">Profil</button>
+                <button class="cam-btn" onclick="setCaoCamera('top', this)">Dessus</button>
+              </div>
+              <button class="cam-btn" id="cao-autorot-btn" onclick="toggleCaoAutoRotate()">🔄 Auto-rotation</button>
+            </div>
+          </div>
+          <p style="font-size:0.77rem;color:var(--text-muted);margin-top:0.5rem;">
+            Astuce : fais glisser la souris (ou le doigt) sur la scène 3D pour inspecter le volume sous tous les angles, y compris l'encoche USB et le maillage <code>.STL</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Défi Cadenas 4 -->
+      <div class="lock-card" id="lock-card-3">
+        <div class="lock-header">
+          <div class="lock-title">🔒 Défi Cadenas 4 — Valider l'étape Modélisation 3D</div>
+          <span class="lock-status" id="lock-status-3">Complète les actions ci-dessus</span>
+        </div>
+        <div class="lock-body disabled" id="lock-body-3">
+          <p style="font-size:0.92rem;font-weight:600;">Sous quelle forme le fichier <strong>.STL</strong> enregistre-t-il la géométrie d'un objet 3D pour le transmettre au logiciel trancheur ?</p>
+          <div class="lock-options">
+            <button class="lock-opt" onclick="answerLock(3, 0, this)">A. Un maillage de triangles décrivant la surface extérieure du volume</button>
+            <button class="lock-opt" onclick="answerLock(3, 1, this)">B. Une photographie en pixels (format JPEG)</button>
+            <button class="lock-opt" onclick="answerLock(3, 2, this)">C. Une liste d'instructions de température et de déplacement de la buse</button>
+          </div>
+          <div class="feedback" id="lock-fb-3"></div>
+        </div>
+        <div class="lock-footer">
+          <button class="force-link" id="force-btn-3" onclick="confirmForceLock(3)">⚠️ Bloqué ? Forcer ce cadenas (tracé dans le Code Bilan)</button>
+          <button class="btn btn-primary" id="next-btn-3" onclick="goToStep(4)" disabled>Passer à l'Étape 5 : Impression 3D →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 5 : IMPRESSION 3D ==================== -->
+  <section class="step-panel" id="panel-4">
+    <div class="card">
+      <h2 class="card-title">🖨️ Étape 5 : Tranchage (Slicer) &amp; Impression 3D</h2>
+      <p class="card-desc">Une imprimante 3D ne lit pas directement un fichier <code>.STL</code>. Il faut passer par un logiciel <strong>trancheur (Slicer)</strong> qui découpe l'objet en couches horizontales et génère un fichier <strong>.gcode</strong> pilotant la buse et le plateau.</p>
+
+      <div class="lesson-box">
+        <strong>À retenir (Procédé FDM — Fabrication additive) :</strong>
+        <ul>
+          <li>Le filament <strong>PLA</strong> fond vers <strong>200 °C</strong> (plateau à ~60 °C) et se dépose <strong>couche par couche</strong> de bas en haut.</li>
+          <li><strong>Orientation :</strong> poser la pièce sur sa face la plus plate limite les porte-à-faux (&gt; 45°) et évite de gaspiller du plastique en <strong>supports</strong>.</li>
+          <li><strong>Remplissage (Infill) :</strong> 15–20 % suffisent pour une pièce courante (bon compromis solidité / temps / matière).</li>
+        </ul>
+      </div>
+
+      <div class="workspace">
+        <div class="sim-box">
+          <h3>⚙️ Paramètres du Trancheur (Slicer)</h3>
+
+          <div class="control-group">
+            <label class="control-label"><span>Orientation sur le plateau</span></label>
+            <select id="s5-orient" onchange="updateSlicerPreview()">
+              <option value="upright">Debout (porte-à-faux important, supports requis)</option>
+              <option value="side">Couché sur le côté (appui plat, 0 support !)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label"><span>Hauteur de couche (Qualité / Précision)</span></label>
+            <select id="s5-layer" onchange="updateSlicerPreview()">
+              <option value="0.28">0,28 mm — Rapide (couches visibles)</option>
+              <option value="0.20" selected>0,20 mm — Standard (équilibré)</option>
+              <option value="0.12">0,12 mm — Fin (très lisse, plus long)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Taux de remplissage (Infill) — Cible : 20 %</span>
+              <span class="control-val" id="s5-infill-val">0 %</span>
+            </div>
+            <input type="range" id="s5-infill" min="0" max="100" step="10" value="0" oninput="updateSlicerPreview()">
+          </div>
+
+          <div class="metric-pills">
+            <div class="metric-pill"><small>Temps estimé</small><strong id="s5-time">--</strong></div>
+            <div class="metric-pill"><small>Masse PLA</small><strong id="s5-grams">--</strong></div>
+            <div class="metric-pill"><small>Supports</small><strong id="s5-supp">--</strong></div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" id="s5-btn-slice" onclick="runSlicing()">🔪 1. Trancher (.STL → .gcode)</button>
+            <button class="btn btn-success" id="s5-btn-print" onclick="runPrintSim()" disabled>▶️ 2. Lancer l'impression</button>
+          </div>
+
+          <div class="gcode-console" id="gcode-console">
+            <div class="comment">; En attente du tranchage du fichier support_3A.stl...</div>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <h3>🖨️ Simulateur d'imprimante 3D FDM</h3>
+          <div class="svg-stage" style="background:#0f172a;">
+            <svg id="svg-printer" viewBox="0 0 280 200" width="100%" height="195">
+              <rect x="20" y="15" width="240" height="170" fill="none" stroke="#334155" stroke-width="3" rx="6"/>
+              <rect x="40" y="168" width="200" height="8" fill="#f97316" rx="2"/>
+              <text x="140" y="192" text-anchor="middle" font-size="9.5" fill="#94a3b8">Plateau chauffant : 60°C | Buse PLA : 200°C</text>
+              <defs>
+                <clipPath id="print-clip">
+                  <rect id="print-clip-rect" x="40" y="168" width="200" height="0"/>
+                </clipPath>
+                <pattern id="infill-pat" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M 0 10 L 10 0 M 0 0 L 10 10" stroke="#0284c7" stroke-width="1" opacity="0.65"/>
+                </pattern>
+              </defs>
+              <g id="printer-ghost" opacity="0.28"></g>
+              <g id="printer-solid" clip-path="url(#print-clip)"></g>
+              <g id="printer-gantry" transform="translate(0, 0)">
+                <line x1="23" y1="35" x2="257" y2="35" stroke="#94a3b8" stroke-width="3"/>
+                <g id="printer-head" transform="translate(140, 35)">
+                  <rect x="-12" y="-12" width="24" height="20" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <polygon points="-5,8 5,8 0,16" fill="#f59e0b"/>
+                </g>
+              </g>
+              <text id="printer-pct" x="248" y="30" text-anchor="end" font-size="11" font-weight="800" fill="#38bdf8">0 %</text>
+            </svg>
+          </div>
+          <h3 style="margin-top:0.85rem;">✅ Actions requises</h3>
+          <ul class="checklist" id="chk-list-4">
+            <li id="chk-4-0"><span class="chk-icon"></span> Orienter la pièce sur le côté (0 support) et régler le remplissage à 20 %</li>
+            <li id="chk-4-1"><span class="chk-icon"></span> Trancher le fichier .STL pour générer le .gcode</li>
+            <li id="chk-4-2"><span class="chk-icon"></span> Lancer la simulation d'impression 3D jusqu'à 100 %</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Défi Cadenas 5 -->
+      <div class="lock-card" id="lock-card-4">
+        <div class="lock-header">
+          <div class="lock-title">🔒 Défi Cadenas 5 — Valider l'étape Impression 3D</div>
+          <span class="lock-status" id="lock-status-4">Complète les actions ci-dessus</span>
+        </div>
+        <div class="lock-body disabled" id="lock-body-4">
+          <p style="font-size:0.92rem;font-weight:600;">Quel est le rôle principal du logiciel <strong>trancheur (Slicer)</strong> dans la chaîne numérique d'impression 3D ?</p>
+          <div class="lock-options">
+            <button class="lock-opt" onclick="answerLock(4, 0, this)">A. Rédiger le cahier des charges fonctionnel du client</button>
+            <button class="lock-opt" onclick="answerLock(4, 1, this)">B. Découper le modèle .STL en couches et générer le programme .gcode pour l'imprimante</button>
+            <button class="lock-opt" onclick="answerLock(4, 2, this)">C. Dessiner une esquisse à main levée sans ordinateur</button>
+          </div>
+          <div class="feedback" id="lock-fb-4"></div>
+        </div>
+        <div class="lock-footer">
+          <button class="force-link" id="force-btn-4" onclick="confirmForceLock(4)">⚠️ Bloqué ? Forcer ce cadenas (tracé dans le Code Bilan)</button>
+          <button class="btn btn-success" id="next-btn-4" onclick="goToStep(5)" disabled>Accéder à l'Étape 6 : Quiz Final &amp; Code Bilan →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÉTAPE 6 : QUIZ FINAL & CODE BILAN ==================== -->
+  <section class="step-panel" id="panel-5">
+    <div class="card">
+      <h2 class="card-title">🏆 Étape 6 : Quiz Final (8 questions) &amp; Code Bilan</h2>
+      <p class="card-desc">Réponds aux <strong>8 questions</strong> portant sur toute la chaîne : du cahier des charges jusqu'à l'impression 3D. À la fin, génère ton <strong>Code Bilan sécurisé</strong> à transmettre à ton professeur.</p>
+
+      <div id="quiz-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+          <span id="quiz-step-label">Question 1 / 8</span>
+          <span id="quiz-score-live">Score : 0 / 8</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-q-card" id="quiz-q-card">
+          <span class="quiz-tag" id="quiz-tag">Notion</span>
+          <div class="quiz-question" id="quiz-question">Chargement...</div>
+          <div class="quiz-choices" id="quiz-choices"></div>
+          <div class="feedback" id="quiz-fb"></div>
+          <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" style="display:none;">Question suivante →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Résultats & Code Bilan -->
+      <div id="bilan-section" style="display:none;">
+        <div class="metric-pills">
+          <div class="metric-pill"><small>Score Quiz Final</small><strong id="res-score">0 / 8</strong></div>
+          <div class="metric-pill"><small>Durée totale</small><strong id="res-duration">0 min</strong></div>
+          <div class="metric-pill"><small>Cadenas forcés</small><strong id="res-forced">Aucun (0)</strong></div>
+        </div>
+
+        <div class="bilan-box">
+          <h3 style="font-size:1.05rem;margin-bottom:0.35rem;">🔐 Génère ton Code Bilan (41 caractères)</h3>
+          <p style="font-size:0.86rem;color:#cbd5e1;">Ton identifiant élève de 4 caractères, saisi au démarrage, sera associé à ce Code Bilan :</p>
+
+          <div class="id-row">
+            <input type="text" id="student-id-input" class="id-input" maxlength="4" placeholder="EX: MOUR" oninput="sanitizeStudentId(this)">
+            <button class="btn btn-primary" onclick="generateBilanCode()">Générer le Code Bilan</button>
+          </div>
+          <div id="id-error" style="color:#fca5a5;font-size:0.82rem;margin-top:0.4rem;display:none;"></div>
+
+          <div id="bilan-output-wrap" style="display:none;margin-top:0.85rem;">
+            <div class="bilan-code-display" id="bilan-code-text"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
+              <button class="btn btn-success" id="copy-bilan-btn" onclick="copyBilanCode()">📋 Copier le Code Bilan</button>
+              <span style="font-size:0.78rem;color:#94a3b8;">Longueur vérifiée : <strong id="bilan-len" style="color:#38bdf8;">41</strong> caractères • Signature sécurisée</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <button class="btn btn-outline btn-sm" onclick="restartQuizOnly()">🔄 Refaire le quiz (nouvel ordre)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Mission 3A — Du cahier des charges à l'impression 3D • Technologie Cycle 4</span>
+    <button id="btn-legacy-prof" class="btn btn-outline btn-sm" onclick="openProfModal()">🔐 Mode Prof</button>
+  </div>
+</footer>
+
+<!-- Modal Forçage Cadenas -->
+<div class="modal-backdrop" id="force-modal">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3 style="font-size:1.05rem;">⚠️ Confirmation de forçage</h3>
+      <button class="modal-close" onclick="closeForceModal()">×</button>
+    </div>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.85rem;">
+      Tu es sur le point de <strong>forcer le cadenas de l'étape <span id="force-step-num"></span></strong> sans avoir validé toutes les manipulations ou le défi.
+    </p>
+    <div class="feedback warn show" style="margin-bottom:1rem;">
+      Attention : ce forçage sera <strong>enregistré dans ton Code Bilan</strong> et visible par ton professeur dans le décodeur de classe.
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+      <button class="btn btn-outline" onclick="closeForceModal()">Annuler</button>
+      <button class="btn btn-warning" onclick="executeForceLock()">Confirmer le forçage ⚠️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Mode Prof & Décodeur -->
+<div class="modal-backdrop" id="legacy-prof-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="font-size:1.1rem;">🎓 Espace Professeur — Mission 3A</h3>
+      <button class="modal-close" onclick="closeProfModal()">×</button>
+    </div>
+
+    <div id="prof-login-view">
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;">Saisissez le mot de passe enseignant pour accéder au pilotage de la mission et au décodeur de classe :</p>
+      <div style="display:flex;gap:0.6rem;max-width:420px;">
+        <input type="password" id="prof-pwd-input" placeholder="Mot de passe prof..." onkeydown="if(event.key==='Enter') loginProf()">
+        <button class="btn btn-primary" onclick="loginProf()">Valider</button>
+      </div>
+      <div class="feedback err" id="prof-pwd-err">Mot de passe incorrect.</div>
+    </div>
+
+    <div id="prof-auth-view" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-btn-decoder" onclick="switchProfTab('decoder')">📊 Décodeur de classe</button>
+        <button class="tab-btn" id="tab-btn-pilot" onclick="switchProfTab('pilot')">🎛️ Pilotage de la séance</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-decoder">
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.5rem;">Collez un ou plusieurs Codes Bilan (un par ligne, avec ou sans nom d'élève devant — ex. <code>DUPONT Léa : 3A-...</code>) :</p>
+        <textarea id="decoder-input" rows="5" placeholder="Collez ici les Codes Bilan des élèves (41 caractères)..."></textarea>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="decodeClassCodes()">🔍 Décoder les codes</button>
+          <button class="btn btn-success" id="btn-export-csv" onclick="exportDecoderCSV()" disabled>📥 Exporter en CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="loadSampleCodes()">🧪 Charger un jeu d'essai</button>
+          <button class="btn btn-outline btn-sm" onclick="clearDecoder()">Effacer</button>
+        </div>
+
+        <div id="decoder-results" style="display:none;margin-top:1.1rem;">
+          <div class="metric-pills" id="decoder-summary"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ligne / Élève</th>
+                  <th>ID</th>
+                  <th>Score</th>
+                  <th>Note /20</th>
+                  <th>Durée</th>
+                  <th>Horodatage</th>
+                  <th>Cadenas forcés</th>
+                  <th>Statut &amp; Alertes</th>
+                  <th>Q1 → Q8</th>
+                </tr>
+              </thead>
+              <tbody id="decoder-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:1.15rem;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:1rem;">
+            <h4 style="font-size:0.92rem;margin-bottom:0.65rem;">📈 Taux de réussite par notion (copies valides)</h4>
+            <div id="decoder-qstats"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-pilot">
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem;">Utilisez ces commandes pour démonstrer l'activité au vidéoprojecteur ou réinitialiser un poste élève.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="profUnlockAll()">🔓 Tout débloquer (toutes les étapes)</button>
+          <button class="btn btn-danger" onclick="profResetAll()">🗑️ Réinitialiser le parcours complet</button>
+          <button class="btn btn-outline" onclick="exitProfMode()">🚪 Quitter le Mode Prof</button>
+        </div>
+        <div class="feedback ok" id="pilot-fb" style="margin-top:0.85rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="../../shared/js/prof-mode.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="./app.js"></script>
+  <script src="../../shared/js/imported-legacy.js"></script>
+</body>
+</html>
+
+print(f"Fichier généré avec succès : {out_path} ({len(html_content)} octets)")

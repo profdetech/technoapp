@@ -1,0 +1,45 @@
+{
+  "id": "activite-3c-chaines-maqueen",
+  "missionId": "3C",
+  "profCode": "profdetech",
+  "titre": "Mission 3C — Chaînes d’information et d’énergie du Maqueen",
+  "sousTitre": "Observe le robot, complète ses chaînes fonctionnelles et diagnostique ses pannes.",
+  "niveau": "3ème",
+  "cycle": "Cycle 4",
+  "theme": "Robotique et chaînes fonctionnelles",
+  "duree": "55 min",
+  "badgeClasse": "Technologie • 3ème • Cycle 4",
+  "objectifs": [
+    "Identifier les composants du robot DFRobot Maqueen.",
+    "Comprendre la chaîne d’information : acquérir, traiter, communiquer.",
+    "Comprendre la chaîne d’énergie : alimenter, distribuer, convertir, transmettre.",
+    "Relier les deux chaînes et diagnostiquer une panne."
+  ],
+  "etapes": [
+    "1. Anatomie du Maqueen",
+    "2. Chaîne d’information",
+    "3. Chaîne d’énergie",
+    "4. Diagnostic",
+    "5. Quiz & bilan"
+  ],
+  "lockCount": 4,
+  "quizCount": 8,
+  "exampleId": "3C12",
+  "codeSelector": "#code-bilan-value",
+  "completedLocksFunction": "getImportedCompletedLocks",
+  "logging": {
+    "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
+    "skipProfMode": true
+  },
+  "legacy": {
+    "startGate": "#start-gate",
+    "startInput": "#student-id-input",
+    "startFunction": "launchMissionWithId",
+    "badge": "#badge-classe",
+    "trigger": "#btn-mpf",
+    "teacherPanels": ["#prof-panel"],
+    "teacherModals": ["#modal-prof-pwd"],
+    "unlockFunction": "profUnlockAll",
+    "quizFunction": "runImportedQuizDemo"
+  }
+}

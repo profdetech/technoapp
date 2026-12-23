@@ -85,6 +85,54 @@
       "niveauCourt": "5e",
       "theme": "Conception, ergonomie et éco-conception",
       "path": "./activites/activite-5f-techno-lanta/index.html"
+    },
+    {
+      "id": "activite-5g-binaire-reseaux",
+      "code": "5G",
+      "type": "🔐 Mission",
+      "icone": "🌐",
+      "titre": "Mission 5G — Binaire, Réseau local & connexion Internet",
+      "description": "Explore la communication binaire, les réseaux locaux, Ethernet, le Wi-Fi et les technologies d’accès à Internet.",
+      "niveau": "5ème",
+      "niveauCourt": "5e",
+      "theme": "Réseaux informatiques et Internet",
+      "path": "./activites/activite-5g-binaire-reseaux/index.html"
+    },
+    {
+      "id": "activite-3a-impression-3d",
+      "code": "3A",
+      "type": "🔐 Mission",
+      "icone": "🖨️",
+      "titre": "Mission 3A — Du cahier des charges à l’impression 3D",
+      "description": "Conçois un support de smartphone, du cahier des charges au tranchage et à l’impression 3D.",
+      "niveau": "3ème",
+      "niveauCourt": "3e",
+      "theme": "Conception et impression 3D",
+      "path": "./activites/activite-3a-impression-3d/index.html"
+    },
+    {
+      "id": "activite-3b-robot-hockeyeur",
+      "code": "3B",
+      "type": "🔐 Mission",
+      "icone": "🏒",
+      "titre": "Mission 3B — Piloter le robot hockeyeur",
+      "description": "Explore le joystick, la communication radio et la propulsion différentielle du robot Maqueen.",
+      "niveau": "3ème",
+      "niveauCourt": "3e",
+      "theme": "micro:bit, programmation et robotique",
+      "path": "./activites/activite-3b-robot-hockeyeur/index.html"
+    },
+    {
+      "id": "activite-3c-chaines-maqueen",
+      "code": "3C",
+      "type": "🔐 Mission",
+      "icone": "🤖",
+      "titre": "Mission 3C — Chaînes d’information et d’énergie du Maqueen",
+      "description": "Étudie les chaînes fonctionnelles du robot Maqueen et diagnostique ses pannes.",
+      "niveau": "3ème",
+      "niveauCourt": "3e",
+      "theme": "Robotique et chaînes fonctionnelles",
+      "path": "./activites/activite-3c-chaines-maqueen/index.html"
     }
   ]
 }

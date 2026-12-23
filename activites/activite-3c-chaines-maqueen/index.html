@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3C — Mission Robot Maqueen : Chaîne d'information &amp; Chaîne d'énergie</title>
+
+  <link rel="stylesheet" href="../../shared/css/theme.css">
+  <link rel="stylesheet" href="../../shared/css/mission.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="mission-page legacy-import">
+<div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+
+
+<div class="container">
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <div id="badge-classe" class="badge-classe" title="Technologie Cycle 4">
+        🤖 Technologie • 3ème • Cycle 4
+      </div>
+      <div id="hero-status" class="hero-status hidden">
+        <span class="id-pill" id="id-pill-text">ID : ----</span>
+        <span class="id-pill" id="mission-code-pill">Mission 3C</span>
+      </div>
+    </div>
+
+    <h1>Mission Robot Maqueen : Chaîne d’information &amp; Chaîne d’énergie</h1>
+    <p class="hero-sub">Comprendre comment le robot DFRobot Maqueen perçoit son environnement, décide avec la carte micro:bit et transforme l’énergie électrique en mouvement.</p>
+
+    <div id="progress-wrap" class="progress-wrap hidden">
+      <div class="progress-meta">
+        <span>Progression globale</span>
+        <span id="progress-label">0 % (0 / 5 missions)</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <nav id="stepper-bar" class="stepper-bar" aria-label="Étapes de la mission">
+        <button class="step-btn" data-step="1" onclick="goToStep(1)">
+          <span class="step-ico" id="ico-1">1</span>
+          <span>1. Anatomie</span>
+        </button>
+        <button class="step-btn" data-step="2" onclick="goToStep(2)">
+          <span class="step-ico" id="ico-2">🔒</span>
+          <span>2. Chaîne Info</span>
+        </button>
+        <button class="step-btn" data-step="3" onclick="goToStep(3)">
+          <span class="step-ico" id="ico-3">🔒</span>
+          <span>3. Chaîne Énergie</span>
+        </button>
+        <button class="step-btn" data-step="4" onclick="goToStep(4)">
+          <span class="step-ico" id="ico-4">🔒</span>
+          <span>4. Diagnostic DNB</span>
+        </button>
+        <button class="step-btn" data-step="5" onclick="goToStep(5)">
+          <span class="step-ico" id="ico-5">🔒</span>
+          <span>5. Quiz &amp; Bilan</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PANNEAU MODE PROF (MASQUÉ PAR DÉFAUT) -->
+  <section id="prof-panel" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:#ede9fe;color:#6d28d9;">Mode Enseignant</span>
+        <h2>Pilotage &amp; Décodeur de classe — Mission 3C</h2>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-purple btn-sm" onclick="profUnlockAll()">🔓 Tout débloquer (les 5 missions)</button>
+        <button class="btn btn-ghost btn-sm" onclick="profResetAll()">↺ Réinitialiser le parcours</button>
+        <button class="btn btn-orange btn-sm" onclick="testGoogleSheetsLogs()">📡 Tester les logs Sheets</button>
+        <button class="btn btn-danger btn-sm" onclick="exitProfMode()">✕ Quitter le Mode Prof</button>
+      </div>
+    </div>
+
+    <div class="feedback-msg warn" style="margin-top:0;margin-bottom:14px;">
+      <strong>Rappel logs Google Sheets :</strong> tant que le Mode Prof est actif, les envois automatiques vers Google Sheets sont filtrés (<code>LOG_SKIP_PROF_MODE = true</code>) afin de ne pas polluer les résultats de la classe. Pour enregistrer un vrai Code Bilan de test, quittez le Mode Prof avant de le générer ou utilisez le bouton <em>Tester les logs Sheets</em>.
+    </div>
+
+    <h3 style="margin:0 0 6px;">Décodeur de Codes Bilan (format universel 41 caractères)</h3>
+    <p style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);">
+      Collez un ou plusieurs codes (format <code>Nom : CODE</code> ou <code>CODE</code> seul, un par ligne).
+    </p>
+    <textarea id="prof-codes-input" placeholder="Exemples :&#10;Dupont Léo : 3C-LD3B-08-08-06-FF00-00-181022-K4M9-7W2X&#10;3C-MA3B-06-08-09-D700-02-181025-P9R3-4N8T"></textarea>
+
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm" onclick="decodeClassCodes()">🔍 Décoder les codes</button>
+      <button class="btn btn-ghost btn-sm" onclick="fillProfSampleCodes()">🧪 Tester avec 4 exemples</button>
+      <button class="btn btn-success btn-sm" id="btn-export-csv" onclick="exportProfCsv()" disabled>⬇ Exporter en CSV</button>
+    </div>
+
+    <div id="prof-decode-output" class="hidden" style="margin-top:16px;">
+      <div class="prof-table-wrap">
+        <table class="prof-table">
+          <thead>
+            <tr>
+              <th>Élève / Ligne</th>
+              <th>Mission</th>
+              <th>ID</th>
+              <th>Score</th>
+              <th>Niveau</th>
+              <th>Durée</th>
+              <th>Cadenas forcés</th>
+              <th>Questions ratées</th>
+              <th>Contrôle intégrité</th>
+            </tr>
+          </thead>
+          <tbody id="prof-table-body"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;">
+        <h4 style="margin:0 0 10px;">Taux de réussite de la classe par notion (codes valides)</h4>
+        <div id="prof-notions-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN D'IDENTIFICATION OBLIGATOIRE -->
+  <section id="start-gate" class="card start-gate" data-shared-form="false">
+    <span class="mission-tag">Identification élève obligatoire</span>
+    <h2 style="margin:6px 0 10px;">Prêt à décrypter le robot DFRobot Maqueen ?</h2>
+    <p style="color:var(--muted);margin:0 0 12px;">
+      Saisis ton <strong>identifiant élève à 4 caractères</strong> (lettres et chiffres, sans accent ni espace, ex.&nbsp;: <code>AB3C</code>). Il sera intégré à ton Code Bilan final.
+    </p>
+    <input id="student-id-input" class="id-input" type="text" maxlength="4" autocomplete="off" spellcheck="false" placeholder="EX3C" aria-label="Identifiant élève 4 caractères">
+    <div id="id-hint" class="id-hint">0 / 4 caractères saisis</div>
+    <button id="btn-start-mission" class="btn btn-primary" disabled onclick="launchMissionWithId()">
+      🚀 Commencer la mission
+    </button>
+  </section>
+
+  <!-- ==================== MISSION 1 : ANATOMIE DU ROBOT MAQUEEN ==================== -->
+  <section id="step-1" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag">Mission 1 / 5 • Découverte matérielle</span>
+        <h2>Explorer les composants du robot DFRobot Maqueen</h2>
+      </div>
+      <span class="pill pill-info" id="m1-status-pill">Cadenas 1 verrouillé</span>
+    </div>
+
+    <div id="m1-checklist" class="checklist-bar">
+      <span class="chk-item" id="m1-chk-top">⬜ Inspecter les 4 composants (vue de dessus) : <strong id="m1-top-count">0/4</strong></span>
+      <span class="chk-item" id="m1-chk-bot">⬜ Basculer dessous &amp; inspecter les 2 composants : <strong id="m1-bot-count">0/2</strong></span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box info">
+        <h3>🧠 Chaîne d'information</h3>
+        <p>Elle capte les grandeurs de l'environnement (<strong>Acquérir</strong>), exécute le programme dans la carte micro:bit (<strong>Traiter</strong>) et transmet ordres ou signaux lumineux/sonores (<strong>Communiquer</strong>).</p>
+      </div>
+      <div class="course-box energy">
+        <h3>⚡ Chaîne d'énergie</h3>
+        <p>Elle fournit l'électricité (<strong>Alimenter</strong>), la dirige selon les ordres (<strong>Distribuer</strong>), la transforme en rotation (<strong>Convertir</strong>) et entraîne le robot au sol (<strong>Transmettre</strong>).</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-title">
+        <span>🔬 Atelier interactif : Clique sur chaque zone numérotée du robot Maqueen</span>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm active" id="btn-view-top" onclick="setMaqueenView('top')">🔼 Vue de dessus</button>
+          <button class="btn btn-ghost btn-sm" id="btn-view-bottom" onclick="setMaqueenView('bottom')">🔽 Vue de dessous</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="svg-stage">
+          <!-- VUE DE DESSUS -->
+          <svg id="svg-maqueen-top" viewBox="0 0 420 310" role="img" aria-label="Robot Maqueen vue de dessus">
+            <rect x="0" y="0" width="420" height="310" rx="12" fill="#f8fafc"/>
+            <!-- Roues gauche et droite -->
+            <rect x="52" y="138" width="38" height="106" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <line x1="56" y1="158" x2="86" y2="158" stroke="#475569" stroke-width="3"/>
+            <line x1="56" y1="178" x2="86" y2="178" stroke="#475569" stroke-width="3"/>
+            <line x1="56" y1="198" x2="86" y2="198" stroke="#475569" stroke-width="3"/>
+            <line x1="56" y1="218" x2="86" y2="218" stroke="#475569" stroke-width="3"/>
+
+            <rect x="330" y="138" width="38" height="106" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <line x1="334" y1="158" x2="364" y2="158" stroke="#475569" stroke-width="3"/>
+            <line x1="334" y1="178" x2="364" y2="178" stroke="#475569" stroke-width="3"/>
+            <line x1="334" y1="198" x2="364" y2="198" stroke="#475569" stroke-width="3"/>
+            <line x1="334" y1="218" x2="364" y2="218" stroke="#475569" stroke-width="3"/>
+
+            <!-- Châssis PCB noir Maqueen -->
+            <path d="M120,62 L300,62 L322,115 L322,255 L292,276 L128,276 L98,255 L98,115 Z" fill="#111827" stroke="#334155" stroke-width="3"/>
+            <text x="210" y="266" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">DFRobot micro:Maqueen</text>
+
+            <!-- 1. Capteur ultrasons HC-SR04 (avant) -->
+            <g class="hotspot" id="hs-sr04" onclick="inspectPart('sr04')">
+              <rect x="148" y="24" width="124" height="44" rx="8" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+              <circle cx="176" cy="46" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <circle cx="176" cy="46" r="7" fill="#334155"/>
+              <circle cx="244" cy="46" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <circle cx="244" cy="46" r="7" fill="#334155"/>
+              <circle class="hs-ring" cx="210" cy="46" r="13" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+              <text x="210" y="50" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">1</text>
+            </g>
+
+            <!-- 2. LEDs rouges avant + Buzzer -->
+            <g class="hotspot" id="hs-leds" onclick="inspectPart('leds')">
+              <circle cx="136" cy="86" r="22" fill="transparent"/>
+              <circle cx="284" cy="86" r="18" fill="transparent"/>
+              <circle cx="282" cy="128" r="18" fill="transparent"/>
+              <circle cx="136" cy="86" r="9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+              <circle cx="284" cy="86" r="9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+              <circle cx="282" cy="128" r="12" fill="#374151" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="282" cy="128" r="4" fill="#9ca3af"/>
+              <circle class="hs-ring" cx="136" cy="86" r="12" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+              <text x="136" y="90" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2</text>
+            </g>
+
+            <!-- 3. Carte micro:bit centrale -->
+            <g class="hotspot" id="hs-microbit" onclick="inspectPart('microbit')">
+              <rect x="148" y="96" width="124" height="78" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="3"/>
+              <!-- Matrice 5x5 -->
+              <g fill="#f87171">
+                <circle cx="192" cy="120" r="2.5"/><circle cx="201" cy="120" r="2.5"/><circle cx="210" cy="120" r="2.5"/><circle cx="219" cy="120" r="2.5"/><circle cx="228" cy="120" r="2.5"/>
+                <circle cx="192" cy="129" r="2.5"/><circle cx="210" cy="129" r="2.5"/><circle cx="228" cy="129" r="2.5"/>
+                <circle cx="192" cy="138" r="2.5"/><circle cx="201" cy="138" r="2.5"/><circle cx="210" cy="138" r="2.5"/><circle cx="219" cy="138" r="2.5"/><circle cx="228" cy="138" r="2.5"/>
+              </g>
+              <rect x="160" y="126" width="14" height="14" rx="3" fill="#475569"/>
+              <rect x="246" y="126" width="14" height="14" rx="3" fill="#475569"/>
+              <text x="210" y="164" text-anchor="middle" fill="#facc15" font-size="10" font-weight="700">Carte micro:bit</text>
+              <circle class="hs-ring" cx="210" cy="108" r="11" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+              <text x="210" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">3</text>
+            </g>
+
+            <!-- 4. Coupleur 3 piles AAA + interrupteur + moteurs/roues -->
+            <g class="hotspot" id="hs-power" onclick="inspectPart('power')">
+              <rect x="148" y="184" width="124" height="60" rx="8" fill="#1f2937" stroke="#fb923c" stroke-width="2.5"/>
+              <rect x="158" y="192" width="104" height="12" rx="3" fill="#f97316"/>
+              <rect x="158" y="208" width="104" height="12" rx="3" fill="#ea580c"/>
+              <rect x="158" y="224" width="104" height="12" rx="3" fill="#f97316"/>
+              <text x="210" y="201" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">AAA 1,5 V</text>
+              <text x="210" y="217" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">AAA 1,5 V</text>
+              <text x="210" y="233" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">AAA 1,5 V</text>
+              <circle class="hs-ring" cx="210" cy="214" r="12" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="210" y="218" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
+            </g>
+
+            <!-- Étiquette moteurs latéraux -->
+            <rect x="92" y="176" width="46" height="32" rx="5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+            <text x="115" y="196" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">M1</text>
+            <rect x="282" y="176" width="46" height="32" rx="5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+            <text x="305" y="196" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">M2</text>
+          </svg>
+
+          <!-- VUE DE DESSOUS -->
+          <svg id="svg-maqueen-bottom" class="hidden" viewBox="0 0 420 310" role="img" aria-label="Robot Maqueen vue de dessous">
+            <rect x="0" y="0" width="420" height="310" rx="12" fill="#f8fafc"/>
+            <!-- Roues -->
+            <rect x="52" y="138" width="38" height="106" rx="10" fill="#1e293b"/>
+            <rect x="330" y="138" width="38" height="106" rx="10" fill="#1e293b"/>
+            <!-- Châssis inversé -->
+            <path d="M120,56 L300,56 L322,110 L322,255 L292,276 L128,276 L98,255 L98,110 Z" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+            <text x="210" y="266" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Face inférieure du châssis</text>
+
+            <!-- Bille folle avant -->
+            <circle cx="210" cy="84" r="14" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <text x="210" y="110" text-anchor="middle" fill="#94a3b8" font-size="9">Roue folle avant</text>
+
+            <!-- 5. 2 Capteurs suiveurs de ligne IR -->
+            <g class="hotspot" id="hs-line" onclick="inspectPart('line')">
+              <rect x="150" y="118" width="120" height="44" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="180" cy="140" r="9" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+              <circle cx="240" cy="140" r="9" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+              <text x="180" y="158" text-anchor="middle" fill="#bae6fd" font-size="8" font-weight="700">Line-L</text>
+              <text x="240" y="158" text-anchor="middle" fill="#bae6fd" font-size="8" font-weight="700">Line-R</text>
+              <circle class="hs-ring" cx="210" cy="140" r="12" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+              <text x="210" y="144" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5</text>
+            </g>
+
+            <!-- 6. 4 LEDs RGB NeoPixel + Motoréducteurs métalliques -->
+            <g class="hotspot" id="hs-motors-rgb" onclick="inspectPart('motors_rgb')">
+              <rect x="108" y="176" width="204" height="72" rx="10" fill="#111827" stroke="#fb923c" stroke-width="2.5"/>
+              <!-- 4 LEDs RGB -->
+              <circle cx="140" cy="194" r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="280" cy="194" r="7" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="140" cy="232" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="280" cy="232" r="7" fill="#eab308" stroke="#fff" stroke-width="1.5"/>
+              <!-- Motoréducteurs -->
+              <rect x="158" y="196" width="104" height="32" rx="6" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+              <text x="210" y="216" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">2 Motoréducteurs N20</text>
+              <circle class="hs-ring" cx="210" cy="184" r="12" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <text x="210" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">6</text>
+            </g>
+          </svg>
+          <div id="m1-chips-top" class="part-chips">
+            <button type="button" class="part-chip" id="chip-sr04" onclick="inspectPart('sr04')">1. Ultrason</button>
+            <button type="button" class="part-chip" id="chip-leds" onclick="inspectPart('leds')">2. LEDs &amp; Buzzer</button>
+            <button type="button" class="part-chip" id="chip-microbit" onclick="inspectPart('microbit')">3. micro:bit</button>
+            <button type="button" class="part-chip" id="chip-power" onclick="inspectPart('power')">4. Piles &amp; Switch</button>
+          </div>
+          <div id="m1-chips-bottom" class="part-chips hidden">
+            <button type="button" class="part-chip" id="chip-line" onclick="inspectPart('line')">5. Suiveurs de ligne</button>
+            <button type="button" class="part-chip" id="chip-motors_rgb" onclick="inspectPart('motors_rgb')">6. Moteurs &amp; RGB</button>
+          </div>
+        </div>
+
+        <div class="info-card" id="m1-part-info">
+          <span class="pill pill-info">Guide d'exploration</span>
+          <h3 style="margin:10px 0 8px;">Clique sur les numéros 1 à 4</h3>
+          <p style="color:var(--muted);font-size:0.92rem;">
+            Explore d'abord les <strong>4 zones de la vue de dessus</strong>, puis clique sur le bouton <strong>Vue de dessous</strong> pour examiner les zones <strong>5 et 6</strong>.
+          </p>
+          <p style="font-size:0.86rem;color:#475569;margin-top:14px;">
+            💡 Une pastille verte apparaît autour des numéros déjà consultés. Une fois les 6 zones inspectées, le <strong>Défi Cadenas 1</strong> se débloque !
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÉFI CADENAS 1 -->
+    <div id="lock-box-1" class="lock-box">
+      <div class="lock-head">
+        <h3>🔐 Défi Cadenas 1 : Classer les composants du Maqueen</h3>
+        <button class="force-link" id="btn-force-1" onclick="forceLock(1)">🆘 Je suis bloqué : forcer le Cadenas 1</button>
+      </div>
+      <p id="lock-hint-1" style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+        Termine d'abord l'inspection des 6 zones du robot (dessus + dessous) pour activer le cadenas.
+      </p>
+
+      <div id="lock-form-1" class="hidden">
+        <p style="margin:0 0 8px;font-size:0.92rem;font-weight:600;">Associe chaque composant du robot Maqueen à sa chaîne fonctionnelle :</p>
+        <div class="lock-fields">
+          <div class="lock-field">
+            <label for="l1-q1">1. Capteur à ultrasons (HC-SR04)</label>
+            <select id="l1-q1">
+              <option value="">-- Choisir --</option>
+              <option value="info">Chaîne d'information</option>
+              <option value="energie">Chaîne d'énergie</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l1-q2">2. Coupleur 3 piles AAA (4,5 V)</label>
+            <select id="l1-q2">
+              <option value="">-- Choisir --</option>
+              <option value="info">Chaîne d'information</option>
+              <option value="energie">Chaîne d'énergie</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l1-q3">3. Carte programmable micro:bit</label>
+            <select id="l1-q3">
+              <option value="">-- Choisir --</option>
+              <option value="info">Chaîne d'information</option>
+              <option value="energie">Chaîne d'énergie</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l1-q4">4. Motoréducteurs + roues motrices</label>
+            <select id="l1-q4">
+              <option value="">-- Choisir --</option>
+              <option value="info">Chaîne d'information</option>
+              <option value="energie">Chaîne d'énergie</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkLock1()">🔓 Valider le Cadenas 1</button>
+      </div>
+      <div id="lock-fb-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 2 : CHAÎNE D'INFORMATION ==================== -->
+  <section id="step-2" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:#eff6ff;color:#1d4ed8;">Mission 2 / 5 • Chaîne d'information</span>
+        <h2>Acquérir → Traiter → Communiquer</h2>
+      </div>
+      <span class="pill pill-info" id="m2-status-pill">Cadenas 2 verrouillé</span>
+    </div>
+
+    <div id="m2-checklist" class="checklist-bar">
+      <span class="chk-item" id="m2-chk-obs">⬜ Déclencher une alerte obstacle (&lt; 15 cm)</span>
+      <span class="chk-item" id="m2-chk-line">⬜ Tester au moins 2 positions de suivi de ligne (<strong id="m2-line-cnt">0/2</strong>)</span>
+      <span class="chk-item" id="m2-chk-ir">⬜ Envoyer un ordre avec la télécommande IR</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box info">
+        <h3>1. ACQUÉRIR</h3>
+        <p>Les <strong>capteurs</strong> transforment une grandeur physique (distance, lumière réfléchie, infrarouge) en signal électrique compréhensible par la carte : <em>ultrason SR04, 2 suiveurs de ligne IR, récepteur IR</em>.</p>
+      </div>
+      <div class="course-box purple">
+        <h3>2. TRAITER</h3>
+        <p>La <strong>carte micro:bit</strong> exécute le programme (conditions SI... ALORS...), analyse les mesures reçues et décide de la réaction du robot.</p>
+      </div>
+      <div class="course-box green">
+        <h3>3. COMMUNIQUER</h3>
+        <p>Elle transmet des <strong>ordres</strong> vers la chaîne d'énergie (via pistes/bus I2C) et des <strong>messages</strong> à l'utilisateur (<em>LEDs rouges, 4 LEDs RGB, buzzer, matrice 5×5, radio</em>).</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-title">
+        <span>📡 Simulateur : Chaîne d'information du Maqueen en temps réel</span>
+      </div>
+
+      <div class="sim-grid">
+        <!-- SVG Chaîne d'info -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 540 265" role="img" aria-label="Schéma chaîne d'information Maqueen">
+            <rect width="540" height="265" rx="12" fill="#f8fafc"/>
+            <text x="270" y="24" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">CHAÎNE D'INFORMATION DU ROBOT MAQUEEN</text>
+
+            <!-- Entrée grandeurs physiques -->
+            <text x="16" y="88" fill="#475569" font-size="10" font-weight="700">Grandeurs</text>
+            <text x="16" y="101" fill="#475569" font-size="10" font-weight="700">physiques</text>
+            <line x1="20" y1="112" x2="72" y2="112" stroke="#2563eb" stroke-width="3" class="flow-active"/>
+            <polygon points="72,107 82,112 72,117" fill="#2563eb"/>
+
+            <!-- BLOC ACQUÉRIR -->
+            <rect id="svg-b-acq" x="84" y="54" width="124" height="118" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="146" y="75" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">ACQUÉRIR</text>
+            <text x="146" y="96" text-anchor="middle" fill="#334155" font-size="10" id="svg-acq-dist">Ultrason : 35 cm</text>
+            <text x="146" y="116" text-anchor="middle" fill="#334155" font-size="10" id="svg-acq-line">Ligne : [0 , 0]</text>
+            <text x="146" y="136" text-anchor="middle" fill="#334155" font-size="10" id="svg-acq-ir">IR : Marche</text>
+            <text x="146" y="158" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">Capteurs</text>
+
+            <!-- Flèche 1->2 -->
+            <line x1="208" y1="112" x2="236" y2="112" stroke="#7c3aed" stroke-width="3" class="flow-active"/>
+            <polygon points="236,107 246,112 236,117" fill="#7c3aed"/>
+
+            <!-- BLOC TRAITER -->
+            <rect id="svg-b-tra" x="248" y="54" width="124" height="118" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="310" y="75" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="800">TRAITER</text>
+            <text x="310" y="98" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Carte micro:bit</text>
+            <rect x="260" y="108" width="100" height="36" rx="6" fill="#1e293b"/>
+            <text x="310" y="124" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="700" id="svg-tra-l1">VOIE LIBRE</text>
+            <text x="310" y="138" text-anchor="middle" fill="#facc15" font-size="9" id="svg-tra-l2">Avancer droit</text>
+            <text x="310" y="160" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">Programme</text>
+
+            <!-- Flèche 2->3 -->
+            <line x1="372" y1="112" x2="398" y2="112" stroke="#16a34a" stroke-width="3" class="flow-active"/>
+            <polygon points="398,107 408,112 398,117" fill="#16a34a"/>
+
+            <!-- BLOC COMMUNIQUER -->
+            <rect id="svg-b-com" x="410" y="54" width="118" height="118" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="469" y="75" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">COMMUNIQUER</text>
+            <circle id="svg-led-l" cx="448" cy="100" r="8" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+            <circle id="svg-led-r" cx="490" cy="100" r="8" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="469" y="124" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700" id="svg-com-ihm">LEDs : Vertes</text>
+            <text x="469" y="140" text-anchor="middle" fill="#334155" font-size="9.5" id="svg-com-buz">Buzzer : Muet</text>
+            <text x="469" y="159" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">LEDs / Buzzer / Bus</text>
+
+            <!-- Flèche ORDRES vers la chaîne d'énergie -->
+            <line x1="469" y1="172" x2="469" y2="210" stroke="#ea580c" stroke-width="3.5" class="flow-active"/>
+            <polygon points="463,210 469,220 475,210" fill="#ea580c"/>
+            <rect x="330" y="222" width="198" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <text x="429" y="241" text-anchor="middle" fill="#c2410c" font-size="10.5" font-weight="800" id="svg-ordre-out">ORDRE : M1=150 | M2=150</text>
+            <text x="304" y="241" text-anchor="end" fill="#c2410c" font-size="10" font-weight="700">Vers Chaîne d'énergie (Distribuer) →</text>
+          </svg>
+        </div>
+
+        <!-- Contrôles Capteurs -->
+        <div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>📏 Capteur ultrasons (HC-SR04)</span>
+              <strong id="m2-dist-val">35 cm</strong>
+            </div>
+            <input type="range" id="m2-dist-slider" min="5" max="60" value="35" oninput="updateM2Sim()">
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Seuil d'arrêt d'urgence : &lt; 15 cm</div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🛣️ Capteurs suiveurs de ligne (Line-L / Line-R)</span></div>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm active" id="m2-ln-center" onclick="setM2Line('center')">⬛ Centré [0,0]</button>
+              <button class="btn btn-ghost btn-sm" id="m2-ln-left" onclick="setM2Line('left')">↖ Virage G [0,1]</button>
+              <button class="btn btn-ghost btn-sm" id="m2-ln-right" onclick="setM2Line('right')">↗ Virage D [1,0]</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🎮 Récepteur infrarouge (Télécommande IR)</span></div>
+            <div class="btn-row">
+              <button class="btn btn-success btn-sm" onclick="setM2IR('GO')">▶ Ordre IR : GO</button>
+              <button class="btn btn-danger btn-sm" onclick="setM2IR('STOP')">⏹ Ordre IR : STOP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÉFI CADENAS 2 -->
+    <div id="lock-box-2" class="lock-box">
+      <div class="lock-head">
+        <h3>🔐 Défi Cadenas 2 : Compléter la chaîne d'information du Maqueen</h3>
+        <button class="force-link" id="btn-force-2" onclick="forceLock(2)">🆘 Je suis bloqué : forcer le Cadenas 2</button>
+      </div>
+      <p id="lock-hint-2" style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+        Effectue les 3 manipulations de la checklist dans le simulateur ci-dessus pour ouvrir le cadenas.
+      </p>
+
+      <div id="lock-form-2" class="hidden">
+        <div class="lock-fields">
+          <div class="lock-field">
+            <label for="l2-acq">Bloc ACQUÉRIR :</label>
+            <select id="l2-acq">
+              <option value="">-- Choisir les composants --</option>
+              <option value="capteurs">Ultrason SR04, suiveurs de ligne IR, récepteur IR</option>
+              <option value="microbit">Carte programmable micro:bit</option>
+              <option value="ihm">LEDs rouges/RGB, buzzer et pistes d'ordres</option>
+              <option value="moteurs">Moteurs électriques M1 et M2</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l2-tra">Bloc TRAITER :</label>
+            <select id="l2-tra">
+              <option value="">-- Choisir le composant --</option>
+              <option value="capteurs">Ultrason SR04, suiveurs de ligne IR, récepteur IR</option>
+              <option value="microbit">Carte programmable micro:bit</option>
+              <option value="ihm">LEDs rouges/RGB, buzzer et pistes d'ordres</option>
+              <option value="piles">3 piles AAA (4,5 V)</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l2-com">Bloc COMMUNIQUER :</label>
+            <select id="l2-com">
+              <option value="">-- Choisir les composants --</option>
+              <option value="capteurs">Ultrason SR04, suiveurs de ligne IR, récepteur IR</option>
+              <option value="microbit">Carte programmable micro:bit</option>
+              <option value="ihm">LEDs rouges/RGB, buzzer et pistes d'ordres</option>
+              <option value="roues">Engrenages et roues motrices</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkLock2()">🔓 Valider le Cadenas 2</button>
+      </div>
+      <div id="lock-fb-2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 3 : CHAÎNE D'ÉNERGIE ==================== -->
+  <section id="step-3" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:#fff7ed;color:#c2410c;">Mission 3 / 5 • Chaîne d'énergie</span>
+        <h2>Alimenter → Distribuer → Convertir → Transmettre</h2>
+      </div>
+      <span class="pill pill-energy" id="m3-status-pill">Cadenas 3 verrouillé</span>
+    </div>
+
+    <div id="m3-checklist" class="checklist-bar">
+      <span class="chk-item" id="m3-chk-cut">⬜ Observer une coupure d'énergie (piles 0 V ou OFF)</span>
+      <span class="chk-item" id="m3-chk-fwd">⬜ Faire avancer les roues (piles 4,5 V + ON + Avant)</span>
+      <span class="chk-item" id="m3-chk-rev">⬜ Inverser le sens via le pont en H (Marche arrière)</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box energy">
+        <h3>1. ALIMENTER</h3>
+        <p>Les <strong>3 piles AAA (4,5 V)</strong> fournissent l'<strong>énergie électrique</strong> au robot (à partir d'énergie chimique stockée).</p>
+      </div>
+      <div class="course-box info">
+        <h3>2. DISTRIBUER</h3>
+        <p>L'<strong>interrupteur ON/OFF</strong> et le <strong>pilote moteur (pont en H)</strong> distribuent l'électricité aux moteurs selon les ordres (sens + vitesse PWM).</p>
+      </div>
+      <div class="course-box purple">
+        <h3>3. CONVERTIR</h3>
+        <p>Les <strong>2 moteurs électriques (M1, M2)</strong> convertissent l'<strong>énergie électrique</strong> en <strong>énergie mécanique de rotation</strong> (+ pertes thermiques).</p>
+      </div>
+      <div class="course-box green">
+        <h3>4. TRANSMETTRE</h3>
+        <p>Les <strong>réducteurs à engrenages (1:150)</strong>, <strong>axes</strong> et <strong>roues motrices</strong> adaptent la vitesse/couple et déplacent le robot au sol.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-title">
+        <span>⚙️ Banc d'essai de la chaîne d'énergie du Maqueen</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="svg-stage">
+          <svg viewBox="0 0 560 270" role="img" aria-label="Schéma chaîne d'énergie Maqueen">
+            <rect width="560" height="270" rx="12" fill="#f8fafc"/>
+            <text x="280" y="22" text-anchor="middle" fill="#c2410c" font-size="13" font-weight="800">CHAÎNE D'ÉNERGIE DU ROBOT MAQUEEN</text>
+
+            <!-- Ordre venant d'en haut -->
+            <text x="206" y="42" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" id="svg-e-ordre">ORDRE : Arrêt (PWM 0%)</text>
+            <line x1="206" y1="48" x2="206" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+            <polygon points="201,70 206,78 211,70" fill="#2563eb"/>
+
+            <!-- 1. ALIMENTER -->
+            <rect x="14" y="80" width="114" height="104" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+            <text x="71" y="100" text-anchor="middle" fill="#c2410c" font-size="11.5" font-weight="800">ALIMENTER</text>
+            <text x="71" y="122" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">3 piles AAA</text>
+            <text x="71" y="142" text-anchor="middle" fill="#ea580c" font-size="13" font-weight="800" id="svg-e-volt">4,5 V</text>
+            <text x="71" y="168" text-anchor="middle" fill="#64748b" font-size="8.5">Énergie électrique</text>
+
+            <!-- Flèche 1->2 -->
+            <line id="e-arrow-1" x1="128" y1="132" x2="146" y2="132" stroke="#ea580c" stroke-width="3.5"/>
+            <polygon id="e-head-1" points="145,127 154,132 145,137" fill="#ea580c"/>
+
+            <!-- 2. DISTRIBUER -->
+            <rect x="155" y="80" width="116" height="104" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="213" y="100" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">DISTRIBUER</text>
+            <text x="213" y="120" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Inter. + Pont en H</text>
+            <text x="213" y="141" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="800" id="svg-e-sw">Switch : OFF</text>
+            <text x="213" y="168" text-anchor="middle" fill="#64748b" font-size="8.5" id="svg-e-pwm">Élec. modulée : 0%</text>
+
+            <!-- Flèche 2->3 -->
+            <line id="e-arrow-2" x1="271" y1="132" x2="289" y2="132" stroke="#cbd5e1" stroke-width="3.5"/>
+            <polygon id="e-head-2" points="288,127 297,132 288,137" fill="#cbd5e1"/>
+
+            <!-- 3. CONVERTIR -->
+            <rect x="298" y="80" width="116" height="104" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="356" y="100" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-weight="800">CONVERTIR</text>
+            <text x="356" y="120" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">2 Moteurs M1/M2</text>
+            <text x="356" y="142" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="800" id="svg-e-mot">0 tr/min</text>
+            <text x="356" y="168" text-anchor="middle" fill="#64748b" font-size="8.5">Élec. → Méca.</text>
+
+            <!-- Pertes thermiques -->
+            <line id="e-loss-line" x1="356" y1="184" x2="356" y2="218" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="356" y="233" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700" id="svg-e-loss">Pertes thermiques (chaleur) : nulles</text>
+
+            <!-- Flèche 3->4 -->
+            <line id="e-arrow-3" x1="414" y1="132" x2="432" y2="132" stroke="#cbd5e1" stroke-width="3.5"/>
+            <polygon id="e-head-3" points="431,127 440,132 431,137" fill="#cbd5e1"/>
+
+            <!-- 4. TRANSMETTRE -->
+            <rect x="441" y="80" width="108" height="104" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="495" y="100" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">TRANSMETTRE</text>
+            <!-- Roue animée -->
+            <g id="svg-wheel-group" style="transform-origin: 495px 136px;">
+              <circle cx="495" cy="136" r="22" fill="#1e293b" stroke="#22c55e" stroke-width="3"/>
+              <line x1="495" y1="116" x2="495" y2="156" stroke="#facc15" stroke-width="3"/>
+              <line x1="475" y1="136" x2="515" y2="136" stroke="#facc15" stroke-width="3"/>
+              <circle cx="495" cy="136" r="6" fill="#fff"/>
+            </g>
+            <text x="495" y="174" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="700" id="svg-e-wheel">Roues : Arrêt</text>
+
+            <!-- Action utile -->
+            <rect x="20" y="242" width="520" height="22" rx="6" fill="#e2e8f0"/>
+            <text x="280" y="257" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800" id="svg-e-action">Action sur la matière d'œuvre : Robot immobile</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🔋 État des 3 piles AAA (Alimenter)</span></div>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm active" id="m3-bat-ok" onclick="setM3Bat(4.5)">🔋 Piles pleines (4,5 V)</button>
+              <button class="btn btn-ghost btn-sm" id="m3-bat-empty" onclick="setM3Bat(0)">🪫 Piles déchargées (0 V)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🔘 Interrupteur général (Distribuer)</span></div>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm active" id="m3-sw-off" onclick="setM3Switch(false)">⭕ OFF (Ouvert)</button>
+              <button class="btn btn-ghost btn-sm" id="m3-sw-on" onclick="setM3Switch(true)">🟢 ON (Fermé)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🎛️ Ordre envoyé au Pont en H (Vitesse &amp; Sens)</span></div>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm active" id="m3-cmd-stop" onclick="setM3Cmd('stop')">⏹ Arrêt</button>
+              <button class="btn btn-ghost btn-sm" id="m3-cmd-mid" onclick="setM3Cmd('mid')">▶ Avant 50 %</button>
+              <button class="btn btn-ghost btn-sm" id="m3-cmd-full" onclick="setM3Cmd('full')">⏩ Avant 100 %</button>
+              <button class="btn btn-ghost btn-sm" id="m3-cmd-rev" onclick="setM3Cmd('rev')">◀ Arrière</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÉFI CADENAS 3 -->
+    <div id="lock-box-3" class="lock-box">
+      <div class="lock-head">
+        <h3>🔐 Défi Cadenas 3 : Compléter la chaîne d'énergie du Maqueen</h3>
+        <button class="force-link" id="btn-force-3" onclick="forceLock(3)">🆘 Je suis bloqué : forcer le Cadenas 3</button>
+      </div>
+      <p id="lock-hint-3" style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+        Valide les 3 essais du banc de puissance ci-dessus pour débloquer le cadenas.
+      </p>
+
+      <div id="lock-form-3" class="hidden">
+        <div class="lock-fields">
+          <div class="lock-field">
+            <label for="l3-ali">1. ALIMENTER :</label>
+            <select id="l3-ali">
+              <option value="">-- Choisir --</option>
+              <option value="piles">3 piles AAA (4,5 V)</option>
+              <option value="pont">Interrupteur + Pont en H</option>
+              <option value="moteurs">2 moteurs électriques M1/M2</option>
+              <option value="roues">Réducteurs à engrenages + roues</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l3-dis">2. DISTRIBUER :</label>
+            <select id="l3-dis">
+              <option value="">-- Choisir --</option>
+              <option value="piles">3 piles AAA (4,5 V)</option>
+              <option value="pont">Interrupteur + Pont en H</option>
+              <option value="moteurs">2 moteurs électriques M1/M2</option>
+              <option value="roues">Réducteurs à engrenages + roues</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l3-con">3. CONVERTIR :</label>
+            <select id="l3-con">
+              <option value="">-- Choisir --</option>
+              <option value="piles">3 piles AAA (4,5 V)</option>
+              <option value="pont">Interrupteur + Pont en H</option>
+              <option value="moteurs">2 moteurs électriques M1/M2</option>
+              <option value="roues">Réducteurs à engrenages + roues</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l3-tra">4. TRANSMETTRE :</label>
+            <select id="l3-tra">
+              <option value="">-- Choisir --</option>
+              <option value="piles">3 piles AAA (4,5 V)</option>
+              <option value="pont">Interrupteur + Pont en H</option>
+              <option value="moteurs">2 moteurs électriques M1/M2</option>
+              <option value="roues">Réducteurs à engrenages + roues</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l3-conv-type">5. Conversion d'énergie des moteurs :</label>
+            <select id="l3-conv-type">
+              <option value="">-- Choisir --</option>
+              <option value="em">Énergie électrique → Énergie mécanique</option>
+              <option value="me">Énergie mécanique → Énergie électrique</option>
+              <option value="et">Énergie électrique → Énergie lumineuse</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkLock3()">🔓 Valider le Cadenas 3</button>
+      </div>
+      <div id="lock-fb-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 4 : DIAGNOSTIC DNB (2 CHAÎNES RELIÉES) ==================== -->
+  <section id="step-4" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:#f5f3ff;color:#6d28d9;">Mission 4 / 5 • Synthèse &amp; Diagnostic DNB</span>
+        <h2>Relier les deux chaînes &amp; diagnostiquer une panne</h2>
+      </div>
+      <span class="pill pill-purple" id="m4-status-pill">Cadenas 4 verrouillé</span>
+    </div>
+
+    <div id="m4-checklist" class="checklist-bar">
+      <span class="chk-item" id="m4-chk-1">⬜ Panne n°1 résolue</span>
+      <span class="chk-item" id="m4-chk-2">⬜ Panne n°2 résolue</span>
+      <span class="chk-item" id="m4-chk-3">⬜ Panne n°3 résolue</span>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box purple">
+        <h3>🔗 Le pont entre les deux chaînes</h3>
+        <p>Sur le schéma complet d'un objet automatisé, la chaîne d'information pilote la chaîne d'énergie grâce aux <strong>ORDRES</strong> envoyés du bloc <strong>Communiquer</strong> vers le bloc <strong>Distribuer</strong>.</p>
+      </div>
+      <div class="course-box green">
+        <h3>🛠️ Méthode de diagnostic</h3>
+        <p>Pour localiser une panne : observe ce qui fonctionne encore ! Si les LEDs réagissent mais pas les moteurs, le défaut vient de la <strong>chaîne d'énergie</strong> ; si le robot ne détecte rien, vérifie <strong>Acquérir</strong>.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-title">
+        <span>🕵️ Atelier Diagnostic : Trouve le bloc défaillant pour chacune des 3 pannes</span>
+      </div>
+
+      <!-- Schéma global des 2 chaînes -->
+      <div class="svg-stage" style="margin-bottom:14px;">
+        <svg viewBox="0 0 640 215" role="img" aria-label="Architecture complète chaînes d'information et d'énergie">
+          <rect width="640" height="215" rx="12" fill="#f8fafc"/>
+          <!-- Ligne Chaîne d'information -->
+          <text x="16" y="22" fill="#1d4ed8" font-size="11" font-weight="800">CHAÎNE D'INFORMATION</text>
+          <rect id="m4-svg-acq" x="28" y="32" width="145" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="100" y="54" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">ACQUÉRIR</text>
+          <text x="100" y="71" text-anchor="middle" fill="#475569" font-size="9">Ultrason, Suiveurs, IR</text>
+
+          <line x1="173" y1="58" x2="210" y2="58" stroke="#2563eb" stroke-width="2.5"/>
+          <polygon points="209,53 217,58 209,63" fill="#2563eb"/>
+
+          <rect id="m4-svg-tra" x="218" y="32" width="145" height="52" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="290" y="54" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-weight="800">TRAITER</text>
+          <text x="290" y="71" text-anchor="middle" fill="#475569" font-size="9">Carte micro:bit</text>
+
+          <line x1="363" y1="58" x2="400" y2="58" stroke="#7c3aed" stroke-width="2.5"/>
+          <polygon points="399,53 407,58 399,63" fill="#7c3aed"/>
+
+          <rect id="m4-svg-com" x="408" y="32" width="145" height="52" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="480" y="54" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">COMMUNIQUER</text>
+          <text x="480" y="71" text-anchor="middle" fill="#475569" font-size="9">LEDs, Buzzer, Pistes</text>
+
+          <!-- Flèche ORDRES (Communiquer -> Distribuer) -->
+          <path d="M480,84 L480,108 L250,108 L250,132" fill="none" stroke="#dc2626" stroke-width="3" class="flow-active"/>
+          <polygon points="245,131 250,140 255,131" fill="#dc2626"/>
+          <rect x="315" y="96" width="102" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="366" y="111" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800">ORDRES</text>
+
+          <!-- Ligne Chaîne d'énergie -->
+          <text x="16" y="132" fill="#c2410c" font-size="11" font-weight="800">CHAÎNE D'ÉNERGIE</text>
+          <rect id="m4-svg-ali" x="28" y="142" width="130" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="93" y="164" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800">ALIMENTER</text>
+          <text x="93" y="182" text-anchor="middle" fill="#475569" font-size="9">3 piles AAA (4,5 V)</text>
+
+          <line x1="158" y1="169" x2="178" y2="169" stroke="#ea580c" stroke-width="2.5"/>
+          <polygon points="177,164 185,169 177,174" fill="#ea580c"/>
+
+          <rect id="m4-svg-dis" x="186" y="142" width="130" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="251" y="164" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800">DISTRIBUER</text>
+          <text x="251" y="182" text-anchor="middle" fill="#475569" font-size="9">Inter. + Pont en H</text>
+
+          <line x1="316" y1="169" x2="336" y2="169" stroke="#ea580c" stroke-width="2.5"/>
+          <polygon points="335,164 343,169 335,174" fill="#ea580c"/>
+
+          <rect id="m4-svg-con" x="344" y="142" width="130" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="409" y="164" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800">CONVERTIR</text>
+          <text x="409" y="182" text-anchor="middle" fill="#475569" font-size="9">Moteurs M1 / M2</text>
+
+          <line x1="474" y1="169" x2="494" y2="169" stroke="#ea580c" stroke-width="2.5"/>
+          <polygon points="493,164 501,169 493,174" fill="#ea580c"/>
+
+          <rect id="m4-svg-trm" x="502" y="142" width="124" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="564" y="164" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800">TRANSMETTRE</text>
+          <text x="564" y="182" text-anchor="middle" fill="#475569" font-size="9">Engrenages + Roues</text>
+        </svg>
+      </div>
+
+      <div class="diag-tabs">
+        <button class="btn btn-ghost btn-sm active" id="diag-tab-1" onclick="selectDiagCase(1)">🔧 Panne n°1</button>
+        <button class="btn btn-ghost btn-sm" id="diag-tab-2" onclick="selectDiagCase(2)">🔧 Panne n°2</button>
+        <button class="btn btn-ghost btn-sm" id="diag-tab-3" onclick="selectDiagCase(3)">🔧 Panne n°3</button>
+      </div>
+
+      <div id="diag-scenario-box" class="diag-scenario"></div>
+
+      <p style="margin:0 0 6px;font-size:0.88rem;font-weight:700;">Quel bloc fonctionnel est en panne ?</p>
+      <div class="bloc-choices">
+        <button class="bloc-btn info-b" onclick="answerDiag('acq')">ACQUÉRIR</button>
+        <button class="bloc-btn info-b" onclick="answerDiag('tra')">TRAITER</button>
+        <button class="bloc-btn info-b" onclick="answerDiag('com')">COMMUNIQUER</button>
+        <button class="bloc-btn energy-b" onclick="answerDiag('ali')">ALIMENTER</button>
+        <button class="bloc-btn energy-b" onclick="answerDiag('dis')">DISTRIBUER</button>
+        <button class="bloc-btn energy-b" onclick="answerDiag('con')">CONVERTIR</button>
+        <button class="bloc-btn energy-b" onclick="answerDiag('trm')">TRANSMETTRE</button>
+      </div>
+      <div id="diag-fb"></div>
+    </div>
+
+    <!-- DÉFI CADENAS 4 -->
+    <div id="lock-box-4" class="lock-box">
+      <div class="lock-head">
+        <h3>🔐 Défi Cadenas 4 : Synthèse avant le Quiz final</h3>
+        <button class="force-link" id="btn-force-4" onclick="forceLock(4)">🆘 Je suis bloqué : forcer le Cadenas 4</button>
+      </div>
+      <p id="lock-hint-4" style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+        Résous les 3 diagnostics de panne ci-dessus pour activer le dernier cadenas.
+      </p>
+
+      <div id="lock-form-4" class="hidden">
+        <div class="lock-fields">
+          <div class="lock-field">
+            <label for="l4-link">1. Quel flux relie le bloc COMMUNIQUER au bloc DISTRIBUER ?</label>
+            <select id="l4-link">
+              <option value="">-- Choisir --</option>
+              <option value="ordres">Des ordres (signaux de commande)</option>
+              <option value="meca">De l'énergie mécanique</option>
+              <option value="piles">Du courant fort 230 V</option>
+            </select>
+          </div>
+          <div class="lock-field">
+            <label for="l4-goal">2. Quelle est l'action finale produite par la chaîne d'énergie du Maqueen ?</label>
+            <select id="l4-goal">
+              <option value="">-- Choisir --</option>
+              <option value="move">Déplacer le robot de façon autonome</option>
+              <option value="code">Écrire un programme sur ordinateur</option>
+              <option value="heat">Chauffer une pièce</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkLock4()">🔓 Valider le Cadenas 4 &amp; accéder au Quiz</button>
+      </div>
+      <div id="lock-fb-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 5 : QUIZ FINAL & CODE BILAN ==================== -->
+  <section id="step-5" class="card hidden">
+    <div class="mission-header">
+      <div>
+        <span class="mission-tag" style="background:#dcfce7;color:#166534;">Mission 5 / 5 • Évaluation finale</span>
+        <h2>Quiz final (8 questions) &amp; Code Bilan</h2>
+      </div>
+      <span class="pill pill-green" id="m5-status-pill">En attente</span>
+    </div>
+
+    <!-- ZONE QUIZ -->
+    <div id="quiz-area">
+      <div class="quiz-progress">
+        <span id="quiz-counter">Question 1 / 8</span>
+        <span id="quiz-live-score">Score provisoire : 0 / 8</span>
+      </div>
+      <div id="quiz-question-text" class="quiz-q"></div>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-explain" class="hidden"></div>
+      <div style="margin-top:14px;">
+        <button id="btn-quiz-next" class="btn btn-primary hidden" onclick="nextQuizQuestion()">Question suivante →</button>
+      </div>
+    </div>
+
+    <!-- ZONE BILAN -->
+    <div id="bilan-area" class="bilan-box hidden">
+      <div class="score-banner">
+        <div>
+          <h3 style="margin:0 0 4px;" id="bilan-title">Résultat du quiz</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;" id="bilan-subtitle"></p>
+        </div>
+        <div id="bilan-niveau" class="niveau-badge"></div>
+      </div>
+
+      <div class="notions-cols">
+        <div class="notions-card">
+          <h4 style="color:#166534;">✅ Notions réussies</h4>
+          <ul id="notions-ok-list"></ul>
+        </div>
+        <div class="notions-card">
+          <h4 style="color:#991b1b;">📌 Notions à revoir</h4>
+          <ul id="notions-ko-list"></ul>
+        </div>
+      </div>
+
+      <!-- Choix si score < 100 % et code non encore généré -->
+      <div id="bilan-choice-box" class="hidden">
+        <div class="feedback-msg warn" style="margin-bottom:12px;">
+          Tu n'as pas encore 100 %. Tu peux <strong>recommencer le quiz</strong> pour améliorer ton score, ou <strong>générer ton Code Bilan maintenant</strong> (attention : la génération verrouille définitivement le quiz).
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Recommencer le quiz</button>
+          <button class="btn btn-success" onclick="confirmAndGenerateBilan()">🔐 Terminer et générer mon Code Bilan</button>
+        </div>
+      </div>
+
+      <!-- Bloc Code Bilan généré -->
+      <div id="code-bilan-box" class="hidden">
+        <p style="margin:0;font-weight:700;color:#0f172a;">Ton Code Bilan officiel (41 caractères) — à transmettre à ton professeur :</p>
+        <div id="code-bilan-value" class="code-bilan-display"></div>
+        <div class="btn-row">
+          <button class="btn btn-success" onclick="copyBilanCode()">📋 Copier mon Code Bilan</button>
+          <button class="btn btn-ghost" onclick="restartWholeMission()">↺ Recommencer toute la mission</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mission 3C • Robot DFRobot Maqueen • Ressource 100 % autonome hors ligne</span>
+    <button id="btn-mpf" type="button" onclick="openProfModal()" disabled>Mpf</button>
+  </footer>
+</div>
+
+<!-- MODALE OBJECTIFS -->
+<div id="modal-objectifs" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <span class="mission-tag">Mission 3C • Robot Maqueen</span>
+    <h3>🎯 Ce que je vais apprendre</h3>
+    <ul class="obj-list">
+      <li>Identifier les composants du robot <strong>DFRobot Maqueen</strong> (capteurs, carte micro:bit, actionneurs, alimentation).</li>
+      <li>Compléter et comprendre les 3 blocs de la <strong>chaîne d'information</strong> (<em>Acquérir → Traiter → Communiquer</em>).</li>
+      <li>Compléter et comprendre les 4 blocs de la <strong>chaîne d'énergie</strong> (<em>Alimenter → Distribuer → Convertir → Transmettre</em>).</li>
+      <li>Relier les deux chaînes par les <strong>ordres</strong> et diagnostiquer une panne comme au DNB.</li>
+    </ul>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-objectifs')">C'est parti ! →</button>
+  </div>
+</div>
+
+<!-- MODALE MOT DE PASSE PROF -->
+<div id="modal-prof-pwd" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card" style="max-width:400px;">
+    <h3>🔑 Accès Mode Professeur</h3>
+    <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">Saisissez le mot de passe enseignant :</p>
+    <input id="prof-pwd-input" type="password" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #94a3b8;font-size:1rem;margin-bottom:10px;" placeholder="Mot de passe">
+    <div id="prof-pwd-err" style="color:var(--red);font-size:0.85rem;font-weight:700;margin-bottom:10px;" class="hidden">Mot de passe incorrect.</div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-prof-pwd')">Annuler</button>
+      <button class="btn btn-purple btn-sm" onclick="submitProfPwd()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <script src="../../shared/js/prof-mode.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="./app.js"></script>
+  <script src="../../shared/js/imported-legacy.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission 5G — Binaire, Réseau Local &amp; Connexion Internet</title>
+
+  <link rel="stylesheet" href="../../shared/css/theme.css">
+  <link rel="stylesheet" href="../../shared/css/mission.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="mission-page legacy-import">
+<div class="imported-portal-wrap"><a href="../../index.html" class="portal-back-link" data-confirm-portal>← Retour au portail</a></div>
+
+
+<div class="container">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div id="badge-classe" class="badge-classe" title="Technologie cycle 4">
+        <span>📘</span>
+        <span>Technologie • 5ème • Cycle 4</span>
+      </div>
+      <div class="hero-meta">
+        <div id="student-pill" class="student-pill hidden">ID : ----</div>
+      </div>
+    </div>
+    <h1>Mission 5G : Binaire, Réseau Local &amp; Connexion Internet</h1>
+    <p class="hero-sub">Découvre comment les données circulent en 0 et 1, du réseau informatique local jusqu'à Internet (ADSL, Fibre optique et 5G).</p>
+
+    <div id="progress-wrap" class="progress-wrap hidden">
+      <div class="progress-head">
+        <span>Progression globale</span>
+        <span id="progress-text">0 % (0 / 5 missions)</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <nav id="stepper-bar" class="stepper hidden" aria-label="Étapes de la mission">
+      <button class="step-btn" data-step="1" onclick="goToStep(1)">
+        <span class="step-ico" id="step-ico-1">🔓</span>
+        <span>1. Binaire</span>
+      </button>
+      <button class="step-btn locked" data-step="2" onclick="goToStep(2)">
+        <span class="step-ico" id="step-ico-2">🔒</span>
+        <span>2. Réseau &amp; Switch</span>
+      </button>
+      <button class="step-btn locked" data-step="3" onclick="goToStep(3)">
+        <span class="step-ico" id="step-ico-3">🔒</span>
+        <span>3. Ethernet / Wi-Fi</span>
+      </button>
+      <button class="step-btn locked" data-step="4" onclick="goToStep(4)">
+        <span class="step-ico" id="step-ico-4">🔒</span>
+        <span>4. Box Internet</span>
+      </button>
+      <button class="step-btn locked" data-step="5" onclick="goToStep(5)">
+        <span class="step-ico" id="step-ico-5">🔒</span>
+        <span>5. Quiz &amp; Bilan</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- PANNEAU MODE PROF (MASQUÉ PAR DÉFAUT) -->
+  <section id="prof-panel" class="card prof-panel hidden">
+    <div class="mission-header">
+      <h2>🛠️ Mode Professeur — Mission 5G</h2>
+      <span class="mission-tag" style="background:#ede9fe;color:#5b21b6;">LOG_SKIP_PROF_MODE actif</span>
+    </div>
+    <div class="prof-bar">
+      <button class="btn btn-violet btn-sm" onclick="profUnlockAll()">🔓 Tout débloquer (les 5 missions)</button>
+      <button class="btn btn-outline btn-sm" onclick="profResetAll()">🔄 Réinitialiser le parcours</button>
+      <button class="btn btn-orange btn-sm" onclick="testSheetsLogs()">📡 Tester les logs Sheets</button>
+      <button class="btn btn-red btn-sm" onclick="exitProfMode()">🚪 Quitter le Mode Prof</button>
+    </div>
+    <p style="font-size:0.86rem;color:#4c1d95;margin:0 0 12px;">
+      ℹ️ En Mode Prof, l'envoi automatique des logs élèves vers Google Sheets est suspendu pour ne pas polluer le suivi. Quitte le Mode Prof avant de générer un vrai Code Bilan élève, ou utilise <strong>Tester les logs Sheets</strong>.
+    </p>
+
+    <h3 style="margin:12px 0 8px;color:#4c1d95;">📊 Décodeur de classe (Codes Bilan 41 caractères)</h3>
+    <textarea id="prof-codes-input" class="prof-textarea" placeholder="Colle ici les codes bilan (un par ligne), ex :&#10;Dupont Léo : 5G-LEOD-08-08-12-FF00-00-190945-AB3K-X7M2&#10;ou directement le code seul..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <button class="btn btn-primary btn-sm" onclick="decodeClassCodes()">🔍 Décoder les codes</button>
+      <button class="btn btn-outline btn-sm" onclick="fillDemoCodes()">🧪 Tester avec 4 exemples</button>
+      <button class="btn btn-green btn-sm" id="btn-export-csv" onclick="exportCSV()" disabled>📥 Exporter en CSV</button>
+    </div>
+
+    <div id="prof-decode-output"></div>
+  </section>
+
+  <!-- ÉCRAN D'IDENTIFICATION OBLIGATOIRE -->
+  <section id="start-gate" class="card start-gate" data-shared-form="false">
+    <h2>🔑 Identification obligatoire</h2>
+    <p>Saisis ton <strong>identifiant élève de 4 caractères</strong> (lettres et/ou chiffres, ex. les 3 premières lettres de ton prénom + initiale du nom, ou ton code classe) pour démarrer la mission.</p>
+    <div class="id-input-wrap">
+      <input id="student-id-input" class="id-input" type="text" maxlength="4" placeholder="EX4A" autocomplete="off" spellcheck="false" aria-label="Identifiant élève 4 caractères">
+      <div id="id-status" class="id-hint">0 / 4 caractères (uniquement A-Z et 0-9)</div>
+    </div>
+    <button id="btn-start-mission" class="btn btn-primary" disabled onclick="launchMissionWithId()">
+      🚀 Commencer la mission
+    </button>
+  </section>
+
+  <!-- ==================== MISSION 1 : BINAIRE ==================== -->
+  <section id="mission-1" class="card hidden">
+    <div class="mission-header">
+      <h2>Mission 1 — La communication binaire (0 et 1)</h2>
+      <span class="mission-tag">Étape 1 / 5</span>
+    </div>
+
+    <div class="checklist-bar" id="chk-bar-1">
+      <div class="check-item" id="m1-c1">⬜ Former le nombre 10 (1010)</div>
+      <div class="check-item" id="m1-c2">⬜ Former le nombre 15 (1111)</div>
+      <div class="check-item" id="m1-c3">⬜ Observer au moins 2 lettres en octet (8 bits)</div>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box">
+        <h3>💡 Le langage des machines</h3>
+        <p>Un ordinateur ou un smartphone ne comprend que deux états électriques ou lumineux : <strong>0</strong> (éteint / pas de courant) et <strong>1</strong> (allumé / courant présent). Chaque chiffre 0 ou 1 s'appelle un <strong>bit</strong>.</p>
+      </div>
+      <div class="course-box violet">
+        <h3>📦 De bits en octets</h3>
+        <p>Pour coder des nombres, du texte, des images ou du son, on regroupe les bits par paquets de 8 : <strong>1 octet = 8 bits</strong>. Chaque position a un poids qui double (1, 2, 4, 8, 16…).</p>
+      </div>
+      <div class="course-box green">
+        <h3>📡 Transmettre un signal</h3>
+        <p>Sur un câble ou par ondes, la suite de 0 et de 1 forme un <strong>signal numérique</strong> (en créneaux) qui peut voyager très vite sans perdre sa signification.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">⚡ Simulateur 1 : Encodeur binaire (4 bits) &amp; Trame Octet (8 bits)</h3>
+      <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">Clique sur les 4 interrupteurs ci-dessous pour allumer (1) ou éteindre (0) chaque bit et observe le signal numérique correspondant.</p>
+
+      <div class="bits-row">
+        <div class="bit-card" id="bit-btn-3" onclick="toggleBit(3)">
+          <div class="bit-led"></div>
+          <div class="bit-weight">Poids = 8</div>
+          <div class="bit-val" id="bit-val-3">0</div>
+          <div class="bit-weight">Bit 3</div>
+        </div>
+        <div class="bit-card" id="bit-btn-2" onclick="toggleBit(2)">
+          <div class="bit-led"></div>
+          <div class="bit-weight">Poids = 4</div>
+          <div class="bit-val" id="bit-val-2">0</div>
+          <div class="bit-weight">Bit 2</div>
+        </div>
+        <div class="bit-card" id="bit-btn-1" onclick="toggleBit(1)">
+          <div class="bit-led"></div>
+          <div class="bit-weight">Poids = 2</div>
+          <div class="bit-val" id="bit-val-1">0</div>
+          <div class="bit-weight">Bit 1</div>
+        </div>
+        <div class="bit-card" id="bit-btn-0" onclick="toggleBit(0)">
+          <div class="bit-led"></div>
+          <div class="bit-weight">Poids = 1</div>
+          <div class="bit-val" id="bit-val-0">0</div>
+          <div class="bit-weight">Bit 0</div>
+        </div>
+      </div>
+
+      <div class="binary-readout">
+        <div>Code binaire : <span class="big-num" id="bin-str-out">0000</span></div>
+        <div>Calcul : <span id="bin-calc-out">0 + 0 + 0 + 0</span></div>
+        <div>Nombre décimal : <span class="big-num" id="bin-dec-out">0</span></div>
+      </div>
+
+      <svg id="svg-signal" viewBox="0 0 560 110" width="560" height="110" aria-label="Signal numérique binaire">
+        <rect x="0" y="0" width="560" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="14" y="34" font-size="12" fill="#16a34a" font-weight="700">1 (5V)</text>
+        <text x="14" y="84" font-size="12" fill="#64748b" font-weight="700">0 (0V)</text>
+        <line x1="65" y1="30" x2="540" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <line x1="65" y1="80" x2="540" y2="80" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <path id="signal-path" d="M 70 80 L 185 80 L 300 80 L 415 80 L 530 80" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+        <text x="125" y="102" font-size="11" fill="#64748b" text-anchor="middle">Bit 3 (8)</text>
+        <text x="240" y="102" font-size="11" fill="#64748b" text-anchor="middle">Bit 2 (4)</text>
+        <text x="355" y="102" font-size="11" fill="#64748b" text-anchor="middle">Bit 1 (2)</text>
+        <text x="470" y="102" font-size="11" fill="#64748b" text-anchor="middle">Bit 0 (1)</text>
+      </svg>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #cbd5e1;">
+        <div style="font-weight:700;font-size:0.92rem;">🔤 Coder une lettre sur 1 octet (8 bits — code ASCII) :</div>
+        <div class="ascii-btns">
+          <button class="btn btn-outline btn-sm" onclick="showAscii('A')">Lettre A</button>
+          <button class="btn btn-outline btn-sm" onclick="showAscii('B')">Lettre B</button>
+          <button class="btn btn-outline btn-sm" onclick="showAscii('C')">Lettre C</button>
+          <button class="btn btn-outline btn-sm" onclick="showAscii('T')">Lettre T</button>
+          <button class="btn btn-outline btn-sm" onclick="showAscii('5')">Chiffre 5</button>
+        </div>
+        <div class="ascii-out" id="ascii-out">Clique sur un caractère pour afficher son octet (8 bits)...</div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-1">
+      <div class="lock-header">
+        <h3>🔐 Défi Cadenas 1</h3>
+        <span id="lock-badge-1" class="tag-warn">Termine d'abord les 3 manipulations</span>
+      </div>
+      <p style="margin:0;">En utilisant la règle des poids (8, 4, 2, 1), à quel nombre décimal correspond le code binaire <strong>1101</strong> ?</p>
+      <div class="lock-input-row">
+        <input id="lock-input-1" class="text-input" type="number" placeholder="Nombre décimal..." style="width:180px;" disabled>
+        <button id="lock-btn-1" class="btn btn-primary" onclick="checkLock1()" disabled>Déverrouiller le Cadenas 1</button>
+      </div>
+      <div id="lock-fb-1" class="feedback-msg"></div>
+      <div class="force-row">
+        <span style="font-size:0.82rem;color:#7c2d12;">Besoin d'aide ? Tu peux débloquer ce cadenas en dernier recours (tracé dans le bilan).</span>
+        <button class="force-link" id="force-btn-1" onclick="forceLock(1)">⚠️ Je suis bloqué : forcer le Cadenas 1</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 2 : RÉSEAU & SWITCH ==================== -->
+  <section id="mission-2" class="card hidden">
+    <div class="mission-header">
+      <h2>Mission 2 — Le réseau informatique local (Appareils &amp; Switch)</h2>
+      <span class="mission-tag">Étape 2 / 5</span>
+    </div>
+
+    <div class="checklist-bar">
+      <div class="check-item" id="m2-c1">⬜ Câbler les 4 appareils au Switch</div>
+      <div class="check-item" id="m2-c2">⬜ Envoyer un document : PC 1 → Imprimante</div>
+      <div class="check-item" id="m2-c3">⬜ Envoyer un fichier : PC 2 → Serveur</div>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box">
+        <h3>🖥️ Le réseau local (LAN)</h3>
+        <p>Un <strong>réseau informatique local</strong> relie plusieurs appareils (PC, imprimante, serveur, tablette) situés dans un même lieu (maison, salle de classe) pour partager des fichiers et des équipements.</p>
+      </div>
+      <div class="course-box violet">
+        <h3>🔀 Le rôle du Switch (commutateur)</h3>
+        <p>Le <strong>Switch</strong> est le boîtier central qui relie les appareils en étoile. Quand un PC envoie des données, le switch lit l'adresse du destinataire et envoie le message <strong>uniquement au bon appareil</strong>.</p>
+      </div>
+      <div class="course-box green">
+        <h3>🖨️ Partage de ressources</h3>
+        <p>Grâce au réseau local, 15 ordinateurs d'une salle de technologie peuvent tous imprimer sur <strong>une seule imprimante réseau</strong> et enregistrer leur travail sur un même serveur.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🔌 Simulateur 2 : Atelier de câblage et routage par Switch</h3>
+      <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">1) Clique sur chaque appareil pour le brancher au Switch central. 2) Choisis un expéditeur et un destinataire puis envoie un paquet de données.</p>
+
+      <svg id="svg-network" viewBox="0 0 640 280" width="640" height="280" aria-label="Schéma réseau local avec switch">
+        <rect x="0" y="0" width="640" height="280" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+        <!-- Câbles (masqués tant que non connectés) -->
+        <line id="cable-pc1" x1="120" y1="68" x2="320" y2="140" stroke="#2563eb" stroke-width="4" stroke-dasharray="6 4" opacity="0.2"/>
+        <line id="cable-pc2" x1="120" y1="212" x2="320" y2="140" stroke="#2563eb" stroke-width="4" stroke-dasharray="6 4" opacity="0.2"/>
+        <line id="cable-imp" x1="520" y1="68" x2="320" y2="140" stroke="#2563eb" stroke-width="4" stroke-dasharray="6 4" opacity="0.2"/>
+        <line id="cable-srv" x1="520" y1="212" x2="320" y2="140" stroke="#2563eb" stroke-width="4" stroke-dasharray="6 4" opacity="0.2"/>
+
+        <!-- Switch central -->
+        <rect x="255" y="112" width="130" height="56" rx="10" fill="#1e293b" stroke="#7c3aed" stroke-width="3"/>
+        <text x="320" y="137" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">SWITCH</text>
+        <text x="320" y="154" text-anchor="middle" fill="#a78bfa" font-size="10">Commutateur réseau</text>
+        <circle cx="275" cy="122" r="3" fill="#4ade80"/>
+        <circle cx="287" cy="122" r="3" fill="#4ade80"/>
+        <circle cx="299" cy="122" r="3" fill="#4ade80"/>
+        <circle cx="311" cy="122" r="3" fill="#4ade80"/>
+
+        <!-- PC 1 -->
+        <g id="node-pc1" style="cursor:pointer" onclick="connectDevice('pc1')">
+          <rect x="35" y="34" width="130" height="64" rx="12" fill="#eff6ff" stroke="#94a3b8" stroke-width="2" id="rect-pc1"/>
+          <text x="100" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">💻 PC 1</text>
+          <text x="100" y="80" text-anchor="middle" font-size="11" fill="#64748b" id="lbl-pc1">Non câblé (cliquer)</text>
+        </g>
+
+        <!-- PC 2 -->
+        <g id="node-pc2" style="cursor:pointer" onclick="connectDevice('pc2')">
+          <rect x="35" y="182" width="130" height="64" rx="12" fill="#eff6ff" stroke="#94a3b8" stroke-width="2" id="rect-pc2"/>
+          <text x="100" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">💻 PC 2</text>
+          <text x="100" y="228" text-anchor="middle" font-size="11" fill="#64748b" id="lbl-pc2">Non câblé (cliquer)</text>
+        </g>
+
+        <!-- Imprimante -->
+        <g id="node-imp" style="cursor:pointer" onclick="connectDevice('imp')">
+          <rect x="475" y="34" width="130" height="64" rx="12" fill="#f5f3ff" stroke="#94a3b8" stroke-width="2" id="rect-imp"/>
+          <text x="540" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">🖨️ Imprimante</text>
+          <text x="540" y="80" text-anchor="middle" font-size="11" fill="#64748b" id="lbl-imp">Non câblé (cliquer)</text>
+        </g>
+
+        <!-- Serveur -->
+        <g id="node-srv" style="cursor:pointer" onclick="connectDevice('srv')">
+          <rect x="475" y="182" width="130" height="64" rx="12" fill="#f0fdf4" stroke="#94a3b8" stroke-width="2" id="rect-srv"/>
+          <text x="540" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">🗄️ Serveur</text>
+          <text x="540" y="228" text-anchor="middle" font-size="11" fill="#64748b" id="lbl-srv">Non câblé (cliquer)</text>
+        </g>
+
+        <!-- Paquet animé -->
+        <circle id="net-packet" cx="120" cy="68" r="9" fill="#ea580c" stroke="#fff" stroke-width="2" visibility="hidden"/>
+      </svg>
+
+      <div class="net-controls">
+        <label style="font-weight:700;font-size:0.88rem;">Expéditeur :</label>
+        <select id="net-src" class="form-select">
+          <option value="pc1">PC 1</option>
+          <option value="pc2">PC 2</option>
+          <option value="imp">Imprimante</option>
+          <option value="srv">Serveur</option>
+        </select>
+        <label style="font-weight:700;font-size:0.88rem;">Destinataire :</label>
+        <select id="net-dst" class="form-select">
+          <option value="imp">Imprimante</option>
+          <option value="srv">Serveur</option>
+          <option value="pc1">PC 1</option>
+          <option value="pc2">PC 2</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="sendNetworkPacket()">📨 Envoyer le paquet</button>
+      </div>
+      <div id="net-log" class="net-log">Clique sur les 4 appareils du schéma pour les relier au Switch.</div>
+    </div>
+
+    <div class="lock-box" id="lock-box-2">
+      <div class="lock-header">
+        <h3>🔐 Défi Cadenas 2</h3>
+        <span id="lock-badge-2" class="tag-warn">Termine d'abord les 3 manipulations</span>
+      </div>
+      <p style="margin:0;">Quel est le rôle principal du <strong>Switch</strong> dans un réseau informatique local ?</p>
+      <div class="lock-input-row">
+        <select id="lock-select-2" class="form-select" disabled>
+          <option value="">-- Choisis la bonne réponse --</option>
+          <option value="a">Imprimer des documents en couleur plus rapidement</option>
+          <option value="b">Relier les appareils du réseau et envoyer les données uniquement au bon destinataire</option>
+          <option value="c">Remplacer l'écran de l'ordinateur quand il est éteint</option>
+        </select>
+        <button id="lock-btn-2" class="btn btn-primary" onclick="checkLock2()" disabled>Déverrouiller le Cadenas 2</button>
+      </div>
+      <div id="lock-fb-2" class="feedback-msg"></div>
+      <div class="force-row">
+        <span style="font-size:0.82rem;color:#7c2d12;">Besoin d'aide ? Tu peux débloquer ce cadenas en dernier recours (tracé dans le bilan).</span>
+        <button class="force-link" id="force-btn-2" onclick="forceLock(2)">⚠️ Je suis bloqué : forcer le Cadenas 2</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 3 : ETHERNET & WI-FI ==================== -->
+  <section id="mission-3" class="card hidden">
+    <div class="mission-header">
+      <h2>Mission 3 — Supports de liaison : Ethernet vs Wi-Fi</h2>
+      <span class="mission-tag">Étape 3 / 5</span>
+    </div>
+
+    <div class="checklist-bar">
+      <div class="check-item" id="m3-c1">⬜ Tester Ethernet avec ≥ 2 murs</div>
+      <div class="check-item" id="m3-c2">⬜ Tester Wi-Fi proche (≤ 5 m, 0 mur)</div>
+      <div class="check-item" id="m3-c3">⬜ Tester Wi-Fi loin (≥ 18 m, ≥ 2 murs)</div>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box">
+        <h3>🔌 Liaison filaire : Câble Ethernet (RJ45)</h3>
+        <p>Le câble Ethernet (prises RJ45) transporte un <strong>signal électrique</strong> dans des fils de cuivre. Il offre un débit <strong>très stable et rapide</strong>, insensible aux murs, mais l'appareil reste attaché au câble.</p>
+      </div>
+      <div class="course-box violet">
+        <h3>📶 Liaison sans fil : Wi-Fi</h3>
+        <p>Le Wi-Fi utilise des <strong>ondes radio</strong>. Il offre une grande <strong>mobilité</strong> (smartphones, tablettes, ordinateurs portables), mais le signal faiblit avec la <strong>distance</strong> et les <strong>murs épais</strong>.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">📡 Simulateur 3 : Banc de test Ethernet / Wi-Fi</h3>
+
+      <div class="sim-controls-grid">
+        <div class="control-box">
+          <label>Mode de connexion :</label>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-mode-eth" class="btn btn-primary btn-sm" onclick="setLinkMode('eth')">🔌 Ethernet (RJ45)</button>
+            <button id="btn-mode-wifi" class="btn btn-outline btn-sm" onclick="setLinkMode('wifi')">📶 Wi-Fi (Ondes)</button>
+          </div>
+        </div>
+        <div class="control-box">
+          <label>Distance : <span id="lbl-dist">5</span> m</label>
+          <input id="rng-dist" type="range" min="1" max="25" value="5" oninput="updateLinkSim()">
+        </div>
+        <div class="control-box">
+          <label>Murs épais entre les deux : <span id="lbl-walls">0</span></label>
+          <input id="rng-walls" type="range" min="0" max="3" value="0" oninput="updateLinkSim()">
+        </div>
+      </div>
+
+      <svg id="svg-link" viewBox="0 0 640 160" width="640" height="160" aria-label="Simulation liaison Ethernet ou Wi-Fi">
+        <rect x="0" y="0" width="640" height="160" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+        <!-- Box / Switch -->
+        <rect x="24" y="54" width="90" height="52" rx="10" fill="#1e293b"/>
+        <text x="69" y="78" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Box /</text>
+        <text x="69" y="94" text-anchor="middle" fill="#93c5fd" font-size="11">Switch</text>
+
+        <!-- Liaison -->
+        <line id="link-eth-line" x1="114" y1="80" x2="520" y2="80" stroke="#2563eb" stroke-width="5"/>
+        <g id="link-wifi-waves" visibility="hidden">
+          <path d="M 135 55 Q 155 80 135 105" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path d="M 155 42 Q 185 80 155 118" fill="none" stroke="#7c3aed" stroke-width="3"/>
+          <path d="M 178 30 Q 218 80 178 130" fill="none" stroke="#7c3aed" stroke-width="3" opacity="0.6"/>
+          <line x1="114" y1="80" x2="520" y2="80" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 6"/>
+        </g>
+
+        <!-- Murs -->
+        <rect id="wall-1" x="230" y="22" width="16" height="116" rx="3" fill="#94a3b8" visibility="hidden"/>
+        <rect id="wall-2" x="315" y="22" width="16" height="116" rx="3" fill="#94a3b8" visibility="hidden"/>
+        <rect id="wall-3" x="400" y="22" width="16" height="116" rx="3" fill="#94a3b8" visibility="hidden"/>
+
+        <!-- Ordinateur -->
+        <g id="link-device" transform="translate(520,50)">
+          <rect x="0" y="0" width="92" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="46" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">💻 PC</text>
+          <text x="46" y="46" text-anchor="middle" font-size="11" fill="#475569" id="svg-link-mode">Ethernet</text>
+        </g>
+      </svg>
+
+      <div class="meters-grid">
+        <div class="meter-card">
+          <div class="meter-label">Qualité du signal</div>
+          <div class="meter-val" id="m-qual">100 %</div>
+          <div class="meter-bar"><div class="meter-fill" id="bar-qual" style="width:100%"></div></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-label">Débit estimé</div>
+          <div class="meter-val" id="m-speed">1000 Mbit/s</div>
+          <div class="meter-bar"><div class="meter-fill" id="bar-speed" style="width:100%"></div></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-label">Stabilité</div>
+          <div class="meter-val" id="m-stab">Excellente</div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-label">Mobilité</div>
+          <div class="meter-val" id="m-mob">Faible (câble)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-3">
+      <div class="lock-header">
+        <h3>🔐 Défi Cadenas 3</h3>
+        <span id="lock-badge-3" class="tag-warn">Termine d'abord les 3 tests du banc</span>
+      </div>
+      <p style="margin:0 0 10px;">Associe chaque situation au support de liaison le plus adapté :</p>
+      <div class="match-row">
+        <span>1. Un smartphone utilisé pour naviguer depuis le canapé :</span>
+        <select id="m3-q1" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="eth">Câble Ethernet</option>
+          <option value="wifi">Wi-Fi</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <span>2. Un PC fixe de salle informatique demandant une connexion ultra-stable :</span>
+        <select id="m3-q2" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="eth">Câble Ethernet</option>
+          <option value="wifi">Wi-Fi</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <span>3. Une tablette que l'on déplace dans toute la maison :</span>
+        <select id="m3-q3" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="eth">Câble Ethernet</option>
+          <option value="wifi">Wi-Fi</option>
+        </select>
+      </div>
+      <button id="lock-btn-3" class="btn btn-primary" onclick="checkLock3()" disabled style="margin-top:8px;">Déverrouiller le Cadenas 3</button>
+      <div id="lock-fb-3" class="feedback-msg"></div>
+      <div class="force-row">
+        <span style="font-size:0.82rem;color:#7c2d12;">Besoin d'aide ? Tu peux débloquer ce cadenas en dernier recours (tracé dans le bilan).</span>
+        <button class="force-link" id="force-btn-3" onclick="forceLock(3)">⚠️ Je suis bloqué : forcer le Cadenas 3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 4 : BOX INTERNET ==================== -->
+  <section id="mission-4" class="card hidden">
+    <div class="mission-header">
+      <h2>Mission 4 — La connexion Internet : Box ADSL, Fibre &amp; 5G</h2>
+      <span class="mission-tag">Étape 4 / 5</span>
+    </div>
+
+    <div class="checklist-bar">
+      <div class="check-item" id="m4-c1">⬜ Tester la Box ADSL (historique)</div>
+      <div class="check-item" id="m4-c2">⬜ Tester la Box Fibre optique</div>
+      <div class="check-item" id="m4-c3">⬜ Tester la Box 5G</div>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-box orange">
+        <h3>☎️ Box ADSL (historique)</h3>
+        <p>Utilise l'ancienne <strong>ligne téléphonique en cuivre</strong> (signal électrique). Le débit est limité (souvent 5 à 20 Mbit/s) et baisse avec la distance. Ce réseau cuivre est progressivement arrêté en France.</p>
+      </div>
+      <div class="course-box green">
+        <h3>✨ Box Fibre optique</h3>
+        <p>Utilise un fil très fin en verre/plastique où circulent des <strong>impulsions de lumière</strong>. Elle offre un <strong>très haut débit</strong> (jusqu'à plusieurs Gbit/s), très stable et rapide même sur de longues distances.</p>
+      </div>
+      <div class="course-box violet">
+        <h3>📡 Box 5G</h3>
+        <p>Se connecte à Internet sans fil grâce aux <strong>ondes radio des antennes relais 5G</strong> (avec une carte SIM). Idéale quand la fibre n'est pas encore installée, mais dépend de la couverture mobile.</p>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <h3 class="sim-title">🌍 Simulateur 4 : Comparateur de Box Internet (Téléchargement d'un film HD de 2 Go)</h3>
+      <div class="box-tabs">
+        <div class="box-tab active" id="tab-adsl" onclick="selectBoxTech('adsl')">☎️ Box ADSL<br><small>Cuivre • Historique</small></div>
+        <div class="box-tab" id="tab-fibre" onclick="selectBoxTech('fibre')">✨ Box Fibre optique<br><small>Lumière • Très haut débit</small></div>
+        <div class="box-tab" id="tab-5g" onclick="selectBoxTech('5g')">📡 Box 5G<br><small>Antenne relais • Ondes</small></div>
+      </div>
+
+      <svg id="svg-box" viewBox="0 0 640 150" width="640" height="150" aria-label="Schéma de connexion à Internet">
+        <rect x="0" y="0" width="640" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+        <!-- Source FAI -->
+        <rect x="20" y="42" width="135" height="66" rx="10" fill="#1e293b"/>
+        <text x="87" y="69" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" id="svg-fai-title">Central Télécom</text>
+        <text x="87" y="88" text-anchor="middle" fill="#93c5fd" font-size="11" id="svg-fai-sub">Réseau Internet</text>
+
+        <!-- Support -->
+        <line id="svg-tech-line" x1="155" y1="75" x2="365" y2="75" stroke="#ea580c" stroke-width="5"/>
+        <text x="260" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" id="svg-tech-media">Câble cuivre (téléphone)</text>
+        <text x="260" y="102" text-anchor="middle" font-size="11" fill="#64748b" id="svg-tech-sig">Signal électrique • ~12 Mbit/s</text>
+
+        <!-- Box -->
+        <rect x="365" y="45" width="110" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="420" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8" id="svg-box-name">Box ADSL</text>
+        <text x="420" y="90" text-anchor="middle" font-size="10" fill="#475569">Routeur + Wi-Fi</text>
+
+        <!-- Vers maison -->
+        <line x1="475" y1="75" x2="530" y2="75" stroke="#64748b" stroke-width="3" stroke-dasharray="4 4"/>
+        <rect x="530" y="47" width="90" height="56" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="575" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">🏠 Maison</text>
+        <text x="575" y="89" text-anchor="middle" font-size="10" fill="#475569">Réseau local</text>
+      </svg>
+
+      <div class="dl-bar-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong id="dl-tech-label">Box ADSL (12 Mbit/s)</strong> —
+            <span id="dl-time-info" style="color:var(--muted);">Temps réel estimé pour 2 Go : ~22 minutes</span>
+          </div>
+          <button class="btn btn-violet btn-sm" id="btn-run-dl" onclick="runDownloadSim()">⬇️ Lancer le test (accéléré)</button>
+        </div>
+        <div class="dl-track"><div class="dl-fill" id="dl-fill"></div></div>
+        <div id="dl-status" style="font-size:0.86rem;color:var(--muted);">Clique sur « Lancer le test » pour observer la vitesse de chaque technologie.</div>
+      </div>
+    </div>
+
+    <div class="lock-box" id="lock-box-4">
+      <div class="lock-header">
+        <h3>🔐 Défi Cadenas 4</h3>
+        <span id="lock-badge-4" class="tag-warn">Teste d'abord les 3 types de Box</span>
+      </div>
+      <p style="margin:0 0 10px;">Associe chaque Box Internet au bon support et au bon type de signal :</p>
+      <div class="match-row">
+        <span><strong>Box ADSL (historique) :</strong></span>
+        <select id="m4-q1" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="cuivre">Ligne téléphonique en cuivre (signal électrique)</option>
+          <option value="fibre">Fibre de verre/plastique (signal lumineux)</option>
+          <option value="ondes">Antenne relais mobile (ondes radio 5G)</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <span><strong>Box Fibre optique :</strong></span>
+        <select id="m4-q2" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="cuivre">Ligne téléphonique en cuivre (signal électrique)</option>
+          <option value="fibre">Fibre de verre/plastique (signal lumineux)</option>
+          <option value="ondes">Antenne relais mobile (ondes radio 5G)</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <span><strong>Box 5G :</strong></span>
+        <select id="m4-q3" class="form-select" disabled>
+          <option value="">-- Choisir --</option>
+          <option value="cuivre">Ligne téléphonique en cuivre (signal électrique)</option>
+          <option value="fibre">Fibre de verre/plastique (signal lumineux)</option>
+          <option value="ondes">Antenne relais mobile (ondes radio 5G)</option>
+        </select>
+      </div>
+      <button id="lock-btn-4" class="btn btn-primary" onclick="checkLock4()" disabled style="margin-top:8px;">Déverrouiller le Cadenas 4</button>
+      <div id="lock-fb-4" class="feedback-msg"></div>
+      <div class="force-row">
+        <span style="font-size:0.82rem;color:#7c2d12;">Besoin d'aide ? Tu peux débloquer ce cadenas en dernier recours (tracé dans le bilan).</span>
+        <button class="force-link" id="force-btn-4" onclick="forceLock(4)">⚠️ Je suis bloqué : forcer le Cadenas 4</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSION 5 : QUIZ FINAL & BILAN ==================== -->
+  <section id="mission-5" class="card hidden">
+    <div class="mission-header">
+      <h2>Mission 5 — Quiz Final &amp; Code Bilan</h2>
+      <span class="mission-tag">Étape 5 / 5 • 8 questions</span>
+    </div>
+
+    <div id="quiz-area">
+      <div class="quiz-progress">
+        <span id="quiz-counter">Question 1 / 8</span>
+        <span id="quiz-score-live">Score actuel : 0</span>
+      </div>
+      <div id="quiz-question" class="quiz-question"></div>
+      <div id="quiz-choices" class="quiz-choices"></div>
+      <div id="quiz-explain" class="quiz-explain hidden"></div>
+      <div style="margin-top:16px;text-align:right;">
+        <button id="btn-quiz-next" class="btn btn-primary hidden" onclick="nextQuizQuestion()">Question suivante ➡️</button>
+      </div>
+    </div>
+
+    <div id="bilan-area" class="hidden">
+      <h3 style="margin:0 0 12px;color:var(--blue-dark);">🏆 Résultats du Quiz Final</h3>
+      <div class="bilan-grid">
+        <div class="bilan-stat">
+          <div class="val" id="bilan-score">0 / 8</div>
+          <div class="lbl">Score obtenu</div>
+        </div>
+        <div class="bilan-stat">
+          <div class="val" id="bilan-pct">0 %</div>
+          <div class="lbl">Taux de réussite</div>
+        </div>
+        <div class="bilan-stat">
+          <div class="val" id="bilan-level">--</div>
+          <div class="lbl">Niveau de maîtrise</div>
+        </div>
+      </div>
+
+      <div class="notions-lists">
+        <div class="notion-card ok">
+          <h4>✅ Notions réussies</h4>
+          <ul id="list-ok"></ul>
+        </div>
+        <div class="notion-card rev">
+          <h4>📌 Notions à revoir</h4>
+          <ul id="list-rev"></ul>
+        </div>
+      </div>
+
+      <!-- Choix avant verrouillage si score < 8/8 -->
+      <div id="bilan-choice-box" class="card hidden" style="background:#fffbeb;border-color:#fdba74;margin-top:14px;">
+        <p style="margin:0 0 12px;font-weight:600;color:#9a3412;">
+          Tu n'as pas encore 100 %. Tu peux recommencer le quiz pour améliorer ton score, ou valider définitivement ce résultat pour générer ton Code Bilan (le quiz sera alors verrouillé).
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Recommencer le quiz</button>
+          <button class="btn btn-orange" onclick="confirmGenerateCode()">🏁 Terminer et générer mon Code Bilan</button>
+        </div>
+      </div>
+
+      <!-- Zone Code Bilan généré -->
+      <div id="code-bilan-panel" class="code-bilan-box hidden">
+        <div style="font-weight:700;font-size:1rem;">🔐 Ton Code Bilan officiel (41 caractères)</div>
+        <div id="code-bilan-value" class="code-bilan-str"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button class="btn btn-green" onclick="copyBilanCode()">📋 Copier mon Code Bilan</button>
+          <button class="btn btn-outline" onclick="restartWholeMission()" style="color:#0f172a;">🔁 Recommencer toute la mission</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mission 5G • Technologie Cycle 4 • Fichier HTML 100 % autonome</span>
+    <button id="btn-mpf" disabled onclick="openProfModal()">Mpf</button>
+  </footer>
+</div>
+
+<!-- MODALE OBJECTIFS -->
+<div id="modal-obj" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>🎯 Ce que je vais apprendre</h3>
+    <ul>
+      <li>Comprendre la <strong>communication binaire</strong> (bits 0 et 1, octets et signal numérique).</li>
+      <li>Identifier les éléments d'un <strong>réseau informatique local</strong> et le rôle du <strong>Switch</strong>.</li>
+      <li>Comparer les supports de liaison <strong>Ethernet (filaire)</strong> et <strong>Wi-Fi (sans fil)</strong> selon l'usage.</li>
+      <li>Distinguer les technologies d'accès à Internet : <strong>Box ADSL historique</strong>, <strong>Box Fibre optique</strong> et <strong>Box 5G</strong>.</li>
+    </ul>
+    <div style="text-align:right;">
+      <button class="btn btn-primary" onclick="closeObjModal()">C'est parti ! 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE MOT DE PASSE MODE PROF -->
+<div id="modal-prof-pwd" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>🔐 Accès Mode Professeur</h3>
+    <p style="margin:0 0 12px;color:var(--muted);">Saisis le mot de passe enseignant :</p>
+    <input id="prof-pwd-input" class="text-input" type="password" style="width:100%;margin-bottom:12px;" placeholder="Mot de passe..." onkeydown="if(event.key==='Enter')submitProfPwd()">
+    <div id="prof-pwd-err" class="feedback-msg err" style="margin:0 0 10px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-outline btn-sm" onclick="closeProfModal()">Annuler</button>
+      <button class="btn btn-violet btn-sm" onclick="submitProfPwd()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+
+  <script src="../../shared/js/prof-mode.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/ui.js"></script>
+  <script src="../../shared/js/mission-core.js"></script>
+  <script src="../../shared/js/student-id.js"></script>
+  <script src="../../shared/js/portal-confirm.js"></script>
+  <script src="../../shared/js/imported-mission.js"></script>
+  <script src="./app.js"></script>
+  <script src="../../shared/js/imported-legacy.js"></script>
+</body>
+</html>

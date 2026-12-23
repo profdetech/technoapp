@@ -1,0 +1,45 @@
+{
+  "id": "activite-3b-robot-hockeyeur",
+  "missionId": "3B",
+  "profCode": "profdetech",
+  "titre": "Mission 3B — Piloter le robot hockeyeur",
+  "sousTitre": "Explore le joystick, la communication radio et la propulsion différentielle du Maqueen.",
+  "niveau": "3ème",
+  "cycle": "Cycle 4",
+  "theme": "micro:bit, programmation et robotique",
+  "duree": "55 min",
+  "badgeClasse": "Technologie • 3ème • Cycle 4",
+  "objectifs": [
+    "Comprendre les axes analogiques du joystick et sa zone morte.",
+    "Configurer une communication radio fiable entre deux micro:bits.",
+    "Vérifier la logique d’une télécommande programmée.",
+    "Piloter le robot Maqueen avec ses deux moteurs."
+  ],
+  "etapes": [
+    "1. Joystick analogique",
+    "2. Communication radio",
+    "3. Programme de la télécommande",
+    "4. Robot Maqueen",
+    "5. Quiz & bilan"
+  ],
+  "lockCount": 4,
+  "quizCount": 10,
+  "exampleId": "3B12",
+  "codeSelector": "#code-bilan-display",
+  "completedLocksFunction": "getImportedCompletedLocks",
+  "logging": {
+    "webappUrl": "https://script.google.com/macros/s/AKfycbwm-XjvASA3tqWjXWfFTK1WFuIf4EEeB1AqVQA9QC1OjGLNwjMxm1OdEWkDR2Gi5uE/exec",
+    "skipProfMode": true
+  },
+  "legacy": {
+    "startGate": "#start-gate",
+    "startInput": "#student-id-input",
+    "startFunction": "launchMissionWithId",
+    "badge": "#badge-classe",
+    "trigger": "#btn-mpf",
+    "teacherPanels": ["#prof-panel"],
+    "teacherModals": ["#modal-prof-pwd"],
+    "unlockFunction": "profUnlockAll",
+    "quizFunction": "runImportedQuizDemo"
+  }
+}

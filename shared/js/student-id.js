@@ -92,4 +92,5 @@ const StudentId = {
   }
 };
 
-StudentId.render();
+const startGate = document.getElementById("start-gate");
+if (startGate && startGate.dataset.sharedForm !== "false") StudentId.render();

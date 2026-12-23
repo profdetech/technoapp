@@ -10,19 +10,23 @@ const ImportedMission = (() => {
 
   function getCurrentStep(config) {
     const active = document.querySelector(
-      "#stepper-bar .current, #stepper-bar .active, #stepper-bar [aria-current='step']"
+      "#stepper-bar .current, #stepper-bar .active, #stepper-bar [aria-current='step'], #stepper .current, #stepper .active, #stepper [aria-current='step']"
     );
     if (!active) return 1;
     const inlineStep = active.getAttribute("onclick")?.match(/\((\d+)\)/)?.[1];
     const textStep = active.textContent.match(/(?:étape|mission)\s*(\d+)/i)?.[1];
     const idStep = active.id.match(/(?:step|mission)[-_]?(\d+)/i)?.[1];
-    const step = Number(active.dataset.step || inlineStep || textStep || idStep);
+    const rawStep = active.dataset.step ?? inlineStep ?? textStep ?? idStep;
+    const step = Number(rawStep) + (config.stepOffset || 0);
     return Number.isInteger(step) && step > 0
       ? Math.min(step, config.etapes.length)
       : 1;
   }
 
   function getCompletedLocks(config) {
+    const readLocks = window[config.completedLocksFunction];
+    if (typeof readLocks === "function") return readLocks();
+
     return Array.from({ length: config.lockCount }, (_, index) => index + 1)
       .filter((number) => {
         const box = document.getElementById(`lock-box-${number}`);

@@ -980,6 +980,52 @@ body.mission-page .btn-secondary:hover {
   background: rgba(148, 163, 184, 0.12);
 }
 
+.imported-portal-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 16px 0;
+}
+
+.legacy-start-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.legacy-start-gate.hidden {
+  display: none;
+}
+
+.legacy-start-gate .start-gate-card {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.activity-load-error {
+  margin: 12px auto;
+  max-width: 720px;
+  padding: 12px 16px;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+
+body.legacy-import #prof-panel,
+body.legacy-import #prof-banner,
+body.legacy-import #legacy-prof-modal,
+body.legacy-import #modal-prof-pwd {
+  display: none !important;
+}
+
 /* --- Modales --- */
 .modal-backdrop {
   display: none;
