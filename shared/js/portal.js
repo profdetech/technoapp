@@ -173,7 +173,10 @@ function renderActivities(items) {
               alt=""
               loading="lazy"
               decoding="async"
-              onerror="this.remove()"
+              width="320"
+              height="180"
+              onerror="this.closest('.card-media').classList.add('media-missing'); this.remove();"
+              onload="this.closest('.card-media').classList.add('media-ready');"
             />
             <div class="media-scrim" aria-hidden="true"></div>
             <div class="floating-badges">
@@ -202,6 +205,15 @@ function renderActivities(items) {
     .join("");
 
   updateDescriptionToggles();
+
+  // Précharger les bannières GIF des activités visibles
+  document.querySelectorAll('.activity-card img').forEach((img) => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = img.src;
+    document.head.appendChild(link);
+  });
 }
 
 function updateDescriptionToggles() {

@@ -269,6 +269,22 @@ body.portal-page .container {
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Masquer le fallback dès que le GIF est chargé */
+.card-media.media-ready .media-fallback {
+  display: none;
+}
+
+/* Afficher le fallback immédiatement si le GIF est manquant */
+.card-media.media-missing .media-fallback {
+  opacity: 1;
+}
+
+/* Prévenir le layout shift pendant le chargement du GIF */
+.card-media img {
+  min-width: 320px;
+  min-height: 180px;
+}
+
 /* Voile de contraste */
 .media-scrim {
   position: absolute;
