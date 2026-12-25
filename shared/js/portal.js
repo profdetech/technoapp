@@ -62,7 +62,17 @@ function matchesFixedLevel(act, target) {
   const normShort = normalizeLevel(act.niveauCourt).replace(/eme$/, "e");
   return normAct === normTarget || normShort === normTarget;
 }
-
+function sortByLevel(a, b) {
+  const order = { "5": 0, "4": 1, "3": 2 };
+  const normA = normalizeLevel(a.niveau || a.niveauCourt || "");
+  const normB = normalizeLevel(b.niveau || b.niveauCourt || "");
+  const keyA = normA.charAt(0);
+  const keyB = normB.charAt(0);
+  const rankA = order[keyA] ?? 99;
+  const rankB = order[keyB] ?? 99;
+  if (rankA !== rankB) return rankA - rankB;
+  return (a.code || a.id || "").localeCompare(b.code || b.id || "");
+}
 async function initPortal() {
   fixedLevel = document.body.dataset.fixedLevel || "";
 
@@ -79,6 +89,9 @@ async function initPortal() {
 
     const raw = catalog.activites || [];
     allActivities = raw.filter((a) => matchesFixedLevel(a, fixedLevel));
+
+    // Trier par niveau : 5ème, 4ème, 3ème, puis les autres
+    allActivities.sort(sortByLevel);
 
     populateFilters(allActivities);
     renderActivities(allActivities);
