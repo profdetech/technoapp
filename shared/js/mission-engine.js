@@ -589,6 +589,8 @@ async function initMission() {
     document.getElementById("header-progress-pill").style.display = "inline-flex";
     document.getElementById("stepper-bar").style.display = "grid";
     if (!profMode) document.getElementById("btn-open-prof").style.display = "inline-block";
+    // Réactivation de la confirmation de sortie vers le portail après connexion élève
+    document.querySelectorAll(".portal-back-link").forEach(link => link.setAttribute("data-confirm-portal", ""));
     const saved = StorageManager.getProgress(config.id);
     if (saved?.studentId === currentStudentId && Array.isArray(saved.completedLocks)) {
       restoringProgress = true;
